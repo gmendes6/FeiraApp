@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { DecorativeStarIcon } from "@/components/ui/decorative-elements";
 
 const faqs = [
   {
@@ -190,20 +191,22 @@ export default function FaqMultiluz() {
   };
 
   return (
-    <section className="relative" id="faq">
+    <section className="relative mb-16" id="faq">
       {/* Faixa decorativa superior (opcional) */}
       <div className="absolute inset-x-0 -top-10 mx-auto w-full max-w-5xl px-4">
-        <img
-          src="https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_169198855747474993.svg"
-          alt="Elementos decorativos"
-          className="mx-auto h-24 w-auto object-contain opacity-90"
-          loading="lazy"
-        />
+        <DecorativeStarIcon className="hidden md:block absolute top-3 left-1/2 -translate-x-1/2 h-14 w-14 opacity-80" />
       </div>
 
       <div className="mx-auto max-w-3xl px-4 md:px-6 lg:px-8">
         {/* Título */}
+
         <div className="text-center pt-16 md:pt-24 pb-6">
+          <img
+            src="https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_169198855747474993.svg"
+            alt="Elementos decorativos"
+            className="mx-auto h-24 w-auto object-contain opacity-90"
+            loading="lazy"
+          />
           <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-gray-900">
             Dúvidas Frequentes
           </h2>
@@ -229,12 +232,6 @@ export default function FaqMultiluz() {
       </div>
 
       {/* Ícone decorativo flutuante (opcional) */}
-      <img
-        src="https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_55977.svg"
-        alt="Ícone decorativo"
-        className="hidden md:block absolute -top-8 left-1/2 -translate-x-1/2 h-14 w-14 opacity-80"
-        loading="lazy"
-      />
     </section>
   );
 }

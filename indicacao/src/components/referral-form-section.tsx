@@ -1,3 +1,5 @@
+import arrowIcon from "@/assets/arrowIcon.png";
+
 export default function HeroIndiqueEGanhe({
   bgImage = "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_93023.png",
   overlayColor = "#1d3b9e", // base da camada inferior
@@ -8,7 +10,7 @@ export default function HeroIndiqueEGanhe({
     "Nossa equipe avalia e agenda a conversa com o indicado.",
     "Reunião realizada? Você já está no caminho das recompensas!",
   ],
-  badgeImage = "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_171768347160882268.svg",
+  badgeImage = arrowIcon, // substituído para usar o asset local
   helperImage = "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_171821412260824152.svg",
   formSrc = "https://form.jotform.com/242464989976077?parentURL=https%3A%2F%2Findiqueeganhe.buzzmonitor.com.br%2F&jsForm=true",
   className = "",
@@ -18,7 +20,7 @@ export default function HeroIndiqueEGanhe({
   overlayOpacity?: number;
   title?: string;
   steps?: string[];
-  badgeImage?: string;
+  badgeImage?: string; // continua opcional para permitir override externo
   helperImage?: string;
   formSrc?: string;
   className?: string;
@@ -60,18 +62,6 @@ export default function HeroIndiqueEGanhe({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Left column */}
           <div className="order-2 lg:order-1">
-            {/* Tilted badge */}
-            {badgeImage ? (
-              <div className="relative h-16 w-44 -rotate-6 select-none">
-                <img
-                  src={badgeImage}
-                  alt=""
-                  className="h-full w-full object-contain drop-shadow"
-                  draggable={false}
-                />
-              </div>
-            ) : null}
-
             {/* Headline */}
             <h1 className="mt-6 text-2xl font-bold leading-snug text-white md:text-3xl lg:text-4xl max-w-xl">
               {title}
@@ -93,13 +83,25 @@ export default function HeroIndiqueEGanhe({
 
             {/* Helper illustration */}
             {helperImage ? (
-              <div className="mt-8 max-w-lg">
+              <div className="mt-4 max-w-lg">
                 <img
                   src={helperImage}
                   alt=""
                   className="h-auto w-full object-contain"
                   draggable={false}
                 />
+              </div>
+            ) : null}
+            {badgeImage ? (
+              <div className="flex items-center justify-center mt-1">
+                <div className="relative h-32 w-80 -rotate-6 select-none">
+                  <img
+                    src={badgeImage}
+                    alt=""
+                    className="h-full w-full object-contain drop-shadow"
+                    draggable={false}
+                  />
+                </div>
               </div>
             ) : null}
           </div>
