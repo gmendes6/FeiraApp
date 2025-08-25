@@ -5,7 +5,7 @@ const faqs = [
     q: "O que é um lead potencial para o programa?",
     a: (
       <>
-        Um lead potencial é uma pessoa que demonstra interesse na Buzzmonitor e
+        Um lead potencial é uma pessoa que demonstra interesse na Multiluz e
         tem uma alta probabilidade de se tornar cliente. No contexto do programa
         Indique &amp; Ganhe, os <strong>leads potenciais</strong> são decisores
         de empresas e agências, como gestores ou coordenadores de marketing, que
@@ -63,7 +63,7 @@ const faqs = [
     ),
   },
   {
-    q: "Posso participar do programa mesmo que eu não seja cliente da Buzzmonitor?",
+    q: "Posso participar do programa mesmo que eu não seja cliente da Multiluz?",
     a: (
       <>
         Claro! Nosso programa de indicação está aberto a todos,
@@ -72,11 +72,11 @@ const faqs = [
     ),
   },
   {
-    q: "Posso indicar pessoas que já são clientes da Buzzmonitor?",
+    q: "Posso indicar pessoas que já são clientes da Multiluz?",
     a: (
       <>
         Infelizmente não, o programa de indicação se destina apenas a novos
-        clientes que ainda não têm contrato com a Buzzmonitor.
+        clientes que ainda não têm contrato com a Multiluz.
       </>
     ),
   },
@@ -87,9 +87,9 @@ const faqs = [
         Você pode entrar em contato com o nosso time pelo e-mail{" "}
         <a
           className="underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-offset-2"
-          href="mailto:indiqueeganhe@buzzmonitor.com.br"
+          href="mailto:indiqueeganhe@Multiluz.com.br"
         >
-          indiqueeganhe@buzzmonitor.com.br
+          indiqueeganhe@Multiluz.com.br
         </a>
         . Eles estarão prontos para fornecer informações atualizadas sobre o
         andamento das suas indicações e responder a quaisquer perguntas que você
@@ -104,9 +104,9 @@ const faqs = [
         Ficamos à disposição! Nosso time, pelo e-mail{" "}
         <a
           className="underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-offset-2"
-          href="mailto:indiqueeganhe@buzzmonitor.com.br"
+          href="mailto:indiqueeganhe@Multiluz.com.br"
         >
-          indiqueeganhe@buzzmonitor.com.br
+          indiqueeganhe@Multiluz.com.br
         </a>
         , estará pronto para esclarecer todas as suas dúvidas e garantir que
         você tenha a melhor experiência possível no programa.
@@ -182,7 +182,7 @@ function FaqItem({
   );
 }
 
-export default function FaqBuzzmonitor() {
+export default function FaqMultiluz() {
   const [openMap, setOpenMap] = useState(() => faqs.map((_, i) => i === 0)); // abre o primeiro por padrão
 
   const toggle = (index: number) => {
