@@ -47,8 +47,8 @@ export default function FooterSection() {
     >
       {/* Top accent border */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-      <div className="mx-auto max-w-7xl px-6 py-14">
-        <div className="grid gap-12 md:grid-cols-4 lg:grid-cols-6">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 py-12 sm:py-14">
+        <div className="grid gap-10 sm:gap-12 md:grid-cols-4 lg:grid-cols-6">
           {/* Brand / About */}
           <div className="md:col-span-2 lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
@@ -129,14 +129,14 @@ export default function FooterSection() {
         {/* Divider */}
         <div className="mt-12 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
-        <div className="mt-8 flex flex-col md:flex-row items-center gap-4 justify-between text-xs text-white/60">
+        <div className="mt-8 flex flex-col md:flex-row items-center gap-4 justify-between text-[11px] sm:text-xs text-white/60">
           <div className="flex items-center gap-2">
             <span>
               © {new Date().getFullYear()} Multiluz. Todos os direitos
               reservados.
             </span>
           </div>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3 sm:gap-4 text-center">
             <a
               href="https://multiluz.com.br/privacidade"
               target="_blank"
@@ -154,9 +154,6 @@ export default function FooterSection() {
           </div>
         </div>
       </div>
-
-      {/* Glow decorativo */}
-      <div className="pointer-events-none absolute inset-x-0 -bottom-10 h-24 bg-gradient-to-t from-blue-500/20 to-transparent blur-2xl" />
     </footer>
   );
 }

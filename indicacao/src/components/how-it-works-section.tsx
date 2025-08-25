@@ -32,15 +32,15 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
       aria-labelledby="como-funciona-heading"
       className={`relative w-full ${className}`}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
           {/* Coluna Esquerda */}
           <div className="flex flex-col gap-10 lg:pr-4">
             {/* Heading empilhado com outline */}
             <div>
               <h2
                 id="como-funciona-heading"
-                className="font-black uppercase leading-[1.05] text-4xl md:text-5xl xl:text-6xl tracking-tight space-y-2"
+                className="font-black uppercase leading-[1.07] text-3xl sm:text-4xl md:text-5xl xl:text-6xl tracking-tight space-y-1 sm:space-y-2"
               >
                 {["Entenda", "Como", "Funciona", "O Programa"].map((word) => {
                   const outlined = ["Entenda", "Funciona"];
@@ -78,16 +78,16 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
               </h2>
             </div>
 
-            <p className="text-xl font-medium text-neutral-900">
+            <p className="text-lg sm:text-xl font-medium text-neutral-900">
               É super fácil e rápido!
             </p>
 
             {/* Estrelas */}
-            <div className="inline-flex self-center items-center gap-2 bg-white px-6 py-3 rounded-full shadow-[0_6px_0_0_rgba(0,0,0,0.15)] border border-amber-400/40 relative">
+    <div className="inline-flex self-center items-center gap-1.5 sm:gap-2 bg-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-[0_5px_0_0_rgba(0,0,0,0.15)] border border-amber-400/40 relative">
               {[...Array(5)].map((_, i) => (
                 <svg
                   key={i}
-                  className="w-6 h-6 text-amber-400 drop-shadow-[0_0_4px_rgba(245,158,11,0.6)]"
+      className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 drop-shadow-[0_0_4px_rgba(245,158,11,0.6)]"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                   aria-hidden
@@ -99,16 +99,16 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
           </div>
 
           {/* Coluna Direita: Passos */}
-          <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-5 sm:gap-6">
             {steps.map((s) => (
               <div
                 key={s.titulo}
-                className="bg-white rounded-[3rem] px-8 py-6 shadow-sm border border-blue-light/30 flex flex-col gap-2 hover:shadow-blue/10 transition-shadow"
+        className="bg-white rounded-[2.2rem] sm:rounded-[3rem] px-6 sm:px-8 py-5 sm:py-6 shadow-sm border border-blue-light/30 flex flex-col gap-1.5 sm:gap-2 hover:shadow-blue/10 transition-shadow"
               >
                 <h3 className="text-blue-main font-semibold text-sm">
                   {s.titulo}
                 </h3>
-                <p className="text-neutral-700 text-sm leading-relaxed">
+        <p className="text-neutral-700 text-sm leading-relaxed text-balance">
                   {s.texto}
                 </p>
               </div>
@@ -118,10 +118,10 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
               Para mais informações, consulte nosso FAQ.
             </p>
 
-            <div className="mt-2">
+      <div className="mt-2 w-full sm:w-auto">
               <a
                 href="#indicar"
-                className="relative inline-flex items-center justify-center rounded-full border-2 border-blue-light px-10 py-4 font-bold text-white bg-[linear-gradient(135deg,hsl(var(--blue-deep)),hsl(var(--blue-main)),hsl(var(--blue-light)))] text-sm md:text-base transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-main/40 shadow-lg shadow-blue/20 hover:shadow-blue/30 hover:scale-[1.02] after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-2 after:rounded-full after:bg-blue-deep/70 hover:after:bg-blue-deep"
+        className="relative inline-flex items-center justify-center w-full sm:w-auto rounded-full border-2 border-blue-light px-8 sm:px-10 py-3.5 sm:py-4 font-bold text-white bg-[linear-gradient(135deg,hsl(var(--blue-deep)),hsl(var(--blue-main)),hsl(var(--blue-light)))] text-sm md:text-base transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-main/40 shadow-lg shadow-blue/20 hover:shadow-blue/30 hover:scale-[1.02] after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-2 after:rounded-full after:bg-blue-deep/70 hover:after:bg-blue-deep"
               >
                 Partiu Ganhar, Quero Indicar Já!
               </a>

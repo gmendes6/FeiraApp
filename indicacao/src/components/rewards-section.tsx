@@ -1,4 +1,3 @@
-import React from "react";
 import { cn } from "@/lib/utils";
 
 export type IndicacaoProps = {
@@ -54,17 +53,17 @@ const defaults: Required<
 
 export default function Indicacao(props: IndicacaoProps) {
   const p = { ...defaults, ...props };
-
   return (
     <section
+      id="rewards"
       className={cn(
         "relative w-full bg-gradient-to-br from-background via-primary/5 to-background text-foreground overflow-hidden",
         props.className
       )}
       aria-labelledby="rewards-inline-heading"
     >
-      {/* Decorative background elements */}
-      <div className="absolute inset-0 opacity-40">
+      {/* Background decorativo */}
+      <div className="absolute inset-0 opacity-40 pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-teal/10 rounded-full blur-3xl" />
       </div>
@@ -80,7 +79,8 @@ export default function Indicacao(props: IndicacaoProps) {
         </div>
       )}
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        {/* Heading */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-6">
             <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
@@ -88,53 +88,44 @@ export default function Indicacao(props: IndicacaoProps) {
           </div>
           <h2
             id="rewards-inline-heading"
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 text-balance"
           >
             Ganhe por cada <span className="text-gradient-blue">indicação</span>
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
             Quanto mais você indica, mais você ganha. É simples assim!
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12 items-stretch">
+        {/* Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-12 items-stretch">
+          {/* Card 1 */}
           <div className="relative group h-full">
             {p.seloEsquerdaUrl && (
               <img
                 src={p.seloEsquerdaUrl}
                 alt="Elemento decorativo"
-                className="absolute -top-6 -left-6 h-16 w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 z-20"
+                className="absolute -top-6 -left-6 h-14 w-14 sm:h-16 sm:w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 z-20"
                 loading="lazy"
               />
             )}
-            <div className="relative h-full rounded-3xl bg-gradient-to-br from-white to-teal-50 border-2 border-teal/20 shadow-xl shadow-teal/10 p-8 hover:shadow-2xl hover:shadow-teal/20 transition-all duration-300 hover:scale-105 overflow-hidden flex">
+            <div className="relative h-full rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white to-teal-50 border-2 border-teal/20 shadow-xl shadow-teal/10 p-6 sm:p-8 hover:shadow-2xl hover:shadow-teal/20 transition-all duration-300 hover:scale-[1.03] sm:hover:scale-105 overflow-hidden flex">
               <div className="absolute inset-0 bg-gradient-to-br from-teal/5 to-transparent" />
               <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center w-full">
                 <div className="order-2 sm:order-1 text-center sm:text-left sm:col-span-1">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-teal/10 rounded-2xl mb-4">
-                    <svg
-                      className="w-8 h-8 text-teal"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                      />
-                    </svg>
+                  <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 bg-teal/10 rounded-2xl mb-4">
+                    <span className="text-teal text-xl sm:text-2xl font-bold">
+                      ①
+                    </span>
                   </div>
-                  <p className="text-lg font-semibold text-gray-700 mb-4">
+                  <p className="text-base sm:text-lg font-semibold text-gray-700 mb-2 sm:mb-4">
                     {p.tituloReuniao}
                   </p>
-                  <span className="block text-5xl md:text-6xl font-black text-teal mb-2">
+                  <span className="block text-4xl sm:text-5xl md:text-6xl font-black text-teal mb-2">
                     {p.valorReuniao}
                   </span>
                   <p className="text-sm text-gray-500">Por reunião realizada</p>
                 </div>
-                {/* Coluna vazia para manter o mesmo layout do card da direita */}
                 <div
                   className="order-1 sm:order-2 hidden sm:block"
                   aria-hidden="true"
@@ -142,49 +133,42 @@ export default function Indicacao(props: IndicacaoProps) {
               </div>
             </div>
           </div>
-
+          {/* Card 2 */}
           <div className="relative group h-full">
             {p.seloDireitaUrl && (
               <img
                 src={p.seloDireitaUrl}
                 alt="Elemento decorativo"
-                className="absolute -top-6 -right-6 h-16 w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 z-20"
+                className="absolute -top-6 -right-6 h-14 w-14 sm:h-16 sm:w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 z-20"
                 loading="lazy"
               />
             )}
-            <div className="relative h-full rounded-3xl bg-gradient-to-br from-white to-teal-50 border-2 border-teal/20 shadow-xl shadow-teal/10 p-8 hover:shadow-2xl hover:shadow-teal/20 transition-all duration-300 hover:scale-105 overflow-hidden flex">
+            <div className="relative h-full rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white to-teal-50 border-2 border-teal/20 shadow-xl shadow-teal/10 p-6 sm:p-8 hover:shadow-2xl hover:shadow-teal/20 transition-all duration-300 hover:scale-[1.03] sm:hover:scale-105 overflow-hidden flex">
               <div className="absolute inset-0 bg-gradient-to-br from-teal/5 to-transparent" />
               <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center w-full">
                 <div className="order-2 sm:order-1 text-center sm:text-left">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-teal/10 rounded-2xl mb-4">
-                    <svg
-                      className="w-8 h-8 text-teal"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
+                  <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 bg-teal/10 rounded-2xl mb-4">
+                    <span className="text-teal text-xl sm:text-2xl font-bold">
+                      ②
+                    </span>
                   </div>
-                  <p className="text-lg font-semibold text-gray-700 mb-4">
+                  <p className="text-base sm:text-lg font-semibold text-gray-700 mb-2 sm:mb-4">
                     {p.tituloFechamento}
                   </p>
-                  <span className="block text-5xl md:text-6xl font-black text-teal mb-2">
+                  <span className="block text-4xl sm:text-5xl md:text-6xl font-black text-teal mb-2">
                     {p.valorFechamento}
                   </span>
                   <p className="text-sm text-gray-500">Por contrato fechado</p>
                 </div>
-                <div className="order-1 sm:order-2">
+                <div
+                  className="order-1 sm:order-2 hidden sm:flex items-center justify-center"
+                  aria-hidden="true"
+                >
                   {p.imagemDireitaUrl && (
                     <img
                       src={p.imagemDireitaUrl}
                       alt="Ilustração contratação"
-                      className="mx-auto w-full max-w-xs aspect-[320/189] object-contain"
+                      className="mx-auto w-full max-w-[200px] object-contain drop-shadow-sm"
                       loading="lazy"
                       decoding="async"
                     />
@@ -195,7 +179,8 @@ export default function Indicacao(props: IndicacaoProps) {
           </div>
         </div>
 
-        <div className="relative rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-200 shadow-xl shadow-amber-100 px-8 py-6 mb-12 overflow-hidden">
+        {/* Desconto indicado */}
+        <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-200 shadow-xl shadow-amber-100 px-6 sm:px-8 py-6 mb-12 overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-orange-500/5" />
           <div className="relative flex flex-col md:flex-row md:items-center gap-6">
             <div className="flex items-center gap-4">
@@ -215,24 +200,25 @@ export default function Indicacao(props: IndicacaoProps) {
                 </svg>
               </div>
               <div>
-                <h3 className="text-3xl md:text-4xl font-black text-amber-600 leading-none">
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-amber-600 leading-none text-balance">
                   {p.tituloDesconto}
                 </h3>
                 <p className="text-amber-700 font-medium">Para o indicado</p>
               </div>
             </div>
             <div className="flex-1">
-              <p className="text-lg md:text-xl text-gray-700 font-medium">
+              <p className="text-base sm:text-lg md:text-xl text-gray-700 font-medium text-balance">
                 {p.subtituloDesconto}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="text-center">
+        {/* CTA */}
+        <div className="text-center px-2">
           <a
             href={p.ctaHref}
-            className="group inline-flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary px-10 py-4 font-bold text-lg text-white transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/25 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30"
+            className="group inline-flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary px-8 sm:px-10 py-4 font-bold text-base sm:text-lg text-white transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/25 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 w-full sm:w-auto"
           >
             {p.ctaLabel}
             <svg
