@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* Removidas diretivas duplicadas @tailwind pois @import já inclui base/components/utilities no Tailwind v4 */
+
+/* Referral Page Design System - Blue Gradient Theme */
+
+/* Variáveis globais (fora de layer para evitar problemas de ordem) */
+:root {
+  /* Base colors */
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+
+  /* Card colors */
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+
+  /* Popover colors */
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+
+  /* Brand colors - Using theme.ts colors (blue tones only) */
+  --primary: 220 70% 35%; /* #1d3b9e */
+  --primary-foreground: 0 0% 100%;
+
+  /* Blue gradient variants - Using primary color variations */
+  --blue-light: 220 70% 50%; /* #4a70d2 primaryLight */
+  --blue-main: 220 70% 35%; /* #1d3b9e primary */
+  --blue-deep: 220 77% 23%; /* #1E3465 primaryDark */
+
+  /* Teal accent - Using success color from theme */
+  --teal: 173 100% 29%; /* #009485 */
+  --teal-foreground: 0 0% 100%;
+
+  /* Secondary colors - Using theme grays */
+  --secondary: 220 13% 91%; /* backgroundLight equivalent */
+  --secondary-foreground: 220 13% 9%; /* text equivalent */
+
+  /* Muted colors */
+  --muted: 220 13% 91%;
+  --muted-foreground: 220 9% 46%; /* grayDark equivalent */
+
+  /* Accent colors - Using theme accent */
+  --accent: 142 76% 73%; /* #D1FAE5 equivalent */
+  --accent-foreground: 220 13% 9%;
+
+  /* Utility colors - Using theme error */
+  --destructive: 0 100% 50%; /* error from theme */
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 220 13% 91%; /* gray200 equivalent */
+  --input: 220 13% 91%;
+  --ring: 220 70% 35%; /* primary color */
+
+  /* Design system tokens */
+  --radius: 1rem;
+  --hero-radius: 2rem;
+
+  /* Gradients - Blue theme only */
+  --gradient-blue: linear-gradient(
+    135deg,
+    hsl(var(--blue-light)),
+    hsl(var(--blue-main)),
+    hsl(var(--blue-deep))
+  );
+  --gradient-blue-radial: radial-gradient(
+    ellipse at center,
+    hsl(var(--blue-light) / 0.3) 0%,
+    hsl(var(--blue-main) / 0.6) 50%,
+    hsl(var(--blue-deep)) 100%
+  );
+
+  /* Shadows */
+  --shadow-blue: 0 20px 40px -10px hsl(var(--blue-main) / 0.3);
+  --shadow-teal: 0 10px 30px -10px hsl(var(--teal) / 0.4);
+
+  /* Animations */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --bounce-duration: 2s;
+
+  /* Sidebar colors */
+  --sidebar-background: 240 5.9% 10%;
+  --sidebar-foreground: 240 4.8% 95.9%;
+  --sidebar-primary: 224.3 76.3% 48%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 3.7% 15.9%;
+  --sidebar-accent-foreground: 240 4.8% 95.9%;
+  --sidebar-border: 240 3.7% 15.9%;
+  --sidebar-ring: 217.2 91.2% 59.8%;
+}
+
+@layer base {
+  /* Base resets e tokens aplicados */
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background: hsl(var(--blue-main));
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes bounce-slow {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 0 hsl(var(--blue-main) / 0.4));
+    }
+    50% {
+      opacity: 0.6;
+      filter: drop-shadow(0 0 8px hsl(var(--blue-main) / 0.7));
+    }
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-bounce-slow {
+    animation: bounce-slow 4s ease-in-out infinite;
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+  .text-gradient-blue {
+    background: var(--gradient-blue);
+    -webkit-background-clip: text;
+    color: transparent;
+    background-clip: text;
+  }
+}

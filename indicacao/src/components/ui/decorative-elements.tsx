@@ -1,0 +1,62 @@
+import { cn } from "@/lib/utils";
+
+interface DecorativeStarProps {
+  className?: string;
+  size?: "sm" | "md" | "lg";
+}
+
+export const DecorativeStar = ({ className, size = "md" }: DecorativeStarProps) => {
+  const sizeClasses = {
+    sm: "w-6 h-6",
+    md: "w-8 h-8", 
+    lg: "w-12 h-12"
+  };
+
+  return (
+    <div className={cn(
+      "absolute text-yellow-300 animate-float",
+      sizeClasses[size],
+      className
+    )}>
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      </svg>
+    </div>
+  );
+};
+
+interface DecorativeCoinProps {
+  className?: string;
+  size?: "sm" | "md" | "lg";
+}
+
+export const DecorativeCoin = ({ className, size = "md" }: DecorativeCoinProps) => {
+  const sizeClasses = {
+    sm: "w-8 h-8",
+    md: "w-12 h-12",
+    lg: "w-16 h-16"
+  };
+
+  return (
+    <div className={cn(
+      "absolute text-yellow-400 animate-bounce-slow",
+      sizeClasses[size],
+      className
+    )}>
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v12M8 10h8M8 14h8" stroke="currentColor" strokeWidth="2" fill="none"/>
+      </svg>
+    </div>
+  );
+};
+
+export const DecorativeSparkle = ({ className }: { className?: string }) => {
+  return (
+    <div className={cn("absolute text-yellow-200 animate-pulse-glow", className)}>
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+        <path d="M12 0l1.5 6L20 6l-5 4 2 6-5-4-5 4 2-6-5-4 6.5 0L12 0z"/>
+      </svg>
+    </div>
+  );
+};
