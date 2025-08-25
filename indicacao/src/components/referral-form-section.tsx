@@ -27,7 +27,8 @@ export default function HeroIndiqueEGanhe({
 }) {
   return (
     <section
-      className={`relative w-full ${className}`}
+      id="indicar"
+      className={`relative w-full scroll-mt-28 ${className}`}
       style={{
         // Set the background with a fallback color
         backgroundColor: overlayColor,
@@ -58,7 +59,7 @@ export default function HeroIndiqueEGanhe({
         />
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 py-10 md:py-16 lg:py-20">
+  <div className="relative mx-auto max-w-6xl px-4 py-10 md:py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Left column */}
           <div className="order-2 lg:order-1">

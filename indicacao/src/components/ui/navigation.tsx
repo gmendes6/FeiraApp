@@ -3,12 +3,13 @@ import { Button } from "./button";
 import { theme } from "@/theme/theme";
 
 const Navigation = () => {
+  // Itens de navegação alinhados com os IDs reais das seções
   const navItems = [
-    { label: "Como funciona", href: "#how-it-works" },
-    { label: "Quem Indicar", href: "#who-to-refer" },
-    { label: "Prêmios", href: "#rewards" },
-    { label: "Regulamento", href: "#rules" },
-    { label: "Dúvidas Frequentes", href: "#faq" },
+    { label: "Início", href: "#top" },
+    { label: "Como Funciona", href: "#como-funciona" },
+    { label: "Recompensas", href: "#rewards" },
+    { label: "Indicar", href: "#indicar" },
+    { label: "FAQ", href: "#faq" },
   ];
 
   return (
@@ -33,22 +34,24 @@ const Navigation = () => {
               </a>
             ))}
           </div>
-          <Button
-            size="sm"
-            className="rounded-full transition-colors duration-200"
-            style={{
-              backgroundColor: theme.colors.success,
-              color: "#fff",
-            }}
-            onMouseEnter={(e) =>
-              (e.currentTarget.style.backgroundColor = "#007d73")
-            }
-            onMouseLeave={(e) =>
-              (e.currentTarget.style.backgroundColor = theme.colors.success)
-            }
-          >
-            Indique Agora
-          </Button>
+          <a href="#indicar">
+            <Button
+              size="sm"
+              className="rounded-full transition-colors duration-200"
+              style={{
+                backgroundColor: theme.colors.success,
+                color: "#fff",
+              }}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.backgroundColor = "#007d73")
+              }
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.backgroundColor = theme.colors.success)
+              }
+            >
+              Indique Agora
+            </Button>
+          </a>
         </div>
       </div>
     </nav>

@@ -191,7 +191,7 @@ export default function FaqMultiluz() {
   };
 
   return (
-    <section className="relative mb-16" id="faq">
+  <section className="relative mb-16 scroll-mt-28" id="faq">
       {/* Faixa decorativa superior (opcional) */}
       <div className="absolute inset-x-0 -top-10 mx-auto w-full max-w-5xl px-4">
         <DecorativeStarIcon className="hidden md:block absolute top-3 left-1/2 -translate-x-1/2 h-14 w-14 opacity-80" />
