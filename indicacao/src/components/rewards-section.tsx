@@ -94,47 +94,51 @@ export default function Indicacao(props: IndicacaoProps) {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          <div className="relative group">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12 items-stretch">
+          <div className="relative group h-full">
             {p.seloEsquerdaUrl && (
               <img
                 src={p.seloEsquerdaUrl}
                 alt="Elemento decorativo"
-                className="absolute -top-6 -left-6 h-16 w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300"
+                className="absolute -top-6 -left-6 h-16 w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 z-20"
                 loading="lazy"
               />
             )}
-            <div className="relative rounded-3xl bg-gradient-to-br from-white to-gray-50 border-2 border-primary/20 shadow-xl shadow-primary/10 p-8 text-center hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 hover:scale-105 overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent" />
-              <div className="relative">
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-6">
-                  <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                  </svg>
+            <div className="relative h-full rounded-3xl bg-gradient-to-br from-white to-teal-50 border-2 border-teal/20 shadow-xl shadow-teal/10 p-8 hover:shadow-2xl hover:shadow-teal/20 transition-all duration-300 hover:scale-105 overflow-hidden flex">
+              <div className="absolute inset-0 bg-gradient-to-br from-teal/5 to-transparent" />
+              <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center w-full">
+                <div className="order-2 sm:order-1 text-center sm:text-left sm:col-span-1">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-teal/10 rounded-2xl mb-4">
+                    <svg className="w-8 h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                  </div>
+                  <p className="text-lg font-semibold text-gray-700 mb-4">
+                    {p.tituloReuniao}
+                  </p>
+                  <span className="block text-5xl md:text-6xl font-black text-teal mb-2">
+                    {p.valorReuniao}
+                  </span>
+                  <p className="text-sm text-gray-500">Por reunião realizada</p>
                 </div>
-                <p className="text-lg font-semibold text-gray-700 mb-4">
-                  {p.tituloReuniao}
-                </p>
-                <span className="block text-5xl md:text-6xl font-black text-primary mb-2">
-                  {p.valorReuniao}
-                </span>
-                <p className="text-sm text-gray-500">Por reunião realizada</p>
+                {/* Coluna vazia para manter o mesmo layout do card da direita */}
+                <div className="order-1 sm:order-2 hidden sm:block" aria-hidden="true" />
               </div>
             </div>
           </div>
 
-          <div className="relative group">
+          <div className="relative group h-full">
             {p.seloDireitaUrl && (
               <img
                 src={p.seloDireitaUrl}
                 alt="Elemento decorativo"
-                className="absolute -top-6 -right-6 h-16 w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300"
+                className="absolute -top-6 -right-6 h-16 w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 z-20"
                 loading="lazy"
               />
             )}
-            <div className="relative rounded-3xl bg-gradient-to-br from-white to-teal-50 border-2 border-teal/20 shadow-xl shadow-teal/10 p-8 hover:shadow-2xl hover:shadow-teal/20 transition-all duration-300 hover:scale-105 overflow-hidden">
+            <div className="relative h-full rounded-3xl bg-gradient-to-br from-white to-teal-50 border-2 border-teal/20 shadow-xl shadow-teal/10 p-8 hover:shadow-2xl hover:shadow-teal/20 transition-all duration-300 hover:scale-105 overflow-hidden flex">
               <div className="absolute inset-0 bg-gradient-to-br from-teal/5 to-transparent" />
-              <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+              <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center w-full">
                 <div className="order-2 sm:order-1 text-center sm:text-left">
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-teal/10 rounded-2xl mb-4">
                     <svg className="w-8 h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
