@@ -1,5 +1,4 @@
 import React from "react";
-import { CalendarDays, MessageCircle, Gift, ArrowRight } from "lucide-react";
 
 /**
  * Seção "É super fácil e rápido!" — Buzzmonitor
@@ -10,248 +9,141 @@ import { CalendarDays, MessageCircle, Gift, ArrowRight } from "lucide-react";
  * - Ícones lucide-react
  */
 
-export type HowItWorksProps = {
-  ctaHref?: string;
-  onCtaClick?: () => void;
-  imageSrc?: string; // Ilustração lateral opcional
-  imageAlt?: string;
-  className?: string;
-};
+export type HowItWorksProps = { className?: string };
 
-const defaultIllustration =
-  "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_169198714674832636.svg";
-
-const HowItWorks: React.FC<HowItWorksProps> = ({
-  ctaHref = "#indicar",
-  onCtaClick,
-  imageSrc = defaultIllustration,
-  imageAlt = "Ilustração de indicação simples e rápida",
-  className = "",
-}) => {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    name: "Como indicar e ganhar na Buzzmonitor",
-    description:
-      "Veja como indicar uma pessoa para conhecer a Buzzmonitor e ganhar recompensas em três passos simples.",
-    totalTime: "PT5M",
-    estimatedCost: { "@type": "MonetaryAmount", currency: "BRL", value: "0" },
-    step: [
-      {
-        "@type": "HowToStep",
-        position: 1,
-        name: "1° Passo",
-        text: "Fale com a pessoa interessada na Buzzmonitor e cadastre os dados dela no nosso formulário de indicação.",
-      },
-      {
-        "@type": "HowToStep",
-        position: 2,
-        name: "2° Passo",
-        text: "Nossa equipe entra em cena, agendando uma conversa com a pessoa indicada para apresentar a plataforma.",
-      },
-      {
-        "@type": "HowToStep",
-        position: 3,
-        name: "3° Passo",
-        text: "Se a indicação for um lead potencial e a reunião ocorrer, você recebe a primeira recompensa.",
-      },
-    ],
-    supply: [{ "@type": "HowToSupply", name: "Formulário de indicação" }],
-  };
+const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
+  const steps = [
+    {
+      titulo: "1° Passo",
+      texto:
+        "Fale com a pessoa interessada na Buzzmonitor e cadastre os dados dela no nosso formulário de indicação.",
+    },
+    {
+      titulo: "2° Passo",
+      texto:
+        "Nossa equipe entra em cena, agendando uma conversa com a pessoa indicada para apresentar a plataforma.",
+    },
+    {
+      titulo: "3° Passo",
+      texto:
+        "Caso a indicação seja um lead potencial* e a reunião ocorrer, você recebe a primeira recompensa.",
+    },
+    {
+      titulo: "4° Passo",
+      texto:
+        "Se ela fechar o contrato com a Buzzmonitor, assim que o 1° pagamento for efetuado, você recebe a 2ª recompensa!",
+    },
+  ];
 
   return (
     <section
+      id="como-funciona"
       aria-labelledby="como-funciona-heading"
-      className={`relative isolate w-full ${className}`}
+      className={`relative w-full ${className}`}
     >
-      {/* JSON-LD HowTo */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
-        <div className="grid lg:grid-cols-2 gap-10 items-center">
-          {/* Lado esquerdo: Ilustração */}
-          <div className="order-2 lg:order-1">
-            <h2
-              id="como-funciona-heading"
-              className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-neutral-900"
-            >
-              É super fácil e rápido!
-            </h2>
-
-            <ol role="list" className="mt-6 space-y-6">
-              <li className="group">
-                <div className="flex gap-4">
-                  <div className="shrink-0 mt-1">
-                    <div className="size-10 rounded-full bg-primary/10 grid place-items-center ring-1 ring-primary/20">
-                      <span className="font-bold text-primary" aria-hidden>
-                        1°
-                      </span>
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-neutral-900">
-                      Fale e cadastre
-                    </h3>
-                    <p className="mt-1 text-neutral-700">
-                      Fale com a pessoa interessada na Buzzmonitor e cadastre os
-                      dados dela no nosso formulário de indicação.
-                    </p>
-                  </div>
-                </div>
-              </li>
-
-              <li className="group">
-                <div className="flex gap-4">
-                  <div className="shrink-0 mt-1">
-                    <div className="size-10 rounded-full bg-primary/10 grid place-items-center ring-1 ring-primary/20">
-                      <span className="font-bold text-primary" aria-hidden>
-                        2°
-                      </span>
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-neutral-900">
-                      A gente agenda a conversa
-                    </h3>
-                    <p className="mt-1 text-neutral-700">
-                      Nossa equipe entra em cena, agendando uma conversa com a
-                      pessoa indicada para apresentar a plataforma.
-                    </p>
-                  </div>
-                </div>
-              </li>
-
-              <li className="group">
-                <div className="flex gap-4">
-                  <div className="shrink-0 mt-1">
-                    <div className="size-10 rounded-full bg-primary/10 grid place-items-center ring-1 ring-primary/20">
-                      <span className="font-bold text-primary" aria-hidden>
-                        3°
-                      </span>
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-neutral-900">
-                      Receba sua recompensa
-                    </h3>
-                    <p className="mt-1 text-neutral-700">
-                      Caso a indicação seja um <LeadPotentialTag /> e a{" "}
-                      <strong>reunião ocorrer</strong>, você recebe a primeira
-                      recompensa.
-                    </p>
-                  </div>
-                </div>
-              </li>
-            </ol>
-
-            {/* CTA */}
-            <div className="mt-8">
-              <a
-                href={ctaHref}
-                onClick={onCtaClick}
-                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary px-6 py-3 text-lg font-bold text-primary transition hover:bg-primary/5 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30"
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+          {/* Coluna Esquerda */}
+          <div className="flex flex-col gap-10 lg:pr-4">
+            {/* Heading empilhado com outline */}
+            <div>
+              <h2
+                id="como-funciona-heading"
+                className="font-black uppercase leading-[1.05] text-4xl md:text-5xl xl:text-6xl tracking-tight space-y-2"
               >
-                Partiu Ganhar, Quero Indicar Já!
-                <ArrowRight className="size-5" aria-hidden />
-              </a>
+                {["Entenda", "Como", "Funciona", "O Programa"].map((word) => {
+                  const outlined = ["Entenda", "Funciona"];
+                  const isOutlined = outlined.includes(word);
+                  return (
+                    <span key={word} className="block relative">
+                      {isOutlined ? (
+                        <>
+                          {/* Camada de sombra deslocada */}
+                          <span
+                            aria-hidden
+                            className="absolute inset-0 translate-x-[6px] translate-y-[6px] text-blue-deep font-black opacity-95 select-none"
+                          >
+                            {word}
+                          </span>
+                          {/* Texto principal branco com contorno fino */}
+                          <span
+                            className="relative z-10 font-black text-white"
+                            style={{
+                              WebkitTextStroke: "4px hsl(var(--blue-deep))",
+                              paintOrder: "stroke fill",
+                            }}
+                          >
+                            {word}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="relative z-10 font-black text-blue-main">
+                          {word}
+                        </span>
+                      )}
+                    </span>
+                  );
+                })}
+              </h2>
             </div>
 
-            {/* Observação/nota visual opcional */}
-            <div
-              className="mt-6 rounded-3xl border border-border bg-muted p-5 shadow-sm"
-              role="note"
-              aria-label="Observação"
-            >
-              <p className="text-muted-foreground">
-                Dica: quanto mais contexto você der sobre a empresa e a
-                necessidade do contato indicado, maior a chance de qualificar
-                como{" "}
-                <span className="font-semibold text-primary">
-                  lead potencial
-                </span>
-                .
-              </p>
+            <p className="text-xl font-medium text-neutral-900">
+              É super fácil e rápido!
+            </p>
+
+            {/* Estrelas */}
+            <div className="inline-flex self-center items-center gap-2 bg-white px-6 py-3 rounded-full shadow-[0_6px_0_0_rgba(0,0,0,0.15)] border border-amber-400/40 relative">
+              {[...Array(5)].map((_, i) => (
+                <svg
+                  key={i}
+                  className="w-6 h-6 text-amber-400 drop-shadow-[0_0_4px_rgba(245,158,11,0.6)]"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  aria-hidden
+                >
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81H7.03a1 1 0 00.95-.69l1.07-3.292z" />
+                </svg>
+              ))}
             </div>
           </div>
 
-          {/* Lado direito: Cartaz/arte */}
-          <div className="order-1 lg:order-2">
-            <figure className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="aspect-[4/3] w-full overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
-                <img
-                  src={imageSrc}
-                  alt={imageAlt}
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
+          {/* Coluna Direita: Passos */}
+          <div className="flex flex-col gap-6">
+            {steps.map((s) => (
+              <div
+                key={s.titulo}
+                className="bg-white rounded-[3rem] px-8 py-6 shadow-sm border border-blue-light/30 flex flex-col gap-2 hover:shadow-blue/10 transition-shadow"
+              >
+                <h3 className="text-blue-main font-semibold text-sm">
+                  {s.titulo}
+                </h3>
+                <p className="text-neutral-700 text-sm leading-relaxed">
+                  {s.texto}
+                </p>
               </div>
-              <figcaption className="sr-only">
-                Ilustração da etapa de indicação Buzzmonitor
-              </figcaption>
-            </figure>
+            ))}
 
-            {/* Cards de apoio com ícones (decorativos) */}
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-lg lg:max-w-none">
-              <SupportCard
-                icon={<MessageCircle className="size-5" aria-hidden />}
-                title="Converse"
-                text="Combine a indicação com seu contato."
-              />
-              <SupportCard
-                icon={<CalendarDays className="size-5" aria-hidden />}
-                title="Agende"
-                text="A equipe marca a conversa."
-              />
-              <SupportCard
-                icon={<Gift className="size-5" aria-hidden />}
-                title="Ganhe"
-                text="Recompensa liberada quando a reunião acontece."
-              />
+            <p className="text-xs text-neutral-800 font-semibold mt-4">
+              Para mais informações, consulte nosso FAQ.
+            </p>
+
+            <div className="mt-2">
+              <a
+                href="#indicar"
+                className="relative inline-flex items-center justify-center rounded-full border-2 border-blue-light px-10 py-4 font-bold text-white bg-[linear-gradient(135deg,hsl(var(--blue-deep)),hsl(var(--blue-main)),hsl(var(--blue-light)))] text-sm md:text-base transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-main/40 shadow-lg shadow-blue/20 hover:shadow-blue/30 hover:scale-[1.02] after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-2 after:rounded-full after:bg-blue-deep/70 hover:after:bg-blue-deep"
+              >
+                Partiu Ganhar, Quero Indicar Já!
+              </a>
             </div>
           </div>
         </div>
+      </div>
+      {/* Decorativo inferior */}
+      <div className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2">
+        <div className="w-8 h-8 bg-blue-main/50 rounded-full blur-xl" />
       </div>
     </section>
   );
 };
 
 export default HowItWorks;
-
-/* --- Subcomponentes --- */
-
-const SupportCard: React.FC<{
-  icon: React.ReactNode;
-  title: string;
-  text: string;
-}> = ({ icon, title, text }) => (
-  <div className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm">
-    <div className="flex items-center gap-2 text-neutral-900">
-      <div
-        className="grid size-8 place-items-center rounded-full bg-neutral-100"
-        aria-hidden
-      >
-        {icon}
-      </div>
-      <p className="font-semibold">{title}</p>
-    </div>
-    <p className="mt-1 text-sm text-neutral-700">{text}</p>
-  </div>
-);
-
-/** Marca "lead potencial" como interativo, com explicação embutida (sem JS externo). */
-const LeadPotentialTag: React.FC = () => (
-  <details className="inline-block align-middle">
-    <summary className="inline cursor-pointer font-bold text-primary underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 rounded-sm">
-      lead potencial*
-    </summary>
-    <div className="mt-2 max-w-md rounded-xl border border-neutral-200 bg-white p-4 text-sm text-neutral-700 shadow-lg">
-      Consideramos lead potencial quando o contato indicado tem perfil e
-      interesse alinhados com a Buzzmonitor (ex.: usa ou precisa de soluções de
-      Social CRM, Monitoramento e Atendimento, possui budget e autoridade de
-      compra).
-    </div>
-  </details>
-);

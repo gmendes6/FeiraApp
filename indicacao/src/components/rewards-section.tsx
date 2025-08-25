@@ -58,11 +58,16 @@ export default function Indicacao(props: IndicacaoProps) {
   return (
     <section
       className={cn(
-        "relative w-full bg-background text-foreground",
+        "relative w-full bg-gradient-to-br from-background via-primary/5 to-background text-foreground overflow-hidden",
         props.className
       )}
       aria-labelledby="rewards-inline-heading"
     >
+      {/* Decorative background elements */}
+      <div className="absolute inset-0 opacity-40">
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-teal/10 rounded-full blur-3xl" />
+      </div>
       {p.faixaTopoUrl && (
         <div className="pointer-events-none select-none">
           <img
@@ -75,54 +80,74 @@ export default function Indicacao(props: IndicacaoProps) {
         </div>
       )}
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
-        <h2 id="rewards-inline-heading" className="sr-only">
-          Recompensas por indicação
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="relative">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-6">
+            <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+            Suas Recompensas
+          </div>
+          <h2 id="rewards-inline-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+            Ganhe por cada <span className="text-gradient-blue">indicação</span>
+          </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Quanto mais você indica, mais você ganha. É simples assim!
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          <div className="relative group">
             {p.seloEsquerdaUrl && (
               <img
                 src={p.seloEsquerdaUrl}
                 alt="Elemento decorativo"
-                className="absolute -top-8 -left-6 h-16 w-16 object-contain opacity-90"
+                className="absolute -top-6 -left-6 h-16 w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300"
                 loading="lazy"
               />
             )}
-            <div
-              className="rounded-2xl border bg-card text-card-foreground shadow-sm p-6 flex flex-col items-center text-center gap-3"
-              style={{ borderColor: "hsl(var(--primary))" }}
-            >
-              <p className="text-lg md:text-xl font-medium">
-                {p.tituloReuniao}
-              </p>
-              <span className="font-bold text-5xl md:text-6xl tracking-tight text-primary">
-                {p.valorReuniao}
-              </span>
+            <div className="relative rounded-3xl bg-gradient-to-br from-white to-gray-50 border-2 border-primary/20 shadow-xl shadow-primary/10 p-8 text-center hover:shadow-2xl hover:shadow-primary/20 transition-all duration-300 hover:scale-105 overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent" />
+              <div className="relative">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-6">
+                  <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </div>
+                <p className="text-lg font-semibold text-gray-700 mb-4">
+                  {p.tituloReuniao}
+                </p>
+                <span className="block text-5xl md:text-6xl font-black text-primary mb-2">
+                  {p.valorReuniao}
+                </span>
+                <p className="text-sm text-gray-500">Por reunião realizada</p>
+              </div>
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative group">
             {p.seloDireitaUrl && (
               <img
                 src={p.seloDireitaUrl}
                 alt="Elemento decorativo"
-                className="absolute -top-8 -right-6 h-16 w-16 object-contain opacity-90"
+                className="absolute -top-6 -right-6 h-16 w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300"
                 loading="lazy"
               />
             )}
-            <div
-              className="rounded-2xl border shadow-sm p-6 bg-white/80 backdrop-blur"
-              style={{ borderColor: "hsl(var(--teal))" }}
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-                <div className="order-2 sm:order-1 flex flex-col items-center text-center">
-                  <p className="text-lg md:text-xl font-medium">
+            <div className="relative rounded-3xl bg-gradient-to-br from-white to-teal-50 border-2 border-teal/20 shadow-xl shadow-teal/10 p-8 hover:shadow-2xl hover:shadow-teal/20 transition-all duration-300 hover:scale-105 overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-br from-teal/5 to-transparent" />
+              <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                <div className="order-2 sm:order-1 text-center sm:text-left">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-teal/10 rounded-2xl mb-4">
+                    <svg className="w-8 h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <p className="text-lg font-semibold text-gray-700 mb-4">
                     {p.tituloFechamento}
                   </p>
-                  <span className="font-bold text-5xl md:text-6xl tracking-tight text-primary">
+                  <span className="block text-5xl md:text-6xl font-black text-teal mb-2">
                     {p.valorFechamento}
                   </span>
+                  <p className="text-sm text-gray-500">Por contrato fechado</p>
                 </div>
                 <div className="order-1 sm:order-2">
                   {p.imagemDireitaUrl && (
@@ -140,22 +165,37 @@ export default function Indicacao(props: IndicacaoProps) {
           </div>
         </div>
 
-        <div
-          className="mt-8 rounded-2xl border bg-card shadow-sm px-6 py-5 flex flex-col md:flex-row md:items-center gap-4"
-          style={{ borderColor: "hsl(var(--border))" }}
-        >
-          <h3 className="text-3xl md:text-4xl font-extrabold tracking-tight text-primary leading-none">
-            {p.tituloDesconto}
-          </h3>
-          <p className="text-lg md:text-xl flex-1">{p.subtituloDesconto}</p>
+        <div className="relative rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-200 shadow-xl shadow-amber-100 px-8 py-6 mb-12 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-orange-500/5" />
+          <div className="relative flex flex-col md:flex-row md:items-center gap-6">
+            <div className="flex items-center gap-4">
+              <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center shadow-lg">
+                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+                </svg>
+              </div>
+              <div>
+                <h3 className="text-3xl md:text-4xl font-black text-amber-600 leading-none">
+                  {p.tituloDesconto}
+                </h3>
+                <p className="text-amber-700 font-medium">Para o indicado</p>
+              </div>
+            </div>
+            <div className="flex-1">
+              <p className="text-lg md:text-xl text-gray-700 font-medium">{p.subtituloDesconto}</p>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-8 flex justify-center">
+        <div className="text-center">
           <a
             href={p.ctaHref}
-            className="inline-flex items-center justify-center rounded-full border-2 border-primary px-8 py-3 font-extrabold text-sm md:text-base transition hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring text-primary"
+            className="group inline-flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary px-10 py-4 font-bold text-lg text-white transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/25 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30"
           >
             {p.ctaLabel}
+            <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
           </a>
         </div>
       </div>

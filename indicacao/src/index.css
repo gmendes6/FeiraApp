@@ -151,4 +151,15 @@
     color: transparent;
     background-clip: text;
   }
+  .text-gradient-blue-light {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--blue-light) / 0.95) 0%,
+      hsl(var(--blue-light) / 0.8) 35%,
+      hsl(var(--blue-main) / 0.6) 100%
+    );
+    -webkit-background-clip: text;
+    color: transparent;
+    background-clip: text;
+  }
 }
