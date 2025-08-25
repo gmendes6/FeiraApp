@@ -1,5 +1,6 @@
 import logoMultiluzSolar from "@/assets/logoMultiluzSolar.png";
 import { Button } from "./button";
+import { theme } from "@/theme/theme";
 
 const Navigation = () => {
   const navItems = [
@@ -12,10 +13,10 @@ const Navigation = () => {
 
   return (
     <nav className="w-full bg-background border-b border-border sticky top-0 z-50 backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
-            <div className="flex-shrink-0 mr-8 ml-[-1rem] sm:ml-[-1.5rem] lg:ml-[-2rem]">
+            <div className="flex-shrink-0 mr-8">
               <img
                 src={logoMultiluzSolar}
                 alt="Multiluz Solar"
@@ -32,7 +33,20 @@ const Navigation = () => {
               </a>
             ))}
           </div>
-          <Button variant="teal" size="sm">
+          <Button
+            size="sm"
+            className="rounded-full transition-colors duration-200"
+            style={{
+              backgroundColor: theme.colors.success,
+              color: "#fff",
+            }}
+            onMouseEnter={(e) =>
+              (e.currentTarget.style.backgroundColor = "#007d73")
+            }
+            onMouseLeave={(e) =>
+              (e.currentTarget.style.backgroundColor = theme.colors.success)
+            }
+          >
             Indique Agora
           </Button>
         </div>

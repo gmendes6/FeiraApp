@@ -1,4 +1,5 @@
 import React from "react";
+import { theme } from "@/theme/theme";
 
 export type HowItWorksProps = { className?: string };
 
@@ -52,7 +53,8 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
                           {/* Camada de sombra deslocada */}
                           <span
                             aria-hidden
-                            className="absolute inset-0 translate-x-[6px] translate-y-[6px] text-blue-deep font-black opacity-95 select-none"
+                            className="absolute inset-0 translate-x-[6px] translate-y-[6px] font-black opacity-95 select-none"
+                            style={{ color: theme.colors.primary }}
                           >
                             {word}
                           </span>
@@ -60,7 +62,7 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
                           <span
                             className="relative z-10 font-black text-white"
                             style={{
-                              WebkitTextStroke: "4px hsl(var(--blue-deep))",
+                              WebkitTextStroke: `4px ${theme.colors.primary}`,
                               paintOrder: "stroke fill",
                             }}
                           >
@@ -68,7 +70,10 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
                           </span>
                         </>
                       ) : (
-                        <span className="relative z-10 font-black text-blue-main">
+                        <span
+                          className="relative z-10 font-black"
+                          style={{ color: theme.colors.primary }}
+                        >
                           {word}
                         </span>
                       )}
@@ -78,16 +83,19 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
               </h2>
             </div>
 
-            <p className="text-lg sm:text-xl font-medium text-neutral-900">
+            <p
+              className="text-lg sm:text-xl font-medium"
+              style={{ color: theme.colors.primary }}
+            >
               É super fácil e rápido!
             </p>
 
             {/* Estrelas */}
-    <div className="inline-flex self-center items-center gap-1.5 sm:gap-2 bg-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-[0_5px_0_0_rgba(0,0,0,0.15)] border border-amber-400/40 relative">
+            <div className="inline-flex self-center items-center gap-1.5 sm:gap-2 bg-white px-5 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-[0_5px_0_0_rgba(0,0,0,0.15)] border border-amber-400/40 relative">
               {[...Array(5)].map((_, i) => (
                 <svg
                   key={i}
-      className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 drop-shadow-[0_0_4px_rgba(245,158,11,0.6)]"
+                  className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 drop-shadow-[0_0_4px_rgba(245,158,11,0.6)]"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                   aria-hidden
@@ -99,16 +107,20 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
           </div>
 
           {/* Coluna Direita: Passos */}
-      <div className="flex flex-col gap-5 sm:gap-6">
+          <div className="flex flex-col gap-5 sm:gap-6">
             {steps.map((s) => (
               <div
                 key={s.titulo}
-        className="bg-white rounded-[2.2rem] sm:rounded-[3rem] px-6 sm:px-8 py-5 sm:py-6 shadow-sm border border-blue-light/30 flex flex-col gap-1.5 sm:gap-2 hover:shadow-blue/10 transition-shadow"
+                className="bg-white rounded-[2.2rem] sm:rounded-[3rem] px-6 sm:px-8 py-5 sm:py-6 shadow-sm border flex flex-col gap-1.5 sm:gap-2 transition-shadow"
+                style={{ borderColor: theme.colors.blue500 }}
               >
-                <h3 className="text-blue-main font-semibold text-sm">
+                <h3
+                  className="font-semibold text-sm"
+                  style={{ color: theme.colors.primary }}
+                >
                   {s.titulo}
                 </h3>
-        <p className="text-neutral-700 text-sm leading-relaxed text-balance">
+                <p className="text-neutral-700 text-sm leading-relaxed text-balance">
                   {s.texto}
                 </p>
               </div>
@@ -118,10 +130,14 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
               Para mais informações, consulte nosso FAQ.
             </p>
 
-      <div className="mt-2 w-full sm:w-auto">
+            <div className="mt-2 w-full sm:w-auto">
               <a
                 href="#indicar"
-        className="relative inline-flex items-center justify-center w-full sm:w-auto rounded-full border-2 border-blue-light px-8 sm:px-10 py-3.5 sm:py-4 font-bold text-white bg-[linear-gradient(135deg,hsl(var(--blue-deep)),hsl(var(--blue-main)),hsl(var(--blue-light)))] text-sm md:text-base transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-main/40 shadow-lg shadow-blue/20 hover:shadow-blue/30 hover:scale-[1.02] after:content-[''] after:absolute after:inset-x-0 after:-bottom-1 after:h-2 after:rounded-full after:bg-blue-deep/70 hover:after:bg-blue-deep"
+                className="relative inline-flex items-center justify-center w-full sm:w-auto rounded-full border-2 px-8 sm:px-10 py-3.5 sm:py-4 font-bold text-white text-sm md:text-base transition-all duration-300 focus-visible:outline-none shadow-lg hover:scale-[1.02]"
+                style={{
+                  borderColor: theme.colors.blue500,
+                  background: `linear-gradient(135deg, ${theme.colors.primaryDark}, ${theme.colors.primary}, ${theme.colors.primaryLight})`,
+                }}
               >
                 Partiu Ganhar, Quero Indicar Já!
               </a>
@@ -131,7 +147,10 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
       </div>
       {/* Decorativo inferior */}
       <div className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2">
-        <div className="w-8 h-8 bg-blue-main/50 rounded-full blur-xl" />
+        <div
+          className="w-8 h-8 rounded-full blur-xl"
+          style={{ backgroundColor: theme.colors.blue600, opacity: 0.5 }}
+        />
       </div>
     </section>
   );
