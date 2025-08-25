@@ -18,7 +18,7 @@ const HeroSection = () => {
       {/* Textura / ruído suave opcional */}
       <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay bg-[radial-gradient(circle_at_40%_30%,#fff,transparent_70%)]" />
       {/* Decorative Elements (escondidos em telas muito pequenas) */}
-      <div className="hidden xs:block">
+      <div className="pointer-events-none absolute inset-0 hidden sm:block">
         <DecorativeStarIcon className="top-20 left-10" size="sm" />
         <DecorativeStarIcon className="top-32 right-20" size="lg" />
         <DecorativeCoinIcon className="top-10 right-10" size="sm" />
