@@ -5,8 +5,8 @@ const faqs = [
     q: "O que é um lead potencial para o programa?",
     a: (
       <>
-        Um lead potencial é uma pessoa que demonstra interesse na Multiluz e
-        tem uma alta probabilidade de se tornar cliente. No contexto do programa
+        Um lead potencial é uma pessoa que demonstra interesse na Multiluz e tem
+        uma alta probabilidade de se tornar cliente. No contexto do programa
         Indique &amp; Ganhe, os <strong>leads potenciais</strong> são decisores
         de empresas e agências, como gestores ou coordenadores de marketing, que
         trabalham em organizações que precisam gerenciar múltiplos canais, fazer

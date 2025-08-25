@@ -86,14 +86,17 @@ export default function Indicacao(props: IndicacaoProps) {
             <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
             Suas Recompensas
           </div>
-          <h2 id="rewards-inline-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+          <h2
+            id="rewards-inline-heading"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4"
+          >
             Ganhe por cada <span className="text-gradient-blue">indicação</span>
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Quanto mais você indica, mais você ganha. É simples assim!
           </p>
         </div>
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12 items-stretch">
           <div className="relative group h-full">
             {p.seloEsquerdaUrl && (
@@ -109,8 +112,18 @@ export default function Indicacao(props: IndicacaoProps) {
               <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center w-full">
                 <div className="order-2 sm:order-1 text-center sm:text-left sm:col-span-1">
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-teal/10 rounded-2xl mb-4">
-                    <svg className="w-8 h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    <svg
+                      className="w-8 h-8 text-teal"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                      />
                     </svg>
                   </div>
                   <p className="text-lg font-semibold text-gray-700 mb-4">
@@ -122,7 +135,10 @@ export default function Indicacao(props: IndicacaoProps) {
                   <p className="text-sm text-gray-500">Por reunião realizada</p>
                 </div>
                 {/* Coluna vazia para manter o mesmo layout do card da direita */}
-                <div className="order-1 sm:order-2 hidden sm:block" aria-hidden="true" />
+                <div
+                  className="order-1 sm:order-2 hidden sm:block"
+                  aria-hidden="true"
+                />
               </div>
             </div>
           </div>
@@ -141,8 +157,18 @@ export default function Indicacao(props: IndicacaoProps) {
               <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center w-full">
                 <div className="order-2 sm:order-1 text-center sm:text-left">
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-teal/10 rounded-2xl mb-4">
-                    <svg className="w-8 h-8 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    <svg
+                      className="w-8 h-8 text-teal"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
                     </svg>
                   </div>
                   <p className="text-lg font-semibold text-gray-700 mb-4">
@@ -174,8 +200,18 @@ export default function Indicacao(props: IndicacaoProps) {
           <div className="relative flex flex-col md:flex-row md:items-center gap-6">
             <div className="flex items-center gap-4">
               <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center shadow-lg">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+                <svg
+                  className="w-8 h-8 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"
+                  />
                 </svg>
               </div>
               <div>
@@ -186,7 +222,9 @@ export default function Indicacao(props: IndicacaoProps) {
               </div>
             </div>
             <div className="flex-1">
-              <p className="text-lg md:text-xl text-gray-700 font-medium">{p.subtituloDesconto}</p>
+              <p className="text-lg md:text-xl text-gray-700 font-medium">
+                {p.subtituloDesconto}
+              </p>
             </div>
           </div>
         </div>
@@ -197,8 +235,18 @@ export default function Indicacao(props: IndicacaoProps) {
             className="group inline-flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary px-10 py-4 font-bold text-lg text-white transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/25 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30"
           >
             {p.ctaLabel}
-            <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            <svg
+              className="w-5 h-5 group-hover:translate-x-1 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M13 7l5 5m0 0l-5 5m5-5H6"
+              />
             </svg>
           </a>
         </div>

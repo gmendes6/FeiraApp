@@ -19,11 +19,11 @@ const HeroSection = () => {
       {/* Textura / ruído suave opcional */}
       <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay bg-[radial-gradient(circle_at_40%_30%,#fff,transparent_70%)]" />
       {/* Decorative Elements */}
-  <DecorativeStarIcon className="top-20 left-10" size="sm" />
-  <DecorativeStarIcon className="top-32 right-20" size="lg" />
-  <DecorativeCoinIcon className="top-10 right-10" size="sm" />
-  <DecorativeCoinIcon className="top-40 left-20" size="md" />
-  <DecorativeCoinIcon className="bottom-20 right-10" size="lg" />
+      <DecorativeStarIcon className="top-20 left-10" size="sm" />
+      <DecorativeStarIcon className="top-32 right-20" size="lg" />
+      <DecorativeCoinIcon className="top-10 right-10" size="sm" />
+      <DecorativeCoinIcon className="top-40 left-20" size="md" />
+      <DecorativeCoinIcon className="bottom-20 right-10" size="lg" />
       <DecorativeSparkle className="top-16 left-1/4" />
       <DecorativeSparkle className="top-60 right-1/4" />
       <DecorativeSparkle className="bottom-32 left-1/3" />

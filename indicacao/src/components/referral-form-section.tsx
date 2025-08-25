@@ -1,15 +1,3 @@
-import React from "react";
-
-/**
- * HeroIndiqueEGanhe
- *
- * A clean, responsive React + Tailwind component based on the shared markup.
- * - Background cover image with color overlay
- * - Left column: headline + bullet steps + decorative images
- * - Right column: embedded Jotform inside a card
- * - Fully configurable via props
- */
-
 export default function HeroIndiqueEGanhe({
   bgImage = "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_93023.png",
   overlayColor = "#1d3b9e", // base da camada inferior
@@ -93,9 +81,7 @@ export default function HeroIndiqueEGanhe({
             <ol className="mt-8 space-y-5 relative before:absolute before:left-3 before:top-0 before:h-full before:w-px before:bg-white/15">
               {steps.map((step, i) => (
                 <li key={i} className="relative pl-12 group">
-                  <span
-                    className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full ring-2 ring-white/25 bg-white/10 backdrop-blur text-sm font-semibold text-white shadow-sm group-hover:bg-white/15 transition-colors"
-                  >
+                  <span className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center rounded-full ring-2 ring-white/25 bg-white/10 backdrop-blur text-sm font-semibold text-white shadow-sm group-hover:bg-white/15 transition-colors">
                     {i + 1}
                   </span>
                   <p className="text-white/90 text-base md:text-lg leading-relaxed">
@@ -132,7 +118,8 @@ export default function HeroIndiqueEGanhe({
                   />
                 </div>
                 <div className="mt-4 text-xs text-center text-white/70">
-                  Seus dados são tratados conforme nossa Política de Privacidade.
+                  Seus dados são tratados conforme nossa Política de
+                  Privacidade.
                 </div>
               </div>
             </div>

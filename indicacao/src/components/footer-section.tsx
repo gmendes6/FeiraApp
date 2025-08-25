@@ -12,11 +12,27 @@ const linksCol2 = [
 ];
 
 const socialLinks = [
-  { icon: Instagram, href: "https://www.instagram.com/multiluz/", label: "Instagram" },
-  { icon: Linkedin, href: "https://www.linkedin.com/company/multiluz", label: "LinkedIn" },
-  { icon: Facebook, href: "https://www.facebook.com/multiluz", label: "Facebook" },
+  {
+    icon: Instagram,
+    href: "https://www.instagram.com/multiluz/",
+    label: "Instagram",
+  },
+  {
+    icon: Linkedin,
+    href: "https://www.linkedin.com/company/multiluz",
+    label: "LinkedIn",
+  },
+  {
+    icon: Facebook,
+    href: "https://www.facebook.com/multiluz",
+    label: "Facebook",
+  },
   { icon: Twitter, href: "https://twitter.com/multiluz", label: "Twitter" },
-  { icon: Youtube, href: "https://www.youtube.com/@multiluz", label: "YouTube" },
+  {
+    icon: Youtube,
+    href: "https://www.youtube.com/@multiluz",
+    label: "YouTube",
+  },
 ];
 
 export default function FooterSection() {
@@ -68,7 +84,7 @@ export default function FooterSection() {
             </ul>
           </nav>
 
-            {/* Recursos */}
+          {/* Recursos */}
           <nav aria-label="Recursos" className="lg:col-span-1">
             <h3 className="text-sm font-semibold tracking-wide uppercase text-white/60 mb-4">
               Recursos
@@ -116,7 +132,8 @@ export default function FooterSection() {
         <div className="mt-8 flex flex-col md:flex-row items-center gap-4 justify-between text-xs text-white/60">
           <div className="flex items-center gap-2">
             <span>
-              © {new Date().getFullYear()} Multiluz. Todos os direitos reservados.
+              © {new Date().getFullYear()} Multiluz. Todos os direitos
+              reservados.
             </span>
           </div>
           <div className="flex flex-wrap gap-4">
