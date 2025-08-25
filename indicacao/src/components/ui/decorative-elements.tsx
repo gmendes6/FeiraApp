@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import coinIcon from "@/assets/coinIcon.png";
 
 interface DecorativeStarProps {
   className?: string;
@@ -57,6 +58,36 @@ export const DecorativeSparkle = ({ className }: { className?: string }) => {
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
         <path d="M12 0l1.5 6L20 6l-5 4 2 6-5-4-5 4 2-6-5-4 6.5 0L12 0z"/>
       </svg>
+    </div>
+  );
+};
+
+// Novo: usar imagem coinIcon.png fornecida pelo usuário
+interface DecorativeCoinIconProps {
+  className?: string;
+  size?: "sm" | "md" | "lg";
+}
+
+export const DecorativeCoinIcon = ({ className, size = "md" }: DecorativeCoinIconProps) => {
+  const sizeClasses = {
+    sm: "w-12 h-12",
+    md: "w-20 h-20",
+    lg: "w-28 h-28"
+  } as const;
+
+  return (
+    <div className={cn(
+      "absolute animate-float-slow select-none pointer-events-none",
+      sizeClasses[size],
+      className
+    )}>
+      <img
+        src={coinIcon}
+        alt="Moeda decorativa"
+        className="w-full h-full object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)]"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   );
 };

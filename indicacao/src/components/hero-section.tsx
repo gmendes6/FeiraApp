@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import {
   DecorativeStar,
-  DecorativeCoin,
+  DecorativeCoinIcon,
   DecorativeSparkle,
 } from "@/components/ui/decorative-elements";
 // BannerImage removido para simplificar conforme layout da imagem
@@ -21,9 +21,9 @@ const HeroSection = () => {
       {/* Decorative Elements */}
       <DecorativeStar className="top-20 left-10" size="sm" />
       <DecorativeStar className="top-32 right-20" size="lg" />
-      <DecorativeCoin className="top-10 right-10" size="sm" />
-      <DecorativeCoin className="top-40 left-20" size="md" />
-      <DecorativeCoin className="bottom-20 right-10" size="lg" />
+  <DecorativeCoinIcon className="top-10 right-10" size="sm" />
+  <DecorativeCoinIcon className="top-40 left-20" size="md" />
+  <DecorativeCoinIcon className="bottom-20 right-10" size="lg" />
       <DecorativeSparkle className="top-16 left-1/4" />
       <DecorativeSparkle className="top-60 right-1/4" />
       <DecorativeSparkle className="bottom-32 left-1/3" />
