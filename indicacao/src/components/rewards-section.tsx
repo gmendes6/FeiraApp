@@ -57,7 +57,7 @@ export default function Indicacao(props: IndicacaoProps) {
     <section
       id="rewards"
       className={cn(
-        "relative w-full bg-gradient-to-br from-background via-primary/5 to-background text-foreground overflow-hidden",
+        "relative w-full bg-gradient-to-br from-background via-primary/5 to-background text-foreground overflow-hidden scroll-mt-28",
         props.className
       )}
       aria-labelledby="rewards-inline-heading"

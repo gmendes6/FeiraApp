@@ -31,7 +31,7 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
     <section
       id="como-funciona"
       aria-labelledby="como-funciona-heading"
-      className={`relative w-full ${className}`}
+      className={`relative w-full scroll-mt-28 ${className}`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
