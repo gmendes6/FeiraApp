@@ -10,4 +10,13 @@ export default defineConfig({
       "@": "/src",
     },
   },
+  optimizeDeps: {
+    include: ["gsap", "gsap/ScrollTrigger"],
+  },
+  build: {
+    rollupOptions: {
+      // Ensure gsap plugins aren't treeshaken accidentally
+      external: [],
+    },
+  },
 });

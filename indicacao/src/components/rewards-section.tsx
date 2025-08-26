@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils";
 import { theme } from "@/theme/theme";
+import { AnimatedContent } from "@/components/reactbits/AnimatedContent";
+import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 
 export type IndicacaoProps = {
   valorReuniao?: string;
@@ -41,7 +43,7 @@ const defaults: Required<
   tituloDesconto: "Primeira conta de luz gratuita",
   subtituloDesconto: "no fechamento de um kit com a Multiluz!",
   ctaLabel: "Tô na Jogada, Quero Minhas Recompensas!",
-  ctaHref: "#",
+  ctaHref: "#indicar",
   seloEsquerdaUrl:
     "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_43302.svg",
   seloDireitaUrl:
@@ -53,12 +55,17 @@ const defaults: Required<
 };
 
 export default function Indicacao(props: IndicacaoProps) {
-  const p = { ...defaults, ...props };
+  const p = {
+    ...defaults,
+    ...props,
+    // Garantir fallback quando vier string vazia
+    ctaLabel: props.ctaLabel?.trim() ? props.ctaLabel : defaults.ctaLabel,
+  };
   return (
     <section
       id="rewards"
       className={cn(
-        "relative w-full bg-gradient-to-br from-background via-primary/5 to-background text-foreground overflow-hidden scroll-mt-28",
+        "relative w-full bg-gradient-to-br from-background via-primary/5 tto-background text-foreground overflow-hidden scroll-mt-28",
         props.className
       )}
       aria-labelledby="rewards-inline-heading"
@@ -114,143 +121,125 @@ export default function Indicacao(props: IndicacaoProps) {
 
         {/* Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-12 items-stretch">
-          {/* Card 1 */}
-          <div className="relative group h-full">
-            {p.seloEsquerdaUrl && (
-              <img
-                src={p.seloEsquerdaUrl}
-                alt="Elemento decorativo"
-                className="absolute -top-6 -left-6 h-14 w-14 sm:h-16 sm:w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 z-20"
-                loading="lazy"
-              />
-            )}
-            <div className="relative h-full rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white to-teal-50 border-2 border-teal/20 shadow-xl shadow-teal/10 p-6 sm:p-8 hover:shadow-2xl hover:shadow-teal/20 transition-all duration-300 hover:scale-[1.03] sm:hover:scale-105 overflow-hidden flex">
-              <div className="absolute inset-0 bg-gradient-to-br from-teal/5 to-transparent" />
-              <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center w-full">
-                <div className="order-2 sm:order-1 text-center sm:text-left sm:col-span-1">
-                  <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 bg-teal/10 rounded-2xl mb-4">
-                    <span className="text-teal text-xl sm:text-2xl font-bold">
-                      ①
-                    </span>
-                  </div>
-                  <p className="text-base sm:text-lg font-semibold text-gray-700 mb-2 sm:mb-4">
-                    {p.tituloReuniao}
-                  </p>
-                  <span className="block text-4xl sm:text-5xl md:text-6xl font-black text-teal mb-2">
-                    {p.valorReuniao}
-                  </span>
-                  <p className="text-sm text-gray-500">Por reunião realizada</p>
-                </div>
-                <div
-                  className="order-1 sm:order-2 hidden sm:block"
-                  aria-hidden="true"
+          {/* Card 1 atualizado */}
+          <AnimatedContent distance={80}>
+            <div className="relative group h-full">
+              {p.seloEsquerdaUrl && (
+                <img
+                  src={p.seloEsquerdaUrl}
+                  alt="Elemento decorativo"
+                  className="absolute -top-6 -left-6 h-14 w-14 sm:h-16 sm:w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 z-20"
+                  loading="lazy"
                 />
-              </div>
-            </div>
-          </div>
-          {/* Card 2 */}
-          <div className="relative group h-full">
-            {p.seloDireitaUrl && (
-              <img
-                src={p.seloDireitaUrl}
-                alt="Elemento decorativo"
-                className="absolute -top-6 -right-6 h-14 w-14 sm:h-16 sm:w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 z-20"
-                loading="lazy"
-              />
-            )}
-            <div className="relative h-full rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white to-teal-50 border-2 border-teal/20 shadow-xl shadow-teal/10 p-6 sm:p-8 hover:shadow-2xl hover:shadow-teal/20 transition-all duration-300 hover:scale-[1.03] sm:hover:scale-105 overflow-hidden flex">
-              <div className="absolute inset-0 bg-gradient-to-br from-teal/5 to-transparent" />
-              <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 items-center w-full">
-                <div className="order-2 sm:order-1 text-center sm:text-left">
-                  <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 bg-teal/10 rounded-2xl mb-4">
-                    <span className="text-teal text-xl sm:text-2xl font-bold">
-                      ②
-                    </span>
-                  </div>
-                  <p className="text-base sm:text-lg font-semibold text-gray-700 mb-2 sm:mb-4">
-                    {p.tituloFechamento}
+              )}
+              <SpotlightCard className="relative h-full rounded-3xl border-teal/30 bg-gradient-to-br from-white to-teal-50 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
+                <div className="flex flex-col gap-4">
+                  <h3 className="text-lg sm:text-xl font-bold text-teal-900 leading-tight">
+                    {p.tituloReuniao}
+                  </h3>
+                  <p className="text-4xl sm:text-5xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-teal-600 to-teal-400">
+                    {p.valorReuniao}
                   </p>
-                  <span className="block text-4xl sm:text-5xl md:text-6xl font-black text-teal mb-2">
+                  <p className="text-sm text-teal-700/80">
+                    Pelo agendamento e realização da primeira reunião
+                    qualificada.
+                  </p>
+                </div>
+              </SpotlightCard>
+            </div>
+          </AnimatedContent>
+          {/* Card 2 atualizado */}
+          <AnimatedContent distance={80} delay={0.1}>
+            <div className="relative group h-full">
+              {p.seloDireitaUrl && (
+                <img
+                  src={p.seloDireitaUrl}
+                  alt="Elemento decorativo"
+                  className="absolute -top-6 -right-6 h-14 w-14 sm:h-16 sm:w-16 object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 z-20"
+                  loading="lazy"
+                />
+              )}
+              <SpotlightCard
+                className="relative h-full rounded-3xl border-blue-300/40 bg-gradient-to-br from-white to-blue-50 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02]"
+                spotlightColor="rgba(59,130,246,0.25)"
+              >
+                <div className="flex flex-col gap-4">
+                  <h3 className="text-lg sm:text-xl font-bold text-sky-900 leading-tight">
+                    {p.tituloFechamento}
+                  </h3>
+                  <p className="text-4xl sm:text-5xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-sky-400">
                     {p.valorFechamento}
-                  </span>
-                  <p className="text-sm text-gray-500">Por contrato fechado</p>
+                  </p>
+                  <p className="text-sm text-sky-700/80">
+                    Assim que o primeiro pagamento do novo contrato é
+                    confirmado.
+                  </p>
                 </div>
-                <div
-                  className="order-1 sm:order-2 hidden sm:flex items-center justify-center"
-                  aria-hidden="true"
-                >
-                  {p.imagemDireitaUrl && (
-                    <img
-                      src={p.imagemDireitaUrl}
-                      alt="Ilustração contratação"
-                      className="mx-auto w-full max-w-[200px] object-contain drop-shadow-sm"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
+              </SpotlightCard>
+            </div>
+          </AnimatedContent>
+        </div>
+
+        {/* Desconto indicado atualizado */}
+        <AnimatedContent distance={70}>
+          <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-200 shadow-xl shadow-amber-100 px-6 sm:px-8 py-8 mb-12 overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-orange-500/5" />
+            <div className="relative flex flex-col md:flex-row md:items-center gap-6">
+              <div className="flex items-center gap-4">
+                <div className="h-14 w-14 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 text-white flex items-center justify-center font-black text-xl shadow-lg">
+                  %
                 </div>
+                <div>
+                  <p className="text-sm font-semibold text-amber-700 uppercase tracking-wide">
+                    Benefício Exclusivo
+                  </p>
+                  <h3 className="text-xl sm:text-2xl font-bold text-amber-900 leading-tight">
+                    {p.tituloDesconto}
+                  </h3>
+                </div>
+              </div>
+              <div className="flex-1">
+                <p className="text-base sm:text-lg text-amber-800/80 font-medium">
+                  {p.subtituloDesconto}
+                </p>
+                <p className="text-xs mt-2 text-amber-700/70">
+                  Válido nas duas primeiras mensalidades do plano contratado.
+                </p>
               </div>
             </div>
           </div>
-        </div>
+        </AnimatedContent>
 
-        {/* Desconto indicado */}
-        <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-200 shadow-xl shadow-amber-100 px-6 sm:px-8 py-6 mb-12 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 to-orange-500/5" />
-          <div className="relative flex flex-col md:flex-row md:items-center gap-6">
-            <div className="flex items-center gap-4">
-              <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl flex items-center justify-center shadow-lg">
-                <svg
-                  className="w-8 h-8 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"
-                  />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-amber-600 leading-none text-balance">
-                  {p.tituloDesconto}
-                </h3>
-                <p className="text-amber-700 font-medium">Para o indicado</p>
-              </div>
-            </div>
-            <div className="flex-1">
-              <p className="text-base sm:text-lg md:text-xl text-gray-700 font-medium text-balance">
-                {p.subtituloDesconto}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* CTA */}
-        <div className="text-center px-2">
-          <a
-            href={p.ctaHref}
-            className="group inline-flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary px-8 sm:px-10 py-4 font-bold text-base sm:text-lg text-white transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/25 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 w-full sm:w-auto"
-          >
-            {p.ctaLabel}
-            <svg
-              className="w-5 h-5 group-hover:translate-x-1 transition-transform"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+        {/* CTA atualizado */}
+        <AnimatedContent distance={60}>
+          <div className="text-center px-2">
+            <a
+              href={p.ctaHref}
+              aria-label={p.ctaLabel}
+              title={p.ctaLabel}
+              className="group inline-flex items-center justify-center gap-3 rounded-full px-10 sm:px-12 py-4 font-bold text-base sm:text-lg text-white transition-all duration-300 hover:scale-105 hover:shadow-xl focus:outline-none focus-visible:ring-4 w-full sm:w-auto border-2 hover:opacity-95"
+              style={{
+                borderColor: theme.colors.primary,
+                background: `linear-gradient(90deg, ${theme.colors.primary}, ${theme.colors.primaryLight})`,
+              }}
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M13 7l5 5m0 0l-5 5m5-5H6"
-              />
-            </svg>
-          </a>
-        </div>
+              {p.ctaLabel}
+              <svg
+                className="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 7l5 5m0 0l-5 5m5-5H6"
+                />
+              </svg>
+            </a>
+          </div>
+        </AnimatedContent>
       </div>
     </section>
   );

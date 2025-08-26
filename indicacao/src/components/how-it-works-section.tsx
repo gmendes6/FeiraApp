@@ -1,5 +1,7 @@
 import React from "react";
 import { theme } from "@/theme/theme";
+import { AnimatedContent } from "@/components/reactbits/AnimatedContent";
+import { SpotlightCard } from "@/components/reactbits/SpotlightCard";
 
 export type HowItWorksProps = { className?: string };
 
@@ -108,40 +110,45 @@ const HowItWorks: React.FC<HowItWorksProps> = ({ className = "" }) => {
 
           {/* Coluna Direita: Passos */}
           <div className="flex flex-col gap-5 sm:gap-6">
-            {steps.map((s) => (
-              <div
-                key={s.titulo}
-                className="bg-white rounded-[2.2rem] sm:rounded-[3rem] px-6 sm:px-8 py-5 sm:py-6 shadow-sm border flex flex-col gap-1.5 sm:gap-2 transition-shadow"
-                style={{ borderColor: theme.colors.blue500 }}
-              >
-                <h3
-                  className="font-semibold text-sm"
-                  style={{ color: theme.colors.primary }}
+            {steps.map((s, idx) => (
+              <AnimatedContent key={s.titulo} distance={60} delay={idx * 0.05}>
+                <SpotlightCard
+                  className="rounded-3xl px-6 sm:px-8 py-6 shadow-md border flex flex-col gap-2 transition-all hover:shadow-xl bg-white/60 backdrop-blur"
+                  style={{ borderColor: theme.colors.blue500 }}
                 >
-                  {s.titulo}
-                </h3>
-                <p className="text-neutral-700 text-sm leading-relaxed text-balance">
-                  {s.texto}
-                </p>
-              </div>
+                  <h3
+                    className="font-semibold text-sm tracking-wide uppercase"
+                    style={{ color: theme.colors.primary }}
+                  >
+                    {s.titulo}
+                  </h3>
+                  <p className="text-neutral-700 text-sm leading-relaxed text-balance">
+                    {s.texto}
+                  </p>
+                </SpotlightCard>
+              </AnimatedContent>
             ))}
 
-            <p className="text-xs text-neutral-800 font-semibold mt-4">
-              Para mais informações, consulte nosso FAQ.
-            </p>
+            <AnimatedContent distance={40} delay={0.3}>
+              <p className="text-xs text-neutral-800 font-semibold mt-2">
+                Para mais informações, consulte nosso FAQ.
+              </p>
+            </AnimatedContent>
 
-            <div className="mt-2 w-full sm:w-auto">
-              <a
-                href="#indicar"
-                className="relative inline-flex items-center justify-center w-full sm:w-auto rounded-full border-2 px-8 sm:px-10 py-3.5 sm:py-4 font-bold text-white text-sm md:text-base transition-all duration-300 focus-visible:outline-none shadow-lg hover:scale-[1.02]"
-                style={{
-                  borderColor: theme.colors.blue500,
-                  background: `linear-gradient(135deg, ${theme.colors.primaryDark}, ${theme.colors.primary}, ${theme.colors.primaryLight})`,
-                }}
-              >
-                Partiu Ganhar, Quero Indicar Já!
-              </a>
-            </div>
+            <AnimatedContent distance={40} delay={0.35}>
+              <div className="mt-2 w-full sm:w-auto">
+                <a
+                  href="#indicar"
+                  className="relative inline-flex items-center justify-center w-full sm:w-auto rounded-full border-2 px-8 sm:px-10 py-3.5 sm:py-4 font-bold text-white text-sm md:text-base transition-all duration-300 focus-visible:outline-none shadow-lg hover:scale-[1.04]"
+                  style={{
+                    borderColor: theme.colors.blue500,
+                    background: `linear-gradient(135deg, ${theme.colors.primaryDark}, ${theme.colors.primary}, ${theme.colors.primaryLight})`,
+                  }}
+                >
+                  Partiu Ganhar, Quero Indicar Já!
+                </a>
+              </div>
+            </AnimatedContent>
           </div>
         </div>
       </div>
