@@ -284,8 +284,10 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
                       height: { xs: 480, sm: 520, md: 560 },
                       border: 0,
                       borderRadius: { xs: 1, sm: 2 },
+                      overflow: "hidden",
                     }}
                     allow="geolocation; microphone; camera; fullscreen"
+                    scrolling="no"
                   />
                 </Paper>
                 <Typography
