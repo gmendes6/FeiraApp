@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { DecorativeStarIcon } from "@/components/ui/decorative-elements";
+import { theme } from "@/theme/theme";
 
 const faqs = [
   {
@@ -191,7 +192,7 @@ export default function FaqMultiluz() {
   };
 
   return (
-  <section className="relative mb-16 scroll-mt-28" id="faq">
+    <section className="relative mb-16 scroll-mt-28" id="faq">
       {/* Faixa decorativa superior (opcional) */}
       <div className="absolute inset-x-0 -top-10 mx-auto w-full max-w-5xl px-4">
         <DecorativeStarIcon className="hidden md:block absolute top-3 left-1/2 -translate-x-1/2 h-14 w-14 opacity-80" />
@@ -201,12 +202,27 @@ export default function FaqMultiluz() {
         {/* Título */}
 
         <div className="text-center pt-16 md:pt-24 pb-6">
-          <img
-            src="https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_169198855747474993.svg"
-            alt="Elementos decorativos"
-            className="mx-auto h-24 w-auto object-contain opacity-90"
-            loading="lazy"
-          />
+          <div className="mx-auto flex justify-center relative">
+            <span
+              aria-hidden
+              className="absolute inset-0 translate-x-[6px] translate-y-[6px] font-black select-none text-4xl sm:text-5xl md:text-6xl"
+              style={{
+                color: theme.colors.primary,
+              }}
+            >
+              FAQ
+            </span>
+            <span
+              className="relative z-10 font-black text-4xl sm:text-5xl md:text-6xl"
+              style={{
+                WebkitTextStroke: `6px ${theme.colors.primary}`,
+                paintOrder: "stroke fill",
+                color: "white",
+              }}
+            >
+              FAQ
+            </span>
+          </div>
           <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-gray-900">
             Dúvidas Frequentes
           </h2>

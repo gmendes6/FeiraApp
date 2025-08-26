@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { theme } from "@/theme/theme";
 
 export type IndicacaoProps = {
   valorReuniao?: string;
@@ -67,17 +68,31 @@ export default function Indicacao(props: IndicacaoProps) {
         <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-teal/10 rounded-full blur-3xl" />
       </div>
-      {p.faixaTopoUrl && (
-        <div className="pointer-events-none select-none">
-          <img
-            src={p.faixaTopoUrl}
-            alt="Faixa decorativa"
-            className="mx-auto max-w-4xl w-full object-cover object-center aspect-[704/125]"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      )}
+      <div>
+        <h2
+          id="rewards-heading"
+          className="font-black leading-[1.07] text-2xl sm:text-3xl md:text-4xl xl:text-5xl tracking-tight space-y-1 sm:space-y-2 text-center w-full flex justify-center"
+        >
+          <span className="inline-block relative text-center">
+            <span
+              aria-hidden
+              className="absolute inset-0 translate-x-[6px] translate-y-[6px] font-black opacity-95 select-none"
+              style={{ color: theme.colors.primary }}
+            >
+              Descubra os prêmios incríveis <br /> esperando por você!
+            </span>
+            <span
+              className="relative z-10 font-black text-white"
+              style={{
+                WebkitTextStroke: `4px ${theme.colors.primary}`,
+                paintOrder: "stroke fill",
+              }}
+            >
+              Descubra os prêmios incríveis <br /> esperando por você!
+            </span>
+          </span>
+        </h2>
+      </div>
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         {/* Heading */}

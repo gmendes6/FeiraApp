@@ -1,4 +1,5 @@
 import arrowIcon from "@/assets/arrowIcon.png";
+import { theme } from "@/theme/theme";
 
 export default function HeroIndiqueEGanhe({
   bgImage = "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_93023.png",
@@ -59,7 +60,7 @@ export default function HeroIndiqueEGanhe({
         />
       </div>
 
-  <div className="relative mx-auto max-w-6xl px-4 py-10 md:py-16 lg:py-20">
+      <div className="relative mx-auto max-w-6xl px-4 py-10 md:py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Left column */}
           <div className="order-2 lg:order-1">
@@ -82,17 +83,33 @@ export default function HeroIndiqueEGanhe({
               ))}
             </ol>
 
-            {/* Helper illustration */}
-            {helperImage ? (
-              <div className="mt-4 max-w-lg">
-                <img
-                  src={helperImage}
-                  alt=""
-                  className="h-auto w-full object-contain"
-                  draggable={false}
-                />
-              </div>
-            ) : null}
+            <div className="mt-4 max-w-lg">
+              <h2
+                id="indique-heading"
+                className="font-black leading-[1.07] text-2xl sm:text-3xl md:text-4xl xl:text-5xl tracking-tight text-center w-full flex justify-center"
+              >
+                <span className="inline-block relative text-center">
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 translate-x-[6px] translate-y-[6px] font-black opacity-95 select-none"
+                    style={{ color: "white" }}
+                  >
+                    Chegou a hora de você indicar!
+                  </span>
+                  <span
+                    className="relative z-10 font-black"
+                    style={{
+                      WebkitTextStroke: "4px white",
+                      paintOrder: "stroke fill",
+                      color: theme.colors.primary,
+                    }}
+                  >
+                    Chegou a hora de você indicar!
+                  </span>
+                </span>
+              </h2>
+            </div>
+
             {badgeImage ? (
               <div className="flex items-center justify-center mt-1">
                 <div className="relative h-32 w-80 -rotate-6 select-none">
