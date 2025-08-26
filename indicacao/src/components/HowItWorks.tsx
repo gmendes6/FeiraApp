@@ -14,24 +14,28 @@ export type HowItWorksMUIProps = { className?: string };
 
 const steps = [
   {
-    titulo: "1° Passo",
+    titulo: "1º Passo",
+    subtitulo: "Envie a indicação.",
     texto:
-      "Fale com a pessoa interessada na Multiluz e cadastre os dados dela no nosso formulário de indicação.",
+      "Preencha nosso formulário com nome, WhatsApp, cidade e, se tiver, o valor em média que o seu indicado paga mensalmente de luz.",
   },
   {
-    titulo: "2° Passo",
+    titulo: "2º Passo",
+    subtitulo: "Diagnóstico gratuito.",
     texto:
-      "Nossa equipe entra em cena, agendando uma conversa com a pessoa indicada para apresentar a plataforma.",
+      "Nossa equipe entra em contato com sua indicação, faz a análise do consumo e apresenta a melhor solução para economizar.",
   },
   {
-    titulo: "3° Passo",
+    titulo: "3º Passo",
+    subtitulo: "Acompanhamento pelo WhatsApp.",
     texto:
-      "Caso a indicação seja um lead potencial* e a reunião ocorrer, você recebe a primeira recompensa.",
+      "Você recebe as atualizações do atendimento da sua indicação e pode tirar dúvidas com a nossa equipe.",
   },
   {
-    titulo: "4° Passo",
+    titulo: "4º Passo",
+    subtitulo: "Contrato fechado = você recebe!",
     texto:
-      "Se ela fechar o contrato com a Multiluz, assim que o 1° pagamento for efetuado, você recebe a 2ª recompensa!",
+      "Se o indicado contratar, você ganha até R$ 400, de acordo com a faixa de kWh produzida pela usina contratada.",
   },
 ];
 
@@ -54,20 +58,17 @@ const HowItWorksMUI: React.FC<HowItWorksMUIProps> = () => {
                   fontWeight: 900,
                   fontSize: { xs: 22, sm: 32, md: 42, lg: 52 },
                   lineHeight: { xs: 1.1, md: 1.07 },
-                  textTransform: "uppercase",
+                  textTransform: "none",
                   display: "flex",
                   flexDirection: "column",
                   gap: { xs: 0.2, sm: 0.5 },
                   textAlign: { xs: "center", md: "left" },
                 }}
               >
-                {["Entenda", "Como", "Funciona", "O Programa"].map((w) => {
-                  const outlined = ["Entenda", "Funciona"].includes(w);
+                {["Entenda", "como", "funciona", "o nosso", "programa"].map((w) => {
+                  const outlined = ["entenda", "funciona"].includes(w.toLowerCase());
                   return (
-                    <Box
-                      key={w}
-                      sx={{ position: "relative", display: "block" }}
-                    >
+                    <Box key={w} sx={{ position: "relative", display: "block" }}>
                       {outlined && (
                         <Box
                           aria-hidden
@@ -90,8 +91,7 @@ const HowItWorksMUI: React.FC<HowItWorksMUIProps> = () => {
                           color: outlined ? "#fff" : "primary.main",
                           ...(outlined
                             ? {
-                                WebkitTextStroke: (theme) =>
-                                  `3px ${theme.palette.primary.main}`,
+                                WebkitTextStroke: (theme) => `3px ${theme.palette.primary.main}`,
                                 paintOrder: "stroke fill",
                               }
                             : {}),
@@ -143,6 +143,12 @@ const HowItWorksMUI: React.FC<HowItWorksMUIProps> = () => {
                   </Box>
                 ))}
               </Box>
+              <Typography
+                variant="caption"
+                sx={{ mt: 1, textAlign: { xs: "center", md: "left" }, color: "grey.800", fontWeight: "bold" }}
+              >
+                Mais de 500 pessoas já participaram.
+              </Typography>
             </Stack>
           </Grid>
           <Grid item xs={12} md={6}>
@@ -211,6 +217,13 @@ const HowItWorksMUI: React.FC<HowItWorksMUIProps> = () => {
                       }}
                     >
                       {s.titulo}
+                    </Typography>
+                    <Typography
+                      variant="subtitle2"
+                      fontWeight={700}
+                      sx={{ color: "text.primary" }}
+                    >
+                      {s.subtitulo}
                     </Typography>
                     <Typography
                       variant="body2"

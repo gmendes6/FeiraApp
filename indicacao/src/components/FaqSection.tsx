@@ -5,15 +5,14 @@ import { DecorativeStarIcon } from "@/components/ui/decorative-elements";
 type Faq = { q: string; a: React.ReactNode };
 const faqs: Faq[] = [
   {
-    q: "O que é um lead potencial para o programa?",
+    q: "O que é uma indicação potencial para o programa?",
     a: (
       <>
-        Um lead potencial é uma pessoa que demonstra interesse na Multiluz e tem
-        uma alta probabilidade de se tornar cliente. No contexto do programa
-        Indique &amp; Ganhe, os <strong>leads potenciais</strong> são decisores
-        de empresas e agências, como gestores ou coordenadores de marketing, que
-        trabalham em organizações que precisam gerenciar múltiplos canais, fazer
-        relacionamento com os consumidores e obter insights estratégicos.
+        Uma indicação com potencial tem conta de luz alta e incidência solar na
+        maior parte do dia: casas próprias; comércios que ficam ligados o dia
+        todo (padaria, mercado, barbearia, academia); empresas com galpão ou
+        terreno; condomínios, igrejas e escolas com áreas comuns; e
+        sítios/fazendas com bombas ou irrigação.
       </>
     ),
   },
@@ -27,7 +26,17 @@ const faqs: Faq[] = [
     ),
   },
   {
-    q: "Qual é o limite de indicações que posso fazer?",
+    q: "Como vou saber se minha indicação foi aceita?",
+    a: (
+      <>
+        Após enviar sua indicação, você poderá entrar em contato com o nosso
+        setor de pré-vendas e saber se ela foi recebida com sucesso. Mais tarde,
+        entraremos em contato para informar sobre o status da indicação.
+      </>
+    ),
+  },
+  {
+    q: "Qual o limite de indicações que posso fazer?",
     a: (
       <>
         Não há limite! Você pode indicar quantas pessoas quiser e maximizar suas
@@ -36,22 +45,12 @@ const faqs: Faq[] = [
     ),
   },
   {
-    q: "Como vou saber se minha indicação foi aceita?",
+    q: "Quando e como recebo o pagamento do meu pix?",
     a: (
       <>
-        Após enviar sua indicação, você receberá um e-mail de confirmação para
-        saber que ela foi recebida com sucesso. Mais tarde, entraremos em
-        contato para informar sobre a validação e status da indicação.
-      </>
-    ),
-  },
-  {
-    q: "Quando e como recebo minhas recompensas?",
-    a: (
-      <>
-        Assim que a pessoa indicada fechar um contrato de 6 meses e efetuar o
-        primeiro pagamento, você receberá um e-mail com detalhes sobre como
-        resgatar suas recompensas.
+        Assim que a pessoa indicada fechar um contrato e efetuar o pagamento de
+        80% do valor da usina, você receberá uma mensagem solicitando os seus
+        dados para transferência.
       </>
     ),
   },
@@ -60,13 +59,13 @@ const faqs: Faq[] = [
     a: (
       <>
         Infelizmente, as recompensas só são concedidas após a confirmação do
-        primeiro pagamento. Se o contrato for cancelado antes disso, a indicação
-        não será considerada válida para fins de premiação.
+        pagamento. Se o contrato for cancelado antes disso, a indicação não será
+        considerada válida para fins de premiação.
       </>
     ),
   },
   {
-    q: "Posso participar do programa mesmo que eu não seja cliente da Multiluz?",
+    q: "Posso participar do programa mesmo não sendo cliente da Multiluz Solar?",
     a: (
       <>
         Claro! Nosso programa de indicação está aberto a todos,
@@ -75,11 +74,11 @@ const faqs: Faq[] = [
     ),
   },
   {
-    q: "Posso indicar pessoas que já são clientes da Multiluz?",
+    q: "Posso indicar pessoas que já estejam em contato com a Multiluz Solar ou já sejam clientes?",
     a: (
       <>
         Infelizmente não, o programa de indicação se destina apenas a novos
-        clientes que ainda não têm contrato com a Multiluz.
+        clientes que ainda não têm contato com a Multiluz Solar.
       </>
     ),
   },
@@ -87,16 +86,10 @@ const faqs: Faq[] = [
     q: "Como acompanho o status das minhas indicações?",
     a: (
       <>
-        Você pode entrar em contato com o nosso time pelo e-mail{" "}
-        <a
-          href="mailto:indiqueeganhe@Multiluz.com.br"
-          style={{ textDecoration: "underline" }}
-        >
-          indiqueeganhe@Multiluz.com.br
-        </a>
-        . Eles estarão prontos para fornecer informações atualizadas sobre o
-        andamento das suas indicações e responder a quaisquer perguntas que você
-        possa ter sobre o programa.
+        Você pode entrar em contato com o nosso time, pelo WhatsApp
+        (31)9938-5752. Eles estarão prontos para fornecer informações
+        atualizadas sobre o andamento das suas indicações e responder a
+        quaisquer perguntas que você possa ter sobre o programa.
       </>
     ),
   },
@@ -104,15 +97,9 @@ const faqs: Faq[] = [
     q: "E se eu tiver alguma dúvida durante o processo?",
     a: (
       <>
-        Ficamos à disposição! Nosso time, pelo e-mail{" "}
-        <a
-          href="mailto:indiqueeganhe@Multiluz.com.br"
-          style={{ textDecoration: "underline" }}
-        >
-          indiqueeganhe@Multiluz.com.br
-        </a>
-        , estará pronto para esclarecer todas as suas dúvidas e garantir que
-        você tenha a melhor experiência possível no programa.
+        Ficamos à disposição! Nosso time, pelo WhatsApp (31)9938-5752, estará
+        pronto para esclarecer todas as suas dúvidas e garantir que você tenha a
+        melhor experiência possível no programa.
       </>
     ),
   },
@@ -263,8 +250,8 @@ const FaqSectionMUI: React.FC = () => {
         maxWidth="md"
         sx={{
           px: { xs: 3, sm: 4, md: 6 },
-          pt: { xs: 12, sm: 16, md: 24 },
-          pb: { xs: 4, sm: 6 },
+          pt: { xs: 4, sm: 6, md: 8 },
+          pb: { xs: 1, sm: 2 },
         }}
       >
         <Box textAlign="center" mb={{ xs: 5, sm: 6 }}>

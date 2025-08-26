@@ -6,6 +6,7 @@ import {
   ReferralFormSection as ReferralFormSection,
   FaqSection as FAQSection,
   FooterSection as FooterSection,
+  RegulamentoSection as RegulamentoSection,
 } from "@/components";
 const Index = () => {
   return (
@@ -21,6 +22,7 @@ const Index = () => {
       <HowItWorksSection />
       <RewardsSection />
       <ReferralFormSection />
+      <RegulamentoSection />
       <FAQSection />
       <FooterSection />
     </div>
