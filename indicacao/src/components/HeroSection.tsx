@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { Box, Container, Stack, Typography, Button } from "@mui/material";
 import {
   DecorativeStarIcon,
@@ -9,6 +9,46 @@ import VideoLorena from "@/assets/videoLorena.mp4";
 import { theme } from "@/theme/theme";
 
 const HeroSectionMUI: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [thumbnailUrl, setThumbnailUrl] = useState<string>("");
+
+  useEffect(() => {
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+
+    if (!video || !canvas) return;
+
+    const captureThumbnail = () => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      ctx.drawImage(video, 0, 0);
+
+      const dataURL = canvas.toDataURL("image/jpeg", 0.8);
+      setThumbnailUrl(dataURL);
+    };
+
+    const handleLoadedData = () => {
+      // Define o tempo específico do vídeo para a thumbnail (em segundos)
+      video.currentTime = 0.31; // Altere este valor para o segundo desejado
+    };
+
+    const handleSeeked = () => {
+      captureThumbnail();
+    };
+
+    video.addEventListener("loadeddata", handleLoadedData);
+    video.addEventListener("seeked", handleSeeked);
+
+    return () => {
+      video.removeEventListener("loadeddata", handleLoadedData);
+      video.removeEventListener("seeked", handleSeeked);
+    };
+  }, []);
+
   return (
     <Box
       id="hero"
@@ -164,11 +204,11 @@ const HeroSectionMUI: React.FC = () => {
                 }}
               >
                 <span style={{ display: "block" }}>
-                  Ganhe até{" "}
-                  <span style={{ whiteSpace: "nowrap" }}>R$ 1.000</span>
+                  Ganhe até <strong>R$ 400,00</strong> por pessoa
                 </span>
-                <span style={{ display: "block" }}>indicando pessoas</span>
-                <span style={{ display: "block" }}>para a Multiluz!</span>
+                <span style={{ display: "block" }}>
+                  indicando para a Multiluz Solar
+                </span>
               </Typography>
 
               <Typography
@@ -181,10 +221,11 @@ const HeroSectionMUI: React.FC = () => {
                   px: { xs: 1, sm: 0 },
                 }}
               >
-                Receba <strong>R$ 500 por reunião</strong> e mais{" "}
-                <strong>R$ 500 pela contratação</strong> da Multiluz. E seus
-                indicados? Eles começam com <strong>50% de desconto</strong> nas
-                duas primeiras mensalidades.
+                Indique amigos, familiares ou empresas e receba de{" "}
+                <strong>R$ 150</strong> a <strong>R$ 400</strong> de recompensa
+                quando a contratação for concluída. E suas indicações? Elas
+                recebem condições de pagamento exclusivas por terem vindo
+                através de você!
               </Typography>
 
               <Button
@@ -242,7 +283,9 @@ const HeroSectionMUI: React.FC = () => {
                 >
                   <div className="absolute inset-[10px] rounded-[1.8rem] overflow-hidden bg-black">
                     <video
+                      ref={videoRef}
                       src={VideoLorena}
+                      poster={thumbnailUrl}
                       className="w-full h-full object-cover"
                       controls
                       preload="metadata"
@@ -250,6 +293,7 @@ const HeroSectionMUI: React.FC = () => {
                     >
                       Seu navegador não suporta a reprodução de vídeo.
                     </video>
+                    <canvas ref={canvasRef} style={{ display: "none" }} />
                   </div>
                 </Box>
               </Box>

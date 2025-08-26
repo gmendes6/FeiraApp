@@ -1,4 +1,5 @@
 import React from "react";
+import { createPortal } from "react-dom";
 import {
   Box,
   Container,
@@ -8,7 +9,7 @@ import {
   Button,
   Stack,
 } from "@mui/material";
-import { AnimatedContent } from "@/components/reactbits/AnimatedContent";
+import { DecorativeStarIcon } from "@/components/ui/decorative-elements";
 
 export interface RewardsSectionMUIProps {
   valorReuniao?: string;
@@ -30,14 +31,10 @@ const defaults = {
   valorFechamento: "R$ 500",
   tituloReuniao: "Se a sua indicação virar uma reunião, você ganha",
   tituloFechamento: "Se a sua indicação fechar conosco, você ganha mais",
-  tituloDesconto: "Primeira conta de luz gratuita",
-  subtituloDesconto: "no fechamento de um kit com a Multiluz!",
+  tituloDesconto: "Condições de pagamento exclusivas para usinas solares.",
+  subtituloDesconto: "",
   ctaLabel: "Tô na Jogada, Quero Minhas Recompensas!",
   ctaHref: "#indicar",
-  seloEsquerdaUrl:
-    "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_43302.svg",
-  seloDireitaUrl:
-    "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_43302.svg",
   imagemDireitaUrl:
     "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_169172364098772863.svg",
 };
@@ -48,10 +45,52 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
     ...props,
     ctaLabel: props.ctaLabel?.trim() ? props.ctaLabel : defaults.ctaLabel,
   };
+
+  const sectionRef = React.useRef<HTMLDivElement | null>(null);
+  const [portalEl, setPortalEl] = React.useState<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    const el = document.createElement("div");
+    el.setAttribute("data-rewards-star-portal", "");
+    el.style.position = "absolute";
+    el.style.zIndex = "99999";
+    el.style.pointerEvents = "none";
+    el.style.transform = "translateX(-50%)";
+    document.body.appendChild(el);
+    setPortalEl(el);
+
+    const updatePosition = () => {
+      if (!sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      el.style.left = `${rect.left + window.scrollX + rect.width / 2}px`;
+      el.style.top = `${rect.top + window.scrollY - 30}px`;
+      el.style.width = `0px`;
+      el.style.height = `0px`;
+    };
+
+    updatePosition();
+    window.addEventListener("scroll", updatePosition, { passive: true });
+    window.addEventListener("resize", updatePosition);
+
+    return () => {
+      window.removeEventListener("scroll", updatePosition as EventListener);
+      window.removeEventListener("resize", updatePosition as EventListener);
+      el.remove();
+    };
+  }, []);
+
+  const tiers = [
+    { faixa: "Até 500 kWh", valor: "R$ 150,00" },
+    { faixa: "Até 1000 kWh", valor: "R$ 200,00" },
+    { faixa: "Até 2000 kWh", valor: "R$ 250,00" },
+    { faixa: "Até 3000 kWh", valor: "R$ 350,00" },
+    { faixa: "Acima de 4000 kWh", valor: "R$ 400,00" },
+  ];
   return (
     <Box
       id="rewards"
       component="section"
+      ref={sectionRef}
       sx={{
         position: "relative",
         scrollMarginTop: 112,
@@ -106,30 +145,12 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
           }}
         />
       )}
-      {p.imagemDireitaUrl && (
-        <Box
-          component="img"
-          src={p.imagemDireitaUrl}
-          alt=""
-          aria-hidden
-          loading="lazy"
-          sx={{
-            position: "absolute",
-            bottom: -20,
-            right: { xs: -80, md: -40 },
-            width: { xs: 340, sm: 420, md: 520 },
-            opacity: 0.35,
-            pointerEvents: "none",
-            filter: "drop-shadow(0 8px 18px rgba(0,0,0,0.25))",
-          }}
-        />
-      )}
-      <Container maxWidth="lg" sx={{ py: { xs: 8, sm: 12, md: 14 } }}>
-        <Box textAlign="center" mb={{ xs: 8, sm: 10 }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 6, sm: 8, md: 10 } }}>
+        <Box textAlign="center" mb={{ xs: 5, sm: 7 }}>
           <Box
             sx={{
               fontWeight: 900,
-              fontSize: { xs: 20, sm: 32, md: 42, lg: 50 },
+              fontSize: { xs: 18, sm: 28, md: 36, lg: 42 },
               lineHeight: { xs: 1.1, md: 1.07 },
               position: "relative",
               display: "inline-block",
@@ -146,7 +167,7 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
                 opacity: 0.95,
               }}
             >
-              Descubra os prêmios incríveis <br /> esperando por você!
+              Descubra como faturar <br /> com suas indicações!
             </Box>
             <Box
               sx={{
@@ -154,11 +175,11 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
                 zIndex: 1,
                 color: "#fff",
                 WebkitTextStroke: (theme) =>
-                  `4px ${theme.palette.primary.main}`,
+                  `3px ${theme.palette.primary.main}`,
                 paintOrder: "stroke fill",
               }}
             >
-              Descubra os prêmios incríveis <br /> esperando por você!
+              Descubra como faturar <br /> com suas indicações!
             </Box>
           </Box>
         </Box>
@@ -172,18 +193,18 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
               position: "relative",
               bgcolor: "primary.main",
               color: "#fff",
-              px: { xs: 2.5, sm: 3 },
-              py: { xs: 1, sm: 1.1 },
+              px: { xs: 2, sm: 2.5 },
+              py: { xs: 0.6, sm: 0.8 },
               borderRadius: 999,
-              fontSize: { xs: 13, sm: 14 },
+              fontSize: { xs: 12, sm: 13 },
               fontWeight: 600,
-              mb: { xs: 2.5, sm: 3 },
+              mb: { xs: 2, sm: 2.5 },
             }}
           >
             <Box
               sx={{
-                width: 8,
-                height: 8,
+                width: 6,
+                height: 6,
                 borderRadius: "50%",
                 bgcolor: "#fff",
                 animation: "pulse 1.6s ease-in-out infinite",
@@ -195,285 +216,210 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
             />
             Suas Recompensas
           </Box>
+
           <Typography
-            variant="h3"
-            fontWeight={700}
-            sx={{ fontSize: { xs: 24, sm: 32, md: 40, lg: 46 }, mb: 1 }}
-          >
-            Ganhe por cada{" "}
-            <Box
-              component="span"
-              sx={{
-                background: "linear-gradient(90deg,#1d3b9e,#4a70d2)",
-                color: "transparent",
-                WebkitBackgroundClip: "text",
-              }}
-            >
-              indicação
-            </Box>
-          </Typography>
-          <Typography
-            sx={{ 
-              color: "text.secondary", 
-              maxWidth: 640, 
+            sx={{
+              color: "text.secondary",
+              maxWidth: 640,
               mx: "auto",
               fontSize: { xs: 14, sm: 16 },
-              px: { xs: 2, sm: 0 }
+              px: { xs: 2, sm: 0 },
             }}
-          >
-            Quanto mais você indica, mais você ganha. É simples assim!
-          </Typography>
+          ></Typography>
         </Box>
 
         <Grid
           container
-          spacing={{ xs: 4, sm: 5, md: 6 }}
-          mb={{ xs: 8, sm: 10 }}
+          spacing={{ xs: 2, sm: 2.5 }}
+          mb={{ xs: 4, sm: 6 }}
           alignItems="stretch"
-          sx={{ position: "relative" }}
         >
-          {[
-            {
-              selo: p.seloEsquerdaUrl,
-              baseGrad: "linear-gradient(135deg,#ffffff,#e6fffa)",
-              titulo: p.tituloReuniao,
-              valor: p.valorReuniao,
-              grad: "linear-gradient(to right,#0d9488,#14b8a6)",
-              desc: "Pelo agendamento e realização da primeira reunião qualificada.",
-              color: "#0f766e",
-              spotlight: "rgba(13,148,136,0.25)",
-            },
-            {
-              selo: p.seloDireitaUrl,
-              baseGrad: "linear-gradient(135deg,#ffffff,#eff6ff)",
-              titulo: p.tituloFechamento,
-              valor: p.valorFechamento,
-              grad: "linear-gradient(to right,#1d4ed8,#3b82f6)",
-              desc: "Assim que o primeiro pagamento do novo contrato é confirmado.",
-              color: "primary.main",
-              spotlight: "rgba(59,130,246,0.30)",
-            },
-          ].map((card, idx) => (
-            <Grid key={idx} item xs={12} md={6}>
-              <AnimatedContent distance={80} delay={idx * 0.1}>
-                <Box sx={{ position: "relative", height: "100%" }}>
-                  {card.selo && (
-                    <Box
-                      component="img"
-                      src={card.selo}
-                      alt="Selo"
-                      loading="lazy"
-                      sx={{
-                        position: "absolute",
-                        top: -32,
-                        [idx === 0 ? "left" : "right"]: -32,
-                        width: { xs: 56, sm: 64 },
-                        height: { xs: 56, sm: 64 },
-                        objectFit: "contain",
-                        opacity: 0.9,
-                        transition: "transform .35s",
-                        zIndex: 2,
-                        "&:hover": { transform: "scale(1.08)" },
-                      }}
-                    />
-                  )}
-                  <Paper
-                    elevation={6}
-                    onPointerMove={(e) => {
-                      const el = e.currentTarget as HTMLElement;
-                      const r = el.getBoundingClientRect();
-                      el.style.setProperty(
-                        "--spotlight-x",
-                        e.clientX - r.left + "px"
-                      );
-                      el.style.setProperty(
-                        "--spotlight-y",
-                        e.clientY - r.top + "px"
-                      );
-                    }}
-                    onPointerLeave={(e) => {
-                      const el = e.currentTarget as HTMLElement;
-                      el.style.removeProperty("--spotlight-x");
-                      el.style.removeProperty("--spotlight-y");
-                    }}
+          <Grid item xs={12} md={5}>
+            <Box
+              sx={{
+                height: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: { xs: "center", md: "flex-start" },
+              }}
+            >
+              <Typography
+                sx={{
+                  fontWeight: 900,
+                  fontSize: { xs: 22, sm: 26, md: 32 },
+                  lineHeight: 1.1,
+                  color: "#0f172a",
+                  textAlign: { xs: "center", md: "left" },
+                }}
+              >
+                Quanto você ganha por indicação
+              </Typography>
+            </Box>
+          </Grid>
+          <Grid item xs={12} md={7}>
+            <Stack spacing={{ xs: 1.5, sm: 2 }}>
+              {tiers.map((t, i) => (
+                <Paper
+                  key={t.faixa}
+                  elevation={6}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 1.5,
+                    p: { xs: 0.9, sm: 1.1 },
+                    borderRadius: 999,
+                    background: "#fff",
+                    boxShadow: "0 8px 22px -10px rgba(0,0,0,0.12)",
+                  }}
+                >
+                  <Box
                     sx={{
-                      position: "relative",
-                      p: { xs: 4, sm: 5 },
-                      height: "100%",
-                      borderRadius: "32px",
-                      border: "1px solid rgba(255,255,255,0.15)",
-                      background: card.baseGrad,
-                      overflow: "hidden",
+                      width: 30,
+                      height: 30,
+                      borderRadius: "50%",
+                      background: (theme) =>
+                        `linear-gradient(135deg, ${theme.palette.primary.light}, ${theme.palette.primary.main})`,
                       display: "flex",
-                      flexDirection: "column",
-                      gap: 3,
-                      transition: "transform .55s, box-shadow .55s",
-                      boxShadow: "0 10px 26px -8px rgba(0,0,0,0.15)",
-                      "&:hover": {
-                        transform: "translateY(-4px) scale(1.04)",
-                        boxShadow: "0 22px 46px -12px rgba(0,0,0,0.28)",
-                      },
-                      "&:before": {
-                        content: '""',
-                        position: "absolute",
-                        inset: 0,
-                        background:
-                          "radial-gradient(circle at var(--spotlight-x,50%) var(--spotlight-y,50%), " +
-                          card.spotlight +
-                          ", transparent 65%)",
-                        opacity: 0.0,
-                        transition: "opacity .5s",
-                        pointerEvents: "none",
-                      },
-                      "&:hover:before": { opacity: 1 },
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "#fff",
+                      fontWeight: 900,
                     }}
+                    aria-hidden
                   >
-                    <Box
-                      sx={{
-                        position: "relative",
-                        zIndex: 1,
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: 3,
-                      }}
-                    >
-                      <Typography
-                        variant="h6"
-                        fontWeight={700}
-                        sx={{ color: card.color, lineHeight: 1.25 }}
-                      >
-                        {card.titulo}
-                      </Typography>
-                      <Typography
-                        variant="h3"
-                        fontWeight={900}
-                        sx={{
-                          fontSize: { xs: 40, sm: 54 },
-                          background: card.grad,
-                          WebkitBackgroundClip: "text",
-                          color: "transparent",
-                          letterSpacing: "-.5px",
-                        }}
-                      >
-                        {card.valor}
-                      </Typography>
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          color:
-                            idx === 0
-                              ? "rgba(15,118,110,0.75)"
-                              : "rgba(29,78,216,0.75)",
-                          fontWeight: 500,
-                        }}
-                      >
-                        {card.desc}
-                      </Typography>
-                    </Box>
-                    {/* Imagem decorativa interna opcional (apenas no segundo card para exemplo) */}
-                    {idx === 1 && p.imagemDireitaUrl && (
-                      <Box
-                        component="img"
-                        src={p.imagemDireitaUrl}
-                        alt=""
-                        aria-hidden
-                        loading="lazy"
-                        sx={{
-                          position: "absolute",
-                          bottom: -10,
-                          right: -10,
-                          width: { xs: 140, sm: 160 },
-                          opacity: 0.18,
-                          pointerEvents: "none",
-                        }}
-                      />
-                    )}
-                  </Paper>
-                </Box>
-              </AnimatedContent>
-            </Grid>
-          ))}
+                    ★
+                  </Box>
+                  <Typography
+                    sx={{ flex: 1, fontWeight: 700, color: "#0f172a" }}
+                  >
+                    {t.faixa}
+                  </Typography>
+                  <Typography sx={{ fontWeight: 900, color: "primary.main" }}>
+                    {t.valor}
+                  </Typography>
+                </Paper>
+              ))}
+            </Stack>
+          </Grid>
         </Grid>
 
         <Paper
           elevation={12}
+          onPointerMove={(e) => {
+            const el = e.currentTarget as HTMLElement;
+            const r = el.getBoundingClientRect();
+            el.style.setProperty("--spotlight-x", e.clientX - r.left + "px");
+            el.style.setProperty("--spotlight-y", e.clientY - r.top + "px");
+          }}
+          onPointerLeave={(e) => {
+            const el = e.currentTarget as HTMLElement;
+            el.style.removeProperty("--spotlight-x");
+            el.style.removeProperty("--spotlight-y");
+          }}
           sx={{
             mb: { xs: 8, sm: 10 },
-            p: { xs: 4, sm: 5, md: 7 },
+            p: { xs: 3, sm: 4, md: 5 },
             background: "linear-gradient(90deg,#fffbeb,#fff7ed)",
             border: "2px solid #fcd34d",
-            borderRadius: { xs: "20px", sm: "24px", md: "28px" },
+            borderRadius: { xs: "24px", sm: "28px", md: "32px" },
+            minHeight: { xs: 140, sm: 170, md: 190 },
+            display: "block",
             position: "relative",
-            overflow: "hidden",
+            overflow: "visible",
+            pr: { xs: 3, sm: 4, md: 12 },
             boxShadow: "0 16px 40px -10px rgba(0,0,0,0.15)",
-          }}
-        >
-          <Box
-            sx={{
+            willChange: "transform, box-shadow",
+            transition: "transform .45s, box-shadow .45s",
+            "&:hover": {
+              transform: "translateY(-4px)",
+              boxShadow: "0 22px 46px -12px rgba(0,0,0,0.28)",
+            },
+            "&:before": {
+              content: '""',
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(90deg,rgba(251,191,36,0.08),rgba(253,186,116,0.08))",
+                "radial-gradient(circle at var(--spotlight-x,50%) var(--spotlight-y,50%), rgba(251,191,36,0.28), rgba(253,186,116,0.0) 60%)",
+              opacity: 0,
+              transition: "opacity .4s",
               pointerEvents: "none",
-            }}
-          />
-          <Stack
-            direction={{ xs: "column", md: "row" }}
-            spacing={6}
-            alignItems="center"
-            sx={{ position: "relative" }}
-          >
-            <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
+            },
+            "&:hover:before": { opacity: 1 },
+          }}
+        >
+          <Grid container alignItems="center" spacing={{ xs: 1.5, md: 3 }}>
+            <Grid item xs={12} md={8}>
+              <Stack direction="row" spacing={2} alignItems="center">
+                <Box
+                  sx={{
+                    width: 52,
+                    height: 52,
+                    background: "linear-gradient(135deg,#fbbf24,#fb923c)",
+                    borderRadius: "50%",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontWeight: 900,
+                    fontSize: 22,
+                    color: "#fff",
+                    boxShadow: "0 6px 14px -2px rgba(0,0,0,0.25)",
+                    flexShrink: 0,
+                  }}
+                >
+                  %
+                </Box>
+                <Box>
+                  <Typography
+                    variant="overline"
+                    fontWeight={700}
+                    sx={{ color: "#b45309", letterSpacing: ".1em" }}
+                  >
+                    E para a pessoa indicada que fechar:
+                  </Typography>
+                  <Typography
+                    variant="h4"
+                    fontWeight={800}
+                    sx={{
+                      color: "#92400e",
+                      lineHeight: 1.1,
+                      fontSize: { xs: 18, sm: 20, md: 22 },
+                    }}
+                  >
+                    {p.tituloDesconto}
+                  </Typography>
+                  {p.subtituloDesconto && (
+                    <Typography
+                      variant="subtitle2"
+                      sx={{ color: "#b45309", mt: 0.5 }}
+                    >
+                      {p.subtituloDesconto}
+                    </Typography>
+                  )}
+                </Box>
+              </Stack>
+            </Grid>
+            <Grid item xs={12} md={4}></Grid>
+          </Grid>
+          {p.imagemDireitaUrl && (
+            <Box
+              sx={{
+                position: "absolute",
+                right: { xs: -16, sm: -24, md: -40 },
+                bottom: { xs: -10, sm: -12, md: -16 },
+                width: { xs: 200, sm: 260, md: 360 },
+                pointerEvents: "none",
+                filter: "drop-shadow(0 12px 28px rgba(0,0,0,0.25))",
+              }}
+            >
               <Box
-                sx={{
-                  width: 64,
-                  height: 64,
-                  background: "linear-gradient(135deg,#fbbf24,#fb923c)",
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: 900,
-                  fontSize: 26,
-                  color: "#fff",
-                  boxShadow: "0 6px 14px -2px rgba(0,0,0,0.25)",
-                }}
-              >
-                %
-              </Box>
-              <Box>
-                <Typography
-                  variant="overline"
-                  fontWeight={700}
-                  sx={{ color: "#b45309", letterSpacing: ".1em" }}
-                >
-                  Benefício Exclusivo
-                </Typography>
-                <Typography
-                  variant="h5"
-                  fontWeight={800}
-                  sx={{ color: "#92400e", lineHeight: 1.1 }}
-                >
-                  {p.tituloDesconto}
-                </Typography>
-              </Box>
+                component="img"
+                src={p.imagemDireitaUrl}
+                alt=""
+                loading="lazy"
+                sx={{ width: "100%", height: "auto", objectFit: "contain" }}
+              />
             </Box>
-            <Box flex={1}>
-              <Typography
-                variant="h6"
-                fontWeight={600}
-                sx={{ color: "#b45309", mb: 0.5 }}
-              >
-                {p.subtituloDesconto}
-              </Typography>
-              <Typography
-                variant="caption"
-                sx={{ color: "rgba(146,64,14,0.75)", fontWeight: 500 }}
-              >
-                Válido nas duas primeiras mensalidades do plano contratado.
-              </Typography>
-            </Box>
-          </Stack>
+          )}
         </Paper>
 
         <Box textAlign="center">
@@ -484,10 +430,10 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
             sx={{
               position: "relative",
               fontWeight: 800,
-              fontSize: { xs: 14, sm: 16 },
+              fontSize: { xs: 13, sm: 15 },
               borderRadius: 999,
-              px: { xs: 6, sm: 8 },
-              py: { xs: 1.8, sm: 2 },
+              px: { xs: 5, sm: 6 },
+              py: { xs: 1.2, sm: 1.6 },
               border: (theme) => `2px solid ${theme.palette.primary.main}`,
               background: (theme) =>
                 `linear-gradient(90deg, ${theme.palette.primary.main}, ${theme.palette.primary.light})`,
@@ -523,6 +469,11 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
           </Button>
         </Box>
       </Container>
+      {portalEl &&
+        createPortal(
+          <DecorativeStarIcon className="hidden md:block h-14 w-14" />,
+          portalEl
+        )}
     </Box>
   );
 };
