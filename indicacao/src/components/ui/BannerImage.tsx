@@ -1,4 +1,3 @@
-import React from "react";
 
 type BannerImageProps = {
   /** URL do SVG/PNG de fundo */

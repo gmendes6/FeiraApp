@@ -11,7 +11,7 @@ export interface AnimatedContentProps {
   initialOpacity?: number;
   animateOpacity?: boolean;
   scale?: number;
-  threshold?: number;
+  threshold?: number; // legacy prop
   delay?: number; // seconds
   className?: string;
   onComplete?: () => void;
