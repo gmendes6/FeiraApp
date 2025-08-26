@@ -42,16 +42,23 @@ const HeroSectionMUI: React.FC = () => {
           textAlign="center"
           gap={{ xs: 4, md: 6 }}
         >
-          <Box flex={1} sx={{ px: { xs: 1, sm: 2, md: 4 }, order: { xs: 2, md: 1 } }}>
-            <Stack spacing={{ xs: 2, sm: 2.5 }} textAlign="center" alignItems="center">
+          <Box
+            flex={1}
+            sx={{ px: { xs: 1, sm: 2, md: 4 }, order: { xs: 2, md: 1 } }}
+          >
+            <Stack
+              spacing={{ xs: 2, sm: 2.5 }}
+              textAlign="center"
+              alignItems="center"
+            >
               <Stack
                 direction="row"
                 alignItems="flex-end"
                 spacing={{ xs: 1, sm: 2 }}
-                sx={{ 
+                sx={{
                   position: "relative",
                   flexWrap: { xs: "wrap", sm: "nowrap" },
-                  justifyContent: "center"
+                  justifyContent: "center",
                 }}
               >
                 <Box
@@ -181,6 +188,18 @@ const HeroSectionMUI: React.FC = () => {
               </Typography>
 
               <Button
+                component="a"
+                href="#how-it-works"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const el = document.getElementById("como-funciona");
+                  if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  } else {
+                    // fallback: change location hash so browser jumps if element renders later
+                    window.location.hash = "como-funciona";
+                  }
+                }}
                 size="large"
                 variant="contained"
                 sx={{
@@ -201,11 +220,13 @@ const HeroSectionMUI: React.FC = () => {
           </Box>
           <Box flex={1} sx={{ order: { xs: 1, md: 2 } }}>
             <Box display="flex" justifyContent="center">
-              <Box sx={{ 
-                maxWidth: { xs: 280, sm: 320, md: 360 },
-                width: "100%",
-                px: { xs: 2, sm: 0 }
-              }}>
+              <Box
+                sx={{
+                  maxWidth: { xs: 280, sm: 320, md: 360 },
+                  width: "100%",
+                  px: { xs: 2, sm: 0 },
+                }}
+              >
                 <Box
                   sx={{
                     width: { xs: 160, sm: 200, md: 240 },
