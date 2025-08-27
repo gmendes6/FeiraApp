@@ -2,6 +2,7 @@ import Navigation from "@/components/ui/navigation";
 import {
   HeroSection as HeroSection,
   HowItWorks as HowItWorksSection,
+  WhoIndicate as WhoIndicateSection,
   RewardsSection as RewardsSection,
   ReferralFormSection as ReferralFormSection,
   FaqSection as FAQSection,
@@ -20,6 +21,7 @@ const Index = () => {
       <Navigation />
       <HeroSection />
       <HowItWorksSection />
+      <WhoIndicateSection />
       <RewardsSection />
       <ReferralFormSection />
       <RegulamentoSection />
