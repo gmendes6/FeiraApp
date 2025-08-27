@@ -1,5 +1,6 @@
 import React from "react";
-import { Box, Container, Grid, Typography, Button } from "@mui/material";
+import { Box, Container, Grid, Typography, Button, Stack } from "@mui/material";
+import RegulamentoPdf from "@/assets/regulamento.pdf";
 
 const RegulamentoSection: React.FC = () => {
   return (
@@ -104,22 +105,31 @@ const RegulamentoSection: React.FC = () => {
               consumo e prazos de pagamento.
             </Typography>
             <Box textAlign={{ xs: "center", md: "left" }}>
-              <Button
-                component="a"
-                href="#pdf-regulamento"
-                variant="outlined"
-                color="primary"
-                size="large"
-                sx={{
-                  fontWeight: 700,
-                  borderRadius: 999,
-                  px: { xs: 3, sm: 4 },
-                  py: { xs: 1, sm: 1.5 },
-                  boxShadow: "0 10px 20px -8px rgba(0,0,0,0.15)",
-                }}
+              <Stack
+                direction={{ xs: "column", sm: "row" }}
+                spacing={2}
+                justifyContent={{ xs: "center", md: "flex-start" }}
+                alignItems="center"
               >
-                Ler o Regulamento
-              </Button>
+                <Button
+                  component="a"
+                  href={RegulamentoPdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="outlined"
+                  color="primary"
+                  size="large"
+                  sx={{
+                    fontWeight: 700,
+                    borderRadius: 999,
+                    px: { xs: 3, sm: 4 },
+                    py: { xs: 1, sm: 1.5 },
+                    boxShadow: "0 10px 20px -8px rgba(0,0,0,0.15)",
+                  }}
+                >
+                  Ler o Regulamento
+                </Button>
+              </Stack>
             </Box>
           </Grid>
         </Grid>
