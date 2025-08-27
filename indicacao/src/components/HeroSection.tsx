@@ -322,7 +322,7 @@ const HeroSectionMUI: React.FC = () => {
         <DecorativeStarIcon className="top-28 right-10" size="lg" />
         <DecorativeCoinIcon className="top-70 right-16" size="md" />
         <DecorativeCoinIcon className="top-44 left-16" size="md" />
-        <DecorativeCoinIcon className="bottom-10 right-24" size="lg" />
+        <DecorativeCoinIcon className="bottom-0 right-24" size="lg" />
         <DecorativeSparkle className="top-12 left-[30%]" />
         <DecorativeSparkle className="top-48 right-[26%]" />
         <DecorativeSparkle className="bottom-16 left-[35%]" />

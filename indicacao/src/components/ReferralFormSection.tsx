@@ -1,6 +1,17 @@
-import React from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { DecorativeStarIcon } from "@/components/ui/decorative-elements";
-import { Box, Container, Grid, Typography, Paper } from "@mui/material";
+import {
+  Box,
+  Container,
+  Grid,
+  Typography,
+  Paper,
+  TextField,
+  Button,
+  Alert,
+  CircularProgress,
+  Stack,
+} from "@mui/material";
 import arrowIcon from "@/assets/arrowIcon.png";
 
 export interface ReferralFormSectionMUIProps {
@@ -11,6 +22,34 @@ export interface ReferralFormSectionMUIProps {
   steps?: string[];
   formSrc?: string;
 }
+
+const API_BASE = import.meta.env.VITE_API_BASE_URL;
+const API_URL = `${API_BASE}/indicacoes`;
+
+const isEmail = (v?: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || "");
+const isPhone = (v?: string) => /^\+?[0-9\s\-()]{8,20}$/.test(v || "");
+
+type FormValues = {
+  nome_indicador: string;
+  email_indicador: string;
+  telefone_indicador?: string;
+  empresa_indicador?: string;
+  nome_cliente: string;
+  email_cliente: string;
+  telefone_cliente?: string;
+  empresa_cliente?: string;
+};
+
+const initialValues: FormValues = {
+  nome_indicador: "",
+  email_indicador: "",
+  telefone_indicador: "",
+  empresa_indicador: "",
+  nome_cliente: "",
+  email_cliente: "",
+  telefone_cliente: "",
+  empresa_cliente: "",
+};
 
 const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
   bgImage = "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_93023.png",
@@ -24,6 +63,75 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
   ],
   formSrc = "https://form.jotform.com/242464989976077?parentURL=https%3A%2F%2Findiqueeganhe.buzzmonitor.com.br%2F&jsForm=true",
 }) => {
+  const [values, setValues] = useState<FormValues>(initialValues);
+  const [loading, setLoading] = useState(false);
+  const [successId, setSuccessId] = useState<number | null>(null);
+  const [errorMsg, setErrorMsg] = useState("");
+  const [cooldownUntil, setCooldownUntil] = useState<number>(0); // debounce visual
+
+  const inCooldown = cooldownUntil > Date.now();
+  const cooldownSeconds = useMemo(() => {
+    const diff = Math.ceil((cooldownUntil - Date.now()) / 1000);
+    return diff > 0 ? diff : 0;
+  }, [cooldownUntil]);
+
+  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setValues((s) => ({ ...s, [name]: value }));
+  }, []);
+
+  const validate = useCallback((): string | null => {
+    if (!values.nome_indicador.trim()) return "Informe seu nome (indicador).";
+    if (!isEmail(values.email_indicador))
+      return "E-mail do indicador inválido.";
+    if (values.telefone_indicador && !isPhone(values.telefone_indicador))
+      return "Telefone do indicador inválido.";
+    if (!values.nome_cliente.trim()) return "Informe o nome do indicado.";
+    if (!isEmail(values.email_cliente)) return "E-mail do indicado inválido.";
+    if (values.telefone_cliente && !isPhone(values.telefone_cliente))
+      return "Telefone do indicado inválido.";
+    return null;
+  }, [values]);
+
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (inCooldown) return; // evita spam
+      setErrorMsg("");
+      setSuccessId(null);
+
+      const v = validate();
+      if (v) {
+        setErrorMsg(v);
+        return;
+      }
+
+      try {
+        setLoading(true);
+        const resp = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(values),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data?.ok) {
+          throw new Error(data?.error || "Falha ao enviar indicação.");
+        }
+        setSuccessId(data.id as number);
+        setValues(initialValues);
+        // aplica debounce visual de 10s pós-sucesso
+        setCooldownUntil(Date.now() + 10_000);
+      } catch (err: any) {
+        setErrorMsg(err.message || "Erro inesperado.");
+        // aplica debounce curto também em erro para evitar flood
+        setCooldownUntil(Date.now() + 5_000);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [inCooldown, validate, values]
+  );
+
   return (
     <Box
       id="indicar"
@@ -275,20 +383,133 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
                     boxShadow: "inset 0 2px 6px rgba(0,0,0,0.06)",
                   }}
                 >
-                  <Box
-                    component="iframe"
-                    title="BR | Comercial | Indique e Ganhe"
-                    src={formSrc}
-                    sx={{
-                      width: "100%",
-                      height: { xs: 480, sm: 520, md: 560 },
-                      border: 0,
-                      borderRadius: { xs: 1, sm: 2 },
-                      overflow: "hidden",
-                    }}
-                    allow="geolocation; microphone; camera; fullscreen"
-                    scrolling="no"
-                  />
+                  <Box component="form" onSubmit={handleSubmit} noValidate>
+                    <Stack spacing={1.5}>
+                      {errorMsg && <Alert severity="error">{errorMsg}</Alert>}
+                      {successId && (
+                        <Alert severity="success">
+                          Indicação enviada! Protocolo #{successId}.
+                        </Alert>
+                      )}
+
+                      <Typography
+                        variant="subtitle2"
+                        fontWeight={800}
+                        sx={{ mt: 0.5 }}
+                      >
+                        Seus dados (indicador)
+                      </Typography>
+                      <TextField
+                        label="Seu nome"
+                        name="nome_indicador"
+                        value={values.nome_indicador}
+                        onChange={handleChange}
+                        required
+                        fullWidth
+                      />
+                      <TextField
+                        label="Seu e-mail"
+                        name="email_indicador"
+                        type="email"
+                        value={values.email_indicador}
+                        onChange={handleChange}
+                        required
+                        fullWidth
+                      />
+                      <TextField
+                        label="Seu telefone (opcional)"
+                        name="telefone_indicador"
+                        placeholder="Ex.: +55 (31) 99999-9999"
+                        value={values.telefone_indicador}
+                        onChange={handleChange}
+                        fullWidth
+                      />
+                      <TextField
+                        label="Sua empresa (opcional)"
+                        name="empresa_indicador"
+                        value={values.empresa_indicador}
+                        onChange={handleChange}
+                        fullWidth
+                      />
+
+                      <Typography
+                        variant="subtitle2"
+                        fontWeight={800}
+                        sx={{ mt: 2 }}
+                      >
+                        Dados do indicado
+                      </Typography>
+                      <TextField
+                        label="Nome do indicado"
+                        name="nome_cliente"
+                        value={values.nome_cliente}
+                        onChange={handleChange}
+                        required
+                        fullWidth
+                      />
+                      <TextField
+                        label="E-mail do indicado"
+                        name="email_cliente"
+                        type="email"
+                        value={values.email_cliente}
+                        onChange={handleChange}
+                        required
+                        fullWidth
+                      />
+                      <TextField
+                        label="Telefone do indicado (opcional)"
+                        name="telefone_cliente"
+                        placeholder="Ex.: +55 (31) 98888-8888"
+                        value={values.telefone_cliente}
+                        onChange={handleChange}
+                        fullWidth
+                      />
+                      <TextField
+                        label="Empresa do indicado (opcional)"
+                        name="empresa_cliente"
+                        value={values.empresa_cliente}
+                        onChange={handleChange}
+                        fullWidth
+                      />
+
+                      <Box
+                        sx={{
+                          display: "flex",
+                          gap: 1,
+                          alignItems: "center",
+                          pt: 0.5,
+                        }}
+                      >
+                        <Button
+                          type="submit"
+                          variant="contained"
+                          disabled={loading || inCooldown}
+                          sx={{
+                            fontWeight: 800,
+                            px: 2.5,
+                          }}
+                        >
+                          {loading ? (
+                            <>
+                              <CircularProgress size={18} sx={{ mr: 1 }} />{" "}
+                              Enviando...
+                            </>
+                          ) : inCooldown ? (
+                            `Aguarde ${cooldownSeconds}s`
+                          ) : (
+                            "Enviar indicação"
+                          )}
+                        </Button>
+                        <Typography
+                          variant="caption"
+                          sx={{ color: "text.secondary" }}
+                        >
+                          Ao enviar, você concorda com a nossa Política de
+                          Privacidade.
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </Box>
                 </Paper>
                 <Typography
                   variant="caption"

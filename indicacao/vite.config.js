@@ -19,4 +19,16 @@ export default defineConfig({
       external: [],
     },
   },
+  server: {
+    port: 5173,
+    host: true,
+    strictPort: true,
+    proxy: {
+      "/v1": {
+        target: "http://localhost:1001", // porta do seu backend
+        changeOrigin: true,
+        secure: false,
+      },
+    },
+  },
 });
