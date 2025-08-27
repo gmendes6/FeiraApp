@@ -2,6 +2,8 @@ import React from "react";
 import { Box, Container, Typography, Button } from "@mui/material";
 import MagicBento from "./reactbits/MagicBento";
 import { theme } from "@/theme/theme";
+import { DecorativeStarIcon } from "./ui/decorative-elements";
+
 const cards = [
   {
     title: "Residências e Famílias 🏢",
@@ -56,8 +58,11 @@ const WhoIndicateSection: React.FC = () => {
       sx={{
         position: "relative",
         scrollMarginTop: 112,
-        background: "linear-gradient(135deg,#ffffff,#f8fbff)",
-        py: { xs: 6, sm: 8, md: 10 },
+        background: "linear-gradient(135deg,#F8F8F8,#f8fbff)",
+        minHeight: { xs: "100vh", sm: 400, md: 500 },
+        display: "flex",
+        alignItems: "center",
+        paddingBottom: { xs: 4, sm: 6, md: 8 },
       }}
     >
       <Container maxWidth="lg">
@@ -73,6 +78,22 @@ const WhoIndicateSection: React.FC = () => {
             }}
           >
             <Box
+              sx={{
+                position: "absolute",
+                insetX: 0,
+                top: 0,
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                pointerEvents: "none",
+                left: 0,
+                right: 0,
+                margin: "0 auto",
+              }}
+            >
+              <DecorativeStarIcon className="hidden md:block h-10 w-10" />
+            </Box>
+            <Box
               aria-hidden
               sx={{
                 position: "absolute",
@@ -81,6 +102,7 @@ const WhoIndicateSection: React.FC = () => {
                 color: "primary.main",
                 opacity: 0.95,
                 fontWeight: 900,
+                marginTop: 2,
               }}
             >
               Quem vale a pena indicar?
@@ -90,6 +112,8 @@ const WhoIndicateSection: React.FC = () => {
                 position: "relative",
                 zIndex: 1,
                 color: "#fff",
+                marginTop: 2,
+
                 WebkitTextStroke: (theme) =>
                   `3px ${theme.palette.primary.main}`,
                 paintOrder: "stroke fill",

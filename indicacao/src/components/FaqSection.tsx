@@ -216,7 +216,7 @@ const FaqItem: React.FC<FaqItemProps> = ({ idx, f, isOpen, onToggle }) => {
 
 const FaqSectionMUI: React.FC = () => {
   const [openMap, setOpenMap] = useState<boolean[]>(() =>
-    faqs.map((_, i) => i === 0)
+    faqs.map(() => false)
   );
   const toggle = (i: number) =>
     setOpenMap((m) => m.map((v, idx) => (idx === i ? !v : v)));
@@ -226,8 +226,12 @@ const FaqSectionMUI: React.FC = () => {
       id="faq"
       sx={{
         scrollMarginTop: 112,
-        mb: { xs: 12, sm: 16 },
+        /* reduzir margem vertical para ficar mais compacto */
+        mb: { xs: 4, sm: 6 },
         position: "relative",
+        minHeight: { xs: "100vh", sm: 380, md: 480 },
+        display: "flex",
+        alignItems: "center",
       }}
     >
       <Box
@@ -244,14 +248,13 @@ const FaqSectionMUI: React.FC = () => {
           margin: "0 auto",
         }}
       >
-        <DecorativeStarIcon className="hidden md:block h-14 w-14" />
+        <DecorativeStarIcon className="hidden md:block h-10 w-10" />
       </Box>
       <Container
         maxWidth="md"
         sx={{
-          px: { xs: 3, sm: 4, md: 6 },
-          pt: { xs: 4, sm: 6, md: 8 },
-          pb: { xs: 1, sm: 2 },
+          px: { xs: 2, sm: 3, md: 4 },
+          py: { xs: 2, sm: 3, md: 4 },
         }}
       >
         <Box textAlign="center" mb={{ xs: 5, sm: 6 }}>
@@ -268,9 +271,9 @@ const FaqSectionMUI: React.FC = () => {
               sx={{
                 position: "absolute",
                 inset: 0,
-                transform: "translate(6px,6px)",
+                transform: "translate(4px,4px)",
                 fontWeight: 900,
-                fontSize: { xs: 32, sm: 48, md: 56, lg: 64 },
+                fontSize: { xs: 24, sm: 36, md: 44, lg: 48 },
                 color: "primary.main",
                 letterSpacing: "-1px",
               }}
@@ -281,10 +284,10 @@ const FaqSectionMUI: React.FC = () => {
               sx={{
                 position: "relative",
                 fontWeight: 900,
-                fontSize: { xs: 32, sm: 48, md: 56, lg: 64 },
+                fontSize: { xs: 24, sm: 36, md: 44, lg: 48 },
                 color: "#fff",
                 WebkitTextStroke: (theme) =>
-                  `${theme.breakpoints.down("sm") ? "4px" : "6px"} ${
+                  `${theme.breakpoints.down("sm") ? "3px" : "4px"} ${
                     theme.palette.primary.main
                   }`,
                 paintOrder: "stroke fill",
@@ -297,7 +300,7 @@ const FaqSectionMUI: React.FC = () => {
           <Typography
             component="h2"
             sx={{
-              fontSize: { xs: 18, sm: 22, md: 26 },
+              fontSize: { xs: 16, sm: 18, md: 20 },
               fontWeight: 600,
               mt: 1,
               color: "grey.900",
@@ -312,7 +315,7 @@ const FaqSectionMUI: React.FC = () => {
           sx={{
             display: "flex",
             flexDirection: "column",
-            gap: { xs: 1, sm: 1.5, md: 2 },
+            gap: { xs: 0.75, sm: 1, md: 1.25 },
           }}
         >
           {faqs.map((f, idx) => (

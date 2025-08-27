@@ -96,6 +96,10 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
         scrollMarginTop: 112,
         background: "linear-gradient(135deg,#ffffff,#f5f9ff)",
         overflow: "hidden",
+        /* Alinhar altura com HeroSection */
+        minHeight: { xs: "100vh", sm: 400, md: 500 },
+        display: "flex",
+        alignItems: "center",
       }}
     >
       <Box sx={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
@@ -145,13 +149,13 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
           }}
         />
       )}
-      <Container maxWidth="lg" sx={{ py: { xs: 6, sm: 8, md: 10 } }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 2, sm: 3, md: 4 } }}>
         <Box textAlign="center" mb={{ xs: 5, sm: 7 }}>
           <Box
             sx={{
               fontWeight: 900,
-              fontSize: { xs: 18, sm: 28, md: 36, lg: 42 },
-              lineHeight: { xs: 1.1, md: 1.07 },
+              fontSize: { xs: 16, sm: 22, md: 28, lg: 32 },
+              lineHeight: { xs: 1.05, md: 1.06 },
               position: "relative",
               display: "inline-block",
             }}
@@ -161,7 +165,7 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
               sx={{
                 position: "absolute",
                 inset: 0,
-                transform: "translate(6px,6px)",
+                transform: "translate(4px,4px)",
                 fontWeight: 900,
                 color: "primary.main",
                 opacity: 0.95,
@@ -175,7 +179,7 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
                 zIndex: 1,
                 color: "#fff",
                 WebkitTextStroke: (theme) =>
-                  `3px ${theme.palette.primary.main}`,
+                  `2px ${theme.palette.primary.main}`,
                 paintOrder: "stroke fill",
               }}
             >
@@ -184,21 +188,21 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
           </Box>
         </Box>
 
-        <Box textAlign="center" mb={{ xs: 6, sm: 8 }}>
+        <Box textAlign="center" mb={{ xs: 4, sm: 5 }}>
           <Box
             display="inline-flex"
             alignItems="center"
-            gap={{ xs: 1, sm: 1.2 }}
+            gap={{ xs: 1, sm: 1 }}
             sx={{
               position: "relative",
               bgcolor: "primary.main",
               color: "#fff",
-              px: { xs: 2, sm: 2.5 },
-              py: { xs: 0.6, sm: 0.8 },
+              px: { xs: 1.5, sm: 2 },
+              py: { xs: 0.45, sm: 0.6 },
               borderRadius: 999,
-              fontSize: { xs: 12, sm: 13 },
+              fontSize: { xs: 11, sm: 12 },
               fontWeight: 600,
-              mb: { xs: 2, sm: 2.5 },
+              mb: { xs: 1.5, sm: 2 },
             }}
           >
             <Box
@@ -217,21 +221,13 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
             Suas Recompensas
           </Box>
 
-          <Typography
-            sx={{
-              color: "text.secondary",
-              maxWidth: 640,
-              mx: "auto",
-              fontSize: { xs: 14, sm: 16 },
-              px: { xs: 2, sm: 0 },
-            }}
-          ></Typography>
+          {/* descrição opcional removida para reduzir espaço */}
         </Box>
 
         <Grid
           container
-          spacing={{ xs: 2, sm: 2.5 }}
-          mb={{ xs: 4, sm: 6 }}
+          spacing={{ xs: 1, sm: 1.5 }}
+          mb={{ xs: 2.5, sm: 4 }}
           alignItems="stretch"
         >
           <Grid item xs={12} md={5}>
@@ -246,8 +242,8 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
               <Typography
                 sx={{
                   fontWeight: 900,
-                  fontSize: { xs: 22, sm: 26, md: 32 },
-                  lineHeight: 1.1,
+                  fontSize: { xs: 18, sm: 20, md: 24 },
+                  lineHeight: 1.05,
                   color: "#0f172a",
                   textAlign: { xs: "center", md: "left" },
                 }}
@@ -257,8 +253,8 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
             </Box>
           </Grid>
           <Grid item xs={12} md={7}>
-            <Stack spacing={{ xs: 1.5, sm: 2 }}>
-              {tiers.map((t, i) => (
+            <Stack spacing={{ xs: 1, sm: 1.25 }}>
+              {tiers.map((t) => (
                 <Paper
                   key={t.faixa}
                   elevation={6}
@@ -266,16 +262,16 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
                     display: "flex",
                     alignItems: "center",
                     gap: 1.5,
-                    p: { xs: 0.9, sm: 1.1 },
-                    borderRadius: 999,
+                    p: { xs: 0.6, sm: 0.8 },
+                    borderRadius: 20,
                     background: "#fff",
                     boxShadow: "0 8px 22px -10px rgba(0,0,0,0.12)",
                   }}
                 >
                   <Box
                     sx={{
-                      width: 30,
-                      height: 30,
+                      width: 26,
+                      height: 26,
                       borderRadius: "50%",
                       background: (theme) =>
                         `linear-gradient(135deg, ${theme.palette.primary.light}, ${theme.palette.primary.main})`,
@@ -290,11 +286,22 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
                     ★
                   </Box>
                   <Typography
-                    sx={{ flex: 1, fontWeight: 700, color: "#0f172a" }}
+                    sx={{
+                      flex: 1,
+                      fontWeight: 700,
+                      color: "#0f172a",
+                      fontSize: { xs: 13, sm: 14 },
+                    }}
                   >
                     {t.faixa}
                   </Typography>
-                  <Typography sx={{ fontWeight: 900, color: "primary.main" }}>
+                  <Typography
+                    sx={{
+                      fontWeight: 900,
+                      color: "primary.main",
+                      fontSize: { xs: 13, sm: 14 },
+                    }}
+                  >
                     {t.valor}
                   </Typography>
                 </Paper>
@@ -304,7 +311,7 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
         </Grid>
 
         <Paper
-          elevation={12}
+          elevation={10}
           onPointerMove={(e) => {
             const el = e.currentTarget as HTMLElement;
             const r = el.getBoundingClientRect();
@@ -317,16 +324,16 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
             el.style.removeProperty("--spotlight-y");
           }}
           sx={{
-            mb: { xs: 8, sm: 10 },
-            p: { xs: 3, sm: 4, md: 5 },
+            mb: { xs: 4, sm: 5 },
+            p: { xs: 2, sm: 2.5, md: 3 },
             background: "linear-gradient(90deg,#fffbeb,#fff7ed)",
             border: "2px solid #fcd34d",
-            borderRadius: { xs: "24px", sm: "28px", md: "32px" },
-            minHeight: { xs: 140, sm: 170, md: 190 },
+            borderRadius: { xs: "18px", sm: "20px", md: "22px" },
+            minHeight: { xs: 120, sm: 140, md: 150 },
             display: "block",
             position: "relative",
             overflow: "visible",
-            pr: { xs: 3, sm: 4, md: 12 },
+            pr: { xs: 2, sm: 3, md: 8 },
             boxShadow: "0 16px 40px -10px rgba(0,0,0,0.15)",
             willChange: "transform, box-shadow",
             transition: "transform .45s, box-shadow .45s",
@@ -352,17 +359,17 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
               <Stack direction="row" spacing={2} alignItems="center">
                 <Box
                   sx={{
-                    width: 52,
-                    height: 52,
+                    width: 44,
+                    height: 44,
                     background: "linear-gradient(135deg,#fbbf24,#fb923c)",
                     borderRadius: "50%",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     fontWeight: 900,
-                    fontSize: 22,
+                    fontSize: 18,
                     color: "#fff",
-                    boxShadow: "0 6px 14px -2px rgba(0,0,0,0.25)",
+                    boxShadow: "0 6px 14px -6px rgba(0,0,0,0.2)",
                     flexShrink: 0,
                   }}
                 >
@@ -381,8 +388,8 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
                     fontWeight={800}
                     sx={{
                       color: "#92400e",
-                      lineHeight: 1.1,
-                      fontSize: { xs: 18, sm: 20, md: 22 },
+                      lineHeight: 1.05,
+                      fontSize: { xs: 16, sm: 18, md: 20 },
                     }}
                   >
                     {p.tituloDesconto}
@@ -404,9 +411,9 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
             <Box
               sx={{
                 position: "absolute",
-                right: { xs: -16, sm: -24, md: -40 },
-                bottom: { xs: -10, sm: -12, md: -16 },
-                width: { xs: 200, sm: 260, md: 360 },
+                right: { xs: -12, sm: -18, md: -30 },
+                bottom: { xs: -8, sm: -10, md: -12 },
+                width: { xs: 160, sm: 220, md: 300 },
                 pointerEvents: "none",
                 filter: "drop-shadow(0 12px 28px rgba(0,0,0,0.25))",
               }}
@@ -430,10 +437,10 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
             sx={{
               position: "relative",
               fontWeight: 800,
-              fontSize: { xs: 13, sm: 15 },
+              fontSize: { xs: 12, sm: 14 },
               borderRadius: 999,
-              px: { xs: 5, sm: 6 },
-              py: { xs: 1.2, sm: 1.6 },
+              px: { xs: 4, sm: 5 },
+              py: { xs: 0.9, sm: 1.2 },
               border: (theme) => `2px solid ${theme.palette.primary.main}`,
               background: (theme) =>
                 `linear-gradient(90deg, ${theme.palette.primary.main}, ${theme.palette.primary.light})`,
@@ -471,7 +478,7 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
       </Container>
       {portalEl &&
         createPortal(
-          <DecorativeStarIcon className="hidden md:block h-14 w-14" />,
+          <DecorativeStarIcon className="hidden md:block h-10 w-10" />,
           portalEl
         )}
     </Box>

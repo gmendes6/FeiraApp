@@ -21,11 +21,13 @@ export interface ReferralFormSectionMUIProps {
   overlayOpacity?: number;
   title?: string;
   steps?: string[];
-  formSrc?: string;
 }
 
+// componente: exibe o bloco informativo e o formulário inline com POST para o backend
+
 const API_BASE: string =
-  (import.meta as any).env?.VITE_API_BASE_URL ||
+  (import.meta as unknown as { env?: { VITE_API_BASE_URL?: string } }).env
+    ?.VITE_API_BASE_URL ||
   (typeof window !== "undefined" && window.location?.origin
     ? `${window.location.origin}/v1/api`
     : "http://localhost:1001/v1/api");
@@ -71,7 +73,6 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
     "Nossa equipe avalia e agenda a conversa com o indicado.",
     "Reunião realizada? Você já está no caminho das recompensas!",
   ],
-  formSrc = "https://form.jotform.com/242464989976077?parentURL=https%3A%2F%2Findiqueeganhe.buzzmonitor.com.br%2F&jsForm=true",
 }) => {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [loading, setLoading] = useState(false);
@@ -158,391 +159,454 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
         backgroundPosition: "center",
       }}
     >
-      <Box sx={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-        <Box
-          sx={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(135deg, rgba(30,52,101,.92), rgba(29,59,158,.88), rgba(74,112,210,.85))",
-            mixBlendMode: "multiply",
-          }}
-        />
-        <Box
-          sx={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "radial-gradient(circle at 25% 35%, rgba(74,112,210,.35), transparent 60%)",
-          }}
-        />
-        <Box
-          sx={{
-            position: "absolute",
-            inset: 0,
-            backgroundColor: overlayColor,
-            opacity: overlayOpacity,
-          }}
-        />
-      </Box>
-      <Container
-        maxWidth="lg"
-        sx={{ position: "relative", py: { xs: 8, sm: 12, md: 16 } }}
+      {/* seção com altura reduzida e alinhamento central (estado anterior) */}
+      <Box
+        sx={{
+          minHeight: { xs: "auto", sm: 320, md: 360 },
+          display: "flex",
+          alignItems: "center",
+        }}
       >
-        <Box
-          sx={{
-            position: "absolute",
-            insetX: 0,
-            top: 0,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            pointerEvents: "none",
-            left: 0,
-            right: 0,
-            margin: "0 auto",
-          }}
-        >
-          <DecorativeStarIcon className="hidden md:block h-14 w-14" />
+        <Box sx={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+          <Box
+            sx={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(135deg, rgba(30,52,101,.92), rgba(29,59,158,.88), rgba(74,112,210,.85))",
+              mixBlendMode: "multiply",
+            }}
+          />
+          <Box
+            sx={{
+              position: "absolute",
+              inset: 0,
+              background:
+                "radial-gradient(circle at 25% 35%, rgba(74,112,210,.35), transparent 60%)",
+            }}
+          />
+          <Box
+            sx={{
+              position: "absolute",
+              inset: 0,
+              backgroundColor: overlayColor,
+              opacity: overlayOpacity,
+            }}
+          />
         </Box>
-        <Grid container spacing={{ xs: 4, sm: 6, md: 8 }}>
-          <Grid item xs={12} md={6} order={{ xs: 2, md: 1 }}>
-            <Typography
-              variant="h3"
-              fontWeight={700}
-              color="#fff"
-              sx={{
-                fontSize: { xs: 24, sm: 32, md: 36 },
-                lineHeight: { xs: 1.3, md: 1.25 },
-                maxWidth: 560,
-                mb: { xs: 3, md: 4 },
-                textShadow: "0 2px 8px rgba(0,0,0,0.25)",
-                textAlign: { xs: "center", md: "left" },
-              }}
-            >
-              {title}
-            </Typography>
-            <Box
-              component="ol"
-              sx={{
-                mt: 8,
-                position: "relative",
-                pl: 0,
-                listStyle: "none",
-                display: "flex",
-                flexDirection: "column",
-                rowGap: 5,
-                "&:before": {
-                  content: '""',
-                  position: "absolute",
-                  left: "12px",
-                  top: 0,
-                  bottom: 0,
-                  width: "1px",
-                  bgcolor: "rgba(255,255,255,0.15)",
-                },
-              }}
-            >
-              {steps.map((step, i) => (
+        <Container
+          maxWidth="lg"
+          sx={{ position: "relative", py: { xs: 2, sm: 3, md: 4 } }}
+        >
+          <Box
+            sx={{
+              position: "absolute",
+              insetX: 0,
+              top: 0,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              pointerEvents: "none",
+              left: 0,
+              right: 0,
+              margin: "0 auto",
+            }}
+          >
+            <DecorativeStarIcon className="hidden md:block h-10 w-10" />
+          </Box>
+          <Grid
+            container
+            spacing={{ xs: 2.5, sm: 3.5, md: 5 }}
+            alignItems="center"
+          >
+            <Grid item xs={12} md={6} order={{ xs: 2, md: 1 }}>
+              <Typography
+                variant="h3"
+                fontWeight={700}
+                color="#fff"
+                sx={{
+                  fontSize: { xs: 20, sm: 26, md: 30 },
+                  lineHeight: { xs: 1.25, md: 1.25 },
+                  maxWidth: 520,
+                  mb: { xs: 2, md: 3 },
+                  textShadow: "0 2px 8px rgba(0,0,0,0.25)",
+                  textAlign: { xs: "center", md: "left" },
+                }}
+              >
+                {title}
+              </Typography>
+              <Box
+                component="ol"
+                sx={{
+                  mt: 4,
+                  position: "relative",
+                  pl: 0,
+                  listStyle: "none",
+                  display: "flex",
+                  flexDirection: "column",
+                  rowGap: 2.5,
+                  "&:before": {
+                    content: '""',
+                    position: "absolute",
+                    left: "12px",
+                    top: 0,
+                    bottom: 0,
+                    width: "1px",
+                    bgcolor: "rgba(255,255,255,0.15)",
+                  },
+                }}
+              >
+                {steps.map((step, i) => (
+                  <Box
+                    key={i}
+                    component="li"
+                    sx={{
+                      position: "relative",
+                      pl: { xs: "40px", sm: "40px" },
+                      "&:hover .step-dot": {
+                        background: "rgba(255,255,255,0.15)",
+                      },
+                    }}
+                  >
+                    <Box
+                      className="step-dot"
+                      sx={{
+                        position: "absolute",
+                        left: 0,
+                        top: 0,
+                        width: "26px",
+                        height: "26px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: "50%",
+                        fontWeight: 600,
+                        fontSize: { xs: 11, sm: 12 },
+                        background: "rgba(255,255,255,0.10)",
+                        border: "2px solid rgba(255,255,255,0.25)",
+                        color: "#fff",
+                        backdropFilter: "blur(6px)",
+                        boxShadow: "0 1px 2px rgba(0,0,0,0.35)",
+                        transition: "background .3s",
+                      }}
+                    >
+                      {i + 1}
+                    </Box>
+                    <Typography
+                      sx={{
+                        color: "rgba(255,255,255,0.90)",
+                        fontSize: { xs: 14, md: 15, lg: 16 },
+                        lineHeight: 1.625,
+                        textAlign: "left",
+                      }}
+                    >
+                      {step}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
+              <Box
+                mt={{ xs: 2, md: 3 }}
+                textAlign="center"
+                sx={{ maxWidth: 640 }}
+              >
                 <Box
-                  key={i}
-                  component="li"
                   sx={{
+                    fontWeight: 900,
+                    fontSize: { xs: 24, sm: 36, md: 48, lg: 56 },
                     position: "relative",
-                    pl: { xs: "48px", sm: "48px" },
-                    "&:hover .step-dot": {
-                      background: "rgba(255,255,255,0.15)",
-                    },
+                    display: "inline-block",
+                    lineHeight: 1.07,
                   }}
                 >
                   <Box
-                    className="step-dot"
+                    aria-hidden
                     sx={{
                       position: "absolute",
-                      left: 0,
-                      top: 0,
-                      width: "32px",
-                      height: "32px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      borderRadius: "50%",
-                      fontWeight: 600,
-                      fontSize: { xs: 12, sm: 14 },
-                      background: "rgba(255,255,255,0.10)",
-                      border: "2px solid rgba(255,255,255,0.25)",
-                      color: "#fff",
-                      backdropFilter: "blur(6px)",
-                      boxShadow: "0 1px 2px rgba(0,0,0,0.35)",
-                      transition: "background .3s",
+                      inset: 0,
+                      transform: "translate(6px,6px)",
+                      fontWeight: 900,
+                      color: "white",
+                      opacity: 0.95,
                     }}
                   >
-                    {i + 1}
+                    Chegou a hora de você indicar!
                   </Box>
-                  <Typography
+                  <Box
                     sx={{
-                      color: "rgba(255,255,255,0.90)",
-                      fontSize: { xs: 16, md: 18, lg: 20 },
-                      lineHeight: 1.625,
-                      textAlign: "left",
+                      position: "relative",
+                      zIndex: 1,
+                      color: "primary.main",
+                      WebkitTextStroke: "4px white",
+                      paintOrder: "stroke fill",
                     }}
                   >
-                    {step}
-                  </Typography>
+                    Chegou a hora de você indicar!
+                  </Box>
                 </Box>
-              ))}
-            </Box>
-            <Box
-              mt={{ xs: 3, md: 4 }}
-              textAlign="center"
-              sx={{ maxWidth: 640 }}
-            >
+              </Box>
               <Box
                 sx={{
-                  fontWeight: 900,
-                  fontSize: { xs: 24, sm: 36, md: 48, lg: 56 },
-                  position: "relative",
-                  display: "inline-block",
-                  lineHeight: 1.07,
+                  display: "flex",
+                  justifyContent: "center",
+                  mt: { xs: 0.5, sm: 0.75 },
                 }}
               >
-                <Box
-                  aria-hidden
-                  sx={{
-                    position: "absolute",
-                    inset: 0,
-                    transform: "translate(6px,6px)",
-                    fontWeight: 900,
-                    color: "white",
-                    opacity: 0.95,
-                  }}
-                >
-                  Chegou a hora de você indicar!
-                </Box>
                 <Box
                   sx={{
                     position: "relative",
-                    zIndex: 1,
-                    color: "primary.main",
-                    WebkitTextStroke: "4px white",
-                    paintOrder: "stroke fill",
+                    width: { xs: 200, sm: 240, md: 280 },
+                    height: { xs: 80, sm: 92, md: 104 },
+                    transform: "rotate(-6deg)",
+                    userSelect: "none",
                   }}
                 >
-                  Chegou a hora de você indicar!
+                  <Box
+                    component="img"
+                    src={arrowIcon}
+                    alt=""
+                    draggable={false}
+                    sx={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "contain",
+                      filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.4))",
+                    }}
+                  />
                 </Box>
               </Box>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "center",
-                mt: { xs: 0.5, sm: 1 },
-              }}
-            >
-              <Box
-                sx={{
-                  position: "relative",
-                  width: { xs: 240, sm: 280, md: 320 },
-                  height: { xs: 96, sm: 112, md: 128 },
-                  transform: "rotate(-6deg)",
-                  userSelect: "none",
-                }}
-              >
+            </Grid>
+            <Grid item xs={12} md={6} order={{ xs: 1, md: 2 }}>
+              <Box sx={{ position: "relative", px: { xs: 2, sm: 0 } }}>
                 <Box
-                  component="img"
-                  src={arrowIcon}
-                  alt=""
-                  draggable={false}
                   sx={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "contain",
-                    filter: "drop-shadow(0 4px 6px rgba(0,0,0,0.4))",
+                    position: "absolute",
+                    inset: { xs: -8, sm: -12, md: -16 },
+                    borderRadius: { xs: "24px", sm: "28px", md: "32px" },
+                    background:
+                      "linear-gradient(135deg,rgba(255,255,255,0.15),rgba(255,255,255,0.06),transparent)",
+                    filter: "blur(48px)",
+                    opacity: 0.75,
                   }}
                 />
-              </Box>
-            </Box>
-          </Grid>
-          <Grid item xs={12} md={6} order={{ xs: 1, md: 2 }}>
-            <Box sx={{ position: "relative", px: { xs: 2, sm: 0 } }}>
-              <Box
-                sx={{
-                  position: "absolute",
-                  inset: { xs: -8, sm: -12, md: -16 },
-                  borderRadius: { xs: "24px", sm: "28px", md: "32px" },
-                  background:
-                    "linear-gradient(135deg,rgba(255,255,255,0.15),rgba(255,255,255,0.06),transparent)",
-                  filter: "blur(48px)",
-                  opacity: 0.75,
-                }}
-              />
-              <Paper
-                elevation={10}
-                sx={{
-                  p: { xs: 1.5, sm: 2 },
-                  borderRadius: { xs: "20px", sm: "24px", md: "28px" },
-                  backdropFilter: "blur(28px)",
-                  background: "rgba(255,255,255,0.12)",
-                  border: "1px solid rgba(255,255,255,0.18)",
-                  boxShadow: "0 12px 34px -8px rgba(0,0,0,0.35)",
-                }}
-              >
                 <Paper
-                  elevation={0}
+                  elevation={10}
                   sx={{
-                    p: { xs: 1.5, sm: 2 },
-                    borderRadius: { xs: "16px", sm: "18px", md: "20px" },
-                    background: "#fff",
-                    boxShadow: "inset 0 2px 6px rgba(0,0,0,0.06)",
+                    p: { xs: 1, sm: 1.5 },
+                    borderRadius: { xs: "20px", sm: "24px", md: "28px" },
+                    backdropFilter: "blur(28px)",
+                    background: "rgba(255,255,255,0.12)",
+                    border: "1px solid rgba(255,255,255,0.18)",
+                    boxShadow: "0 12px 34px -8px rgba(0,0,0,0.35)",
                   }}
                 >
-                  <Box component="form" onSubmit={handleSubmit} noValidate>
-                    <Stack spacing={1.5}>
-                      {errorMsg && <Alert severity="error">{errorMsg}</Alert>}
-                      {successId && (
-                        <Alert severity="success">
-                          Indicação enviada! Protocolo #{successId}.
-                        </Alert>
-                      )}
+                  <Paper
+                    elevation={0}
+                    sx={{
+                      p: { xs: 1, sm: 1.5 },
+                      borderRadius: { xs: "16px", sm: "18px", md: "20px" },
+                      background: "#fff",
+                      boxShadow: "inset 0 2px 6px rgba(0,0,0,0.06)",
+                    }}
+                  >
+                    <Box component="form" onSubmit={handleSubmit} noValidate>
+                      <Stack spacing={1}>
+                        {errorMsg && <Alert severity="error">{errorMsg}</Alert>}
+                        {successId && (
+                          <Alert severity="success">
+                            Indicação enviada! Protocolo #{successId}.
+                          </Alert>
+                        )}
 
-                      <Typography
-                        variant="subtitle2"
-                        fontWeight={800}
-                        sx={{ mt: 0.5 }}
-                      >
-                        Seus dados (indicador)
-                      </Typography>
-                      <TextField
-                        label="Seu nome"
-                        name="nome_indicador"
-                        value={values.nome_indicador}
-                        onChange={handleChange}
-                        required
-                        fullWidth
-                      />
-                      <TextField
-                        label="Seu e-mail"
-                        name="email_indicador"
-                        type="email"
-                        value={values.email_indicador}
-                        onChange={handleChange}
-                        required
-                        fullWidth
-                      />
-                      <TextField
-                        label="Seu telefone (opcional)"
-                        name="telefone_indicador"
-                        placeholder="Ex.: +55 (31) 99999-9999"
-                        value={values.telefone_indicador}
-                        onChange={handleChange}
-                        fullWidth
-                      />
-                      <TextField
-                        label="Sua empresa (opcional)"
-                        name="empresa_indicador"
-                        value={values.empresa_indicador}
-                        onChange={handleChange}
-                        fullWidth
-                      />
+                        <Typography
+                          variant="h6"
+                          fontWeight={800}
+                          textAlign="center"
+                        >
+                          Seus dados
+                        </Typography>
 
-                      <Typography
-                        variant="subtitle2"
-                        fontWeight={800}
-                        sx={{ mt: 2 }}
-                      >
-                        Dados do indicado
-                      </Typography>
-                      <TextField
-                        label="Nome do indicado"
-                        name="nome_cliente"
-                        value={values.nome_cliente}
-                        onChange={handleChange}
-                        required
-                        fullWidth
-                      />
-                      <TextField
-                        label="E-mail do indicado"
-                        name="email_cliente"
-                        type="email"
-                        value={values.email_cliente}
-                        onChange={handleChange}
-                        required
-                        fullWidth
-                      />
-                      <TextField
-                        label="Telefone do indicado (opcional)"
-                        name="telefone_cliente"
-                        placeholder="Ex.: +55 (31) 98888-8888"
-                        value={values.telefone_cliente}
-                        onChange={handleChange}
-                        fullWidth
-                      />
-                      <TextField
-                        label="Empresa do indicado (opcional)"
-                        name="empresa_cliente"
-                        value={values.empresa_cliente}
-                        onChange={handleChange}
-                        fullWidth
-                      />
+                        <Grid container spacing={2}>
+                          <Grid item xs={12} sm={6}>
+                            <TextField
+                              label="Nome completo"
+                              name="nome_indicador"
+                              value={values.nome_indicador}
+                              onChange={handleChange}
+                              size="small"
+                              required
+                              fullWidth
+                            />
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <TextField
+                              label="E-mail"
+                              name="email_indicador"
+                              type="email"
+                              value={values.email_indicador}
+                              onChange={handleChange}
+                              size="small"
+                              sx={{ pr: 2 }}
+                              required
+                              fullWidth
+                            />
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <TextField
+                              label="WhatsApp com DDD"
+                              name="telefone_indicador"
+                              placeholder="Ex.: +55 (31) 99999-9999"
+                              value={values.telefone_indicador}
+                              onChange={handleChange}
+                              size="small"
+                              fullWidth
+                            />
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <TextField
+                              label="Empresa"
+                              name="empresa_indicador"
+                              value={values.empresa_indicador}
+                              onChange={handleChange}
+                              size="small"
+                              sx={{ pr: 2 }}
+                              fullWidth
+                            />
+                          </Grid>
+                        </Grid>
 
-                      <Box
-                        sx={{
-                          display: "flex",
-                          gap: 1,
-                          alignItems: "center",
-                          pt: 0.5,
-                        }}
-                      >
-                        <Button
-                          type="submit"
-                          variant="contained"
-                          disabled={loading || inCooldown}
+                        <Typography
+                          variant="h6"
+                          fontWeight={800}
+                          textAlign="center"
+                          sx={{ mt: 1 }}
+                        >
+                          Dados da pessoa interessada
+                        </Typography>
+
+                        <Grid container spacing={2}>
+                          <Grid item xs={12} sm={6}>
+                            <TextField
+                              label="Nome completo"
+                              name="nome_cliente"
+                              value={values.nome_cliente}
+                              onChange={handleChange}
+                              size="small"
+                              required
+                              fullWidth
+                            />
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <TextField
+                              label="E-mail"
+                              name="email_cliente"
+                              type="email"
+                              value={values.email_cliente}
+                              onChange={handleChange}
+                              size="small"
+                              sx={{ pr: 2 }}
+                              required
+                              fullWidth
+                            />
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <TextField
+                              label="WhatsApp com DDD"
+                              name="telefone_cliente"
+                              placeholder="Ex.: +55 (31) 98888-8888"
+                              value={values.telefone_cliente}
+                              onChange={handleChange}
+                              size="small"
+                              fullWidth
+                            />
+                          </Grid>
+                          <Grid item xs={12} sm={6}>
+                            <TextField
+                              label="Empresa"
+                              name="empresa_cliente"
+                              value={values.empresa_cliente}
+                              onChange={handleChange}
+                               size="small"
+                               sx={{ pr: 2 }}
+                              fullWidth
+                            />
+                          </Grid>
+                        </Grid>
+
+                        <Box
                           sx={{
-                            fontWeight: 800,
-                            px: 2.5,
+                            display: "flex",
+                            alignItems: "flex-start",
+                            gap: 1,
+                            mt: 1,
                           }}
                         >
-                          {loading ? (
-                            <>
-                              <CircularProgress size={18} sx={{ mr: 1 }} />{" "}
-                              Enviando...
-                            </>
-                          ) : inCooldown ? (
-                            `Aguarde ${cooldownSeconds}s`
-                          ) : (
-                            "Enviar indicação"
-                          )}
-                        </Button>
-                        <Typography
-                          variant="caption"
-                          sx={{ color: "text.secondary" }}
+                          <Box
+                            component="input"
+                            type="checkbox"
+                            aria-label="consent"
+                          />
+                          <Typography
+                            variant="body2"
+                            sx={{ color: "text.secondary" }}
+                          >
+                            Confirmo minha participação no programa de indicação
+                            em total conformidade com as políticas da minha
+                            empresa, sem restrições de conformidade.{" "}
+                            <a href="#" target="_blank" rel="noreferrer">
+                              Política de Privacidade
+                            </a>
+                          </Typography>
+                        </Box>
+
+                        <Box
+                          sx={{
+                            display: "flex",
+                            justifyContent: "center",
+                            mt: 2,
+                          }}
                         >
-                          Ao enviar, você concorda com a nossa Política de
-                          Privacidade.
-                        </Typography>
-                      </Box>
-                    </Stack>
-                  </Box>
+                          <Button
+                            type="submit"
+                            variant="contained"
+                            disabled={loading || inCooldown}
+                            sx={{ fontWeight: 800, px: 4 }}
+                          >
+                            {loading ? (
+                              <>
+                                <CircularProgress size={18} sx={{ mr: 1 }} />{" "}
+                                Enviando...
+                              </>
+                            ) : inCooldown ? (
+                              `Aguarde ${cooldownSeconds}s`
+                            ) : (
+                              "Enviar indicação"
+                            )}
+                          </Button>
+                        </Box>
+                      </Stack>
+                    </Box>
+                  </Paper>
+                  <Typography
+                    variant="caption"
+                    display="block"
+                    textAlign="center"
+                    mt={{ xs: 1.5, sm: 2 }}
+                    sx={{
+                      color: "rgba(255,255,255,0.7)",
+                      fontWeight: 500,
+                      fontSize: { xs: 10, sm: 11 },
+                    }}
+                  >
+                    Seus dados são tratados conforme nossa Política de
+                    Privacidade.
+                  </Typography>
                 </Paper>
-                <Typography
-                  variant="caption"
-                  display="block"
-                  textAlign="center"
-                  mt={{ xs: 1.5, sm: 2 }}
-                  sx={{
-                    color: "rgba(255,255,255,0.7)",
-                    fontWeight: 500,
-                    fontSize: { xs: 11, sm: 12 },
-                  }}
-                >
-                  Seus dados são tratados conforme nossa Política de
-                  Privacidade.
-                </Typography>
-              </Paper>
-            </Box>
+              </Box>
+            </Grid>
           </Grid>
-        </Grid>
-      </Container>
+        </Container>
+      </Box>
     </Box>
   );
 };

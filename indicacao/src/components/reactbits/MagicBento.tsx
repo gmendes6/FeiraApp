@@ -51,7 +51,15 @@ const cardData = [
 const hexToRgb = (hex) => {
   if (!hex) return DEFAULT_GLOW_COLOR;
   const h = hex.replace("#", "");
-  const bigint = parseInt(h.length === 3 ? h.split("").map(c=>c+c).join("") : h, 16);
+  const bigint = parseInt(
+    h.length === 3
+      ? h
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : h,
+    16
+  );
   const r = (bigint >> 16) & 255;
   const g = (bigint >> 8) & 255;
   const b = bigint & 255;
@@ -503,7 +511,7 @@ const BentoCardGrid = ({ children, gridRef }) => (
   <div
     className="card-grid bento-section"
     ref={gridRef}
-    style={{ backgroundColor: "#ffffff" }}
+    style={{ backgroundColor: "linear-gradient(135deg,#F8F8F8,#f8fbff)" }}
   >
     {children}
   </div>
