@@ -12,6 +12,7 @@ const pool = mysql.createPool({
   database: process.env.DB_DATABASE,
   waitForConnections: true,
   connectionLimit: 10,
+  namedPlaceholders: true,
   queueLimit: 0,
   charset: "utf8mb4",
 });

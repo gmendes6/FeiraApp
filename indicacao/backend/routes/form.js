@@ -60,6 +60,36 @@ function debounceSubmission(req, res, next) {
   }
 }
 
+// --- Health deste módulo ---
+router.get("/health", async (_req, res) => {
+  try {
+    // checagem rápida do pool e ping explícito
+    const [rows] = await pool.query("SELECT 1 AS ok");
+    const dbOk = rows && rows[0] && rows[0].ok === 1;
+    res.json({ ok: true, db: dbOk });
+  } catch (e) {
+    // log completo no servidor
+    console.error("/health DB error:", e);
+    // resposta com mais detalhes de diagnóstico (sem vazar credenciais)
+    const target =
+      process.env.DB_SOCKET ||
+      `${process.env.DB_HOST}:${process.env.DB_PORT || 3306}`;
+    res.status(500).json({
+      ok: false,
+      error: e?.message || String(e) || "health check failed",
+      code: e?.code || null,
+      errno: e?.errno || null,
+      sqlState: e?.sqlState || null,
+      target,
+    });
+  }
+});
+
+// Health sem DB
+router.get("/healthz", (_req, res) => {
+  res.json({ ok: true, service: "routes/form", uptime: process.uptime() });
+});
+
 // --- CREATE ---
 router.post("/indicacoes", debounceSubmission, async (req, res) => {
   try {
@@ -109,7 +139,11 @@ router.post("/indicacoes", debounceSubmission, async (req, res) => {
     res.status(201).json({ ok: true, id: result.insertId });
   } catch (e) {
     console.error(e);
-    res.status(500).json({ ok: false, error: "Erro ao criar indicação" });
+    const devMsg =
+      process.env.NODE_ENV === "production"
+        ? "Erro ao criar indicação"
+        : e.sqlMessage || e.message || "Erro ao criar indicação";
+    res.status(500).json({ ok: false, error: devMsg });
   }
 });
 

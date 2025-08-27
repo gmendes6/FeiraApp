@@ -24,8 +24,8 @@ export default defineConfig({
     host: true,
     strictPort: true,
     proxy: {
-      "/v1": {
-        target: "http://localhost:1001", // porta do seu backend
+      "/v1/api": {
+        target: "http://localhost:1001",
         changeOrigin: true,
         secure: false,
       },

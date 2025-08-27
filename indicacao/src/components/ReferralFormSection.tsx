@@ -1,3 +1,4 @@
+import axios from "axios";
 import React, { useCallback, useMemo, useState } from "react";
 import { DecorativeStarIcon } from "@/components/ui/decorative-elements";
 import {
@@ -23,8 +24,17 @@ export interface ReferralFormSectionMUIProps {
   formSrc?: string;
 }
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL;
-const API_URL = `${API_BASE}/indicacoes`;
+const API_BASE: string =
+  (import.meta as any).env?.VITE_API_BASE_URL ||
+  (typeof window !== "undefined" && window.location?.origin
+    ? `${window.location.origin}/v1/api`
+    : "http://localhost:1001/v1/api");
+
+const api = axios.create({
+  baseURL: API_BASE,
+  headers: { "Content-Type": "application/json" },
+  timeout: 10000,
+});
 
 const isEmail = (v?: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || "");
 const isPhone = (v?: string) => /^\+?[0-9\s\-()]{8,20}$/.test(v || "");
@@ -108,21 +118,24 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
 
       try {
         setLoading(true);
-        const resp = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(values),
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok || !data?.ok) {
-          throw new Error(data?.error || "Falha ao enviar indicação.");
+        const resp = await api.post("/indicacoes", values);
+
+        if (!resp.data.ok) {
+          throw new Error(resp.data.error || "Falha ao enviar indicação.");
         }
-        setSuccessId(data.id as number);
+        setSuccessId(resp.data.id as number);
         setValues(initialValues);
-        // aplica debounce visual de 10s pós-sucesso
         setCooldownUntil(Date.now() + 10_000);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } catch (err: any) {
-        setErrorMsg(err.message || "Erro inesperado.");
+        const serverMsg = err?.response?.data?.error;
+        const status = err?.response?.status;
+        const msg =
+          serverMsg ||
+          (status ? `Erro ${status}` : null) ||
+          err.message ||
+          "Erro inesperado.";
+        setErrorMsg(msg);
         // aplica debounce curto também em erro para evitar flood
         setCooldownUntil(Date.now() + 5_000);
       } finally {

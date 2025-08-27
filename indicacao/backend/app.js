@@ -1,9 +1,14 @@
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
-import formRouter from "./routes/form.js";
+import formRoutes from "./routes/form.js";
 
 const app = express();
+
+const PORT = process.env.PORT || 1001;
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`API ouvindo em http://localhost:${PORT}`);
+});
 
 const allowed = (process.env.ALLOWED_ORIGINS || "")
   .split(",")
@@ -39,12 +44,10 @@ app.use((req, res, next) => {
   let hits = ipHits.get(ip) || [];
   hits = hits.filter((t) => now - t < RATE_WINDOW_MS);
   if (hits.length >= RATE_MAX) {
-    return res
-      .status(429)
-      .json({
-        success: false,
-        message: "Muitas requisições. Aguarde um pouco e tente novamente.",
-      });
+    return res.status(429).json({
+      success: false,
+      message: "Muitas requisições. Aguarde um pouco e tente novamente.",
+    });
   }
   hits.push(now);
   ipHits.set(ip, hits);
@@ -60,7 +63,7 @@ app.use((req, res, next) => {
 });
 
 // --- Rotas ---
-app.use("/api", formRouter);
+app.use("/v1/api", formRoutes);
 
 app.get("/health", (req, res) => {
   res.json({ ok: true });
