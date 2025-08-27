@@ -226,8 +226,11 @@ const FaqSectionMUI: React.FC = () => {
       id="faq"
       sx={{
         scrollMarginTop: 112,
-        mb: { xs: 12, sm: 16 },
+        mb: { xs: 8, sm: 12 },
         position: "relative",
+        minHeight: { xs: "100vh", sm: 400, md: 500 },
+        display: "flex",
+        alignItems: "center",
       }}
     >
       <Box
@@ -250,8 +253,7 @@ const FaqSectionMUI: React.FC = () => {
         maxWidth="md"
         sx={{
           px: { xs: 3, sm: 4, md: 6 },
-          pt: { xs: 4, sm: 6, md: 8 },
-          pb: { xs: 1, sm: 2 },
+          py: { xs: 4, sm: 6, md: 8 },
         }}
       >
         <Box textAlign="center" mb={{ xs: 5, sm: 6 }}>

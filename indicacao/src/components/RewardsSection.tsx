@@ -94,8 +94,11 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
       sx={{
         position: "relative",
         scrollMarginTop: 112,
-        background: "linear-gradient(135deg,#ffffff,#f5f9ff)",
-        overflow: "hidden",
+  background: "linear-gradient(135deg,#ffffff,#f5f9ff)",
+  overflow: "hidden",
+  minHeight: { xs: "100vh", sm: 400, md: 500 },
+  display: "flex",
+  alignItems: "center",
       }}
     >
       <Box sx={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
@@ -145,7 +148,7 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
           }}
         />
       )}
-      <Container maxWidth="lg" sx={{ py: { xs: 6, sm: 8, md: 10 } }}>
+  <Container maxWidth="lg" sx={{ py: { xs: 4, sm: 6, md: 8 } }}>
         <Box textAlign="center" mb={{ xs: 5, sm: 7 }}>
           <Box
             sx={{
@@ -258,7 +261,7 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
           </Grid>
           <Grid item xs={12} md={7}>
             <Stack spacing={{ xs: 1.5, sm: 2 }}>
-              {tiers.map((t, i) => (
+              {tiers.map((t) => (
                 <Paper
                   key={t.faixa}
                   elevation={6}

@@ -44,11 +44,17 @@ const HowItWorksMUI: React.FC<HowItWorksMUIProps> = () => {
     <Box
       component="section"
       id="como-funciona"
-      sx={{ position: "relative", scrollMarginTop: 112 }}
+      sx={{
+        position: "relative",
+        scrollMarginTop: 112,
+        minHeight: { xs: "100vh", sm: 400, md: 500 },
+        display: "flex",
+        alignItems: "center",
+      }}
     >
       <Container
         maxWidth="lg"
-        sx={{ py: { xs: 8, sm: 10, lg: 12 }, px: { xs: 2, sm: 3, md: 4 } }}
+        sx={{ py: { xs: 4, sm: 6, lg: 8 }, px: { xs: 2, sm: 3, md: 4 } }}
       >
         <Grid container spacing={{ xs: 4, md: 6 }} alignItems="center">
           <Grid item xs={12} md={6}>

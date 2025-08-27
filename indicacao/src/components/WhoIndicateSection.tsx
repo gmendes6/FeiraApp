@@ -57,7 +57,10 @@ const WhoIndicateSection: React.FC = () => {
         position: "relative",
         scrollMarginTop: 112,
         background: "linear-gradient(135deg,#ffffff,#f8fbff)",
-        py: { xs: 6, sm: 8, md: 10 },
+        minHeight: { xs: "100vh", sm: 400, md: 500 },
+        display: "flex",
+        alignItems: "center",
+        py: { xs: 4, sm: 6, md: 8 },
       }}
     >
       <Container maxWidth="lg">
