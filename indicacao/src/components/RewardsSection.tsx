@@ -10,6 +10,7 @@ import {
   Stack,
 } from "@mui/material";
 import { DecorativeStarIcon } from "@/components/ui/decorative-elements";
+import notebookImage from "@/assets/notebook.svg";
 
 export interface RewardsSectionMUIProps {
   valorReuniao?: string;
@@ -35,8 +36,7 @@ const defaults = {
   subtituloDesconto: "",
   ctaLabel: "Tô na Jogada, Quero Minhas Recompensas!",
   ctaHref: "#indicar",
-  imagemDireitaUrl:
-    "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_169172364098772863.svg",
+  imagemDireitaUrl: notebookImage,
 };
 
 const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {

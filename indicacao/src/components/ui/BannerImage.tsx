@@ -13,7 +13,6 @@ type BannerImageProps = {
 };
 
 export default function BannerImage({
-  src = "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_27026.svg",
   top = 63.4967,
   left = 73.1808,
   width = 429.773,

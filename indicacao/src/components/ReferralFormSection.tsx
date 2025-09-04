@@ -64,7 +64,7 @@ const initialValues: FormValues = {
 };
 
 const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
-  bgImage = "https://pages.greatpages.com.br/indiqueeganhe.buzzmonitor.com.br/1752182029/imagens/desktop/285290_1_93023.png",
+  bgImage = "../../assets/bg.webp",
   overlayColor = "#1d3b9e",
   overlayOpacity = 0.55,
   title = "Quanto mais indicações maiores suas chances de recompensas",
