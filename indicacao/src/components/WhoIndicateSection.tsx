@@ -98,7 +98,7 @@ const WhoIndicateSection: React.FC = () => {
               sx={{
                 position: "absolute",
                 inset: 0,
-                transform: "translate(6px,6px)",
+                transform: "translate(0,3vw,0.3vw)",
                 color: "primary.main",
                 opacity: 0.95,
                 fontWeight: 900,

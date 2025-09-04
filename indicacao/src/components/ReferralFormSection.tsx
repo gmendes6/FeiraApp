@@ -324,7 +324,7 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
                     sx={{
                       position: "absolute",
                       inset: 0,
-                      transform: "translate(6px,6px)",
+                      transform: "translate(0.3vw,0.3vw)",
                       fontWeight: 900,
                       color: "white",
                       opacity: 0.95,
@@ -337,7 +337,7 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
                       position: "relative",
                       zIndex: 1,
                       color: "primary.main",
-                      WebkitTextStroke: "4px white",
+                      WebkitTextStroke: "2px white",
                       paintOrder: "stroke fill",
                     }}
                   >
@@ -545,6 +545,42 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
                             component="input"
                             type="checkbox"
                             aria-label="consent"
+                            sx={{
+                              appearance: "none",
+                              bgcolor: "white",
+                              border: "1px solid #ccc",
+                              borderRadius: "4px",
+                              width: 16,
+                              height: 16,
+                              mt: 0.25,
+                              cursor: "pointer",
+                              "&::after": {
+                                content: '"check"', 
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                height: "100%",
+                                fontSize: "12px",
+                              },
+                              "&:checked": {
+                                bgcolor: "primary.main",
+                                borderColor: "primary.main",
+                                "&::after": {
+                                  content: '"✓"',
+                                  color: "white",
+                                  fontSize: "20px",
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "100%",
+                                }
+                              },
+                              "&:focus": {
+                                outline: "2px solid",
+                                outlineColor: "primary.light",
+                                outlineOffset: "2px",
+                              }
+                            }}
                           />
                           <Typography
                             variant="body2"

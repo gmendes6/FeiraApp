@@ -116,12 +116,15 @@ const HeroSectionMUI: React.FC = () => {
                     sx={{
                       position: "absolute",
                       inset: 0,
-                      transform: "translate(4px,4px)",
-                      color: "primary.main",
-                      WebkitTextStroke: "6px rgba(255,255,255,0.85)",
+                      transform: "translate(0.3vw,0.3vw)",
+                      color: "white",
+                      WebkitTextStroke: "2px rgba(255,255,255,0.85)",
                       opacity: 0.9,
                       fontWeight: 900,
                       fontStyle: "italic",
+                      WebkitFontSmoothing: "antialiased",
+                      MozOsxFontSmoothing: "grayscale",
+                      textRendering: "optimizeLegibility",
                     }}
                   >
                     NOVO
@@ -130,8 +133,11 @@ const HeroSectionMUI: React.FC = () => {
                     sx={{
                       position: "relative",
                       color: "primary.main",
-                      WebkitTextStroke: "6px #fff",
+                      WebkitTextStroke: "3px #fff",
                       paintOrder: "stroke fill",
+                      WebkitFontSmoothing: "antialiased",
+                      MozOsxFontSmoothing: "grayscale",
+                      textRendering: "optimizeLegibility",
                     }}
                   >
                     NOVO
@@ -164,8 +170,11 @@ const HeroSectionMUI: React.FC = () => {
                         fontSize: "clamp(15px, 2.5vw, 31px)",
                         lineHeight: 1,
                         color: theme.colors.primary,
-                        WebkitTextStroke: "7px #fff",
+                        WebkitTextStroke: "2px #fff",
                         paintOrder: "stroke fill",
+                        WebkitFontSmoothing: "antialiased",
+                        MozOsxFontSmoothing: "grayscale",
+                        textRendering: "optimizeLegibility",
                       }}
                     >
                       <Box
@@ -174,12 +183,15 @@ const HeroSectionMUI: React.FC = () => {
                         sx={{
                           position: "absolute",
                           inset: 0,
-                          transform: "translate(4px,4px)",
-                          WebkitTextStroke: "7px rgba(255,255,255,0.85)",
-                          color: theme.colors.primary,
+                          transform: "translate(0.3vw,0.3vw)",
+                          WebkitTextStroke: "px rgba(255,255,255,0.85)",
+                          color: theme.colors.background,
                           opacity: 0.9,
                           zIndex: -1,
                           userSelect: "none",
+                          WebkitFontSmoothing: "antialiased",
+                          MozOsxFontSmoothing: "grayscale",
+                          textRendering: "optimizeLegibility",
                         }}
                       >
                         ganhe

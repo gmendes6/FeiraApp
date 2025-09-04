@@ -88,7 +88,7 @@ const HowItWorksMUI: React.FC<HowItWorksMUIProps> = () => {
                               sx={{
                                 position: "absolute",
                                 inset: 0,
-                                transform: "translate(4px,4px)",
+                                transform: "translate(0.2vw,0.2vw)",  ////mudado
                                 fontWeight: 900,
                                 color: "primary.main",
                                 opacity: 0.95,

@@ -416,6 +416,7 @@ const RewardsSectionMUI: React.FC<RewardsSectionMUIProps> = (props) => {
                 width: { xs: 160, sm: 220, md: 300 },
                 pointerEvents: "none",
                 filter: "drop-shadow(0 12px 28px rgba(0,0,0,0.25))",
+                display: { xs: "none", sm: "none", md: "block" },
               }}
             >
               <Box
