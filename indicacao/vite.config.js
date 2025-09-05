@@ -15,7 +15,7 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      // Ensure gsap plugins aren't treeshaken accidentally
+      emptyOutDir: false,
       external: [],
     },
   },

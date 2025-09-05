@@ -12,6 +12,7 @@ import {
   Alert,
   CircularProgress,
   Stack,
+  Checkbox,
 } from "@mui/material";
 import arrowIcon from "@/assets/arrowIcon.png";
 
@@ -50,6 +51,7 @@ type FormValues = {
   email_cliente: string;
   telefone_cliente?: string;
   empresa_cliente?: string;
+  consent?: boolean;
 };
 
 const initialValues: FormValues = {
@@ -61,6 +63,7 @@ const initialValues: FormValues = {
   email_cliente: "",
   telefone_cliente: "",
   empresa_cliente: "",
+  consent: false,
 };
 
 const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
@@ -86,10 +89,18 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
     return diff > 0 ? diff : 0;
   }, [cooldownUntil]);
 
-  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setValues((s) => ({ ...s, [name]: value }));
-  }, []);
+  const handleChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      // o target pode ser input (checkbox) ou textarea/input de text
+      const target = e.target as HTMLInputElement;
+      const { name, type, value, checked } = target;
+      setValues((s) => ({
+        ...s,
+        [name]: type === "checkbox" ? checked : value,
+      }));
+    },
+    []
+  );
 
   const validate = useCallback((): string | null => {
     if (!values.nome_indicador.trim()) return "Informe seu nome (indicador).";
@@ -526,8 +537,8 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
                               name="empresa_cliente"
                               value={values.empresa_cliente}
                               onChange={handleChange}
-                               size="small"
-                               sx={{ pr: 2 }}
+                              size="small"
+                              sx={{ pr: 2 }}
                               fullWidth
                             />
                           </Grid>
@@ -541,46 +552,11 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
                             mt: 1,
                           }}
                         >
-                          <Box
-                            component="input"
-                            type="checkbox"
-                            aria-label="consent"
-                            sx={{
-                              appearance: "none",
-                              bgcolor: "white",
-                              border: "1px solid #ccc",
-                              borderRadius: "4px",
-                              width: 16,
-                              height: 16,
-                              mt: 0.25,
-                              cursor: "pointer",
-                              "&::after": {
-                                content: '"check"', 
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                height: "100%",
-                                fontSize: "12px",
-                              },
-                              "&:checked": {
-                                bgcolor: "primary.main",
-                                borderColor: "primary.main",
-                                "&::after": {
-                                  content: '"✓"',
-                                  color: "white",
-                                  fontSize: "20px",
-                                  display: "flex",
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                  height: "100%",
-                                }
-                              },
-                              "&:focus": {
-                                outline: "2px solid",
-                                outlineColor: "primary.light",
-                                outlineOffset: "2px",
-                              }
-                            }}
+                          <Checkbox
+                            checked={!!values.consent}
+                            onChange={handleChange}
+                            name="consent"
+                            color="primary"
                           />
                           <Typography
                             variant="body2"
