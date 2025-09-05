@@ -6,7 +6,6 @@ const WelcomeSection: React.FC = () => {
   return (
     <Box
       id="welcome"
-      F
       component="section"
       aria-label="Seção de boas-vindas com imagem"
       sx={{
