@@ -59,8 +59,8 @@ const HeroSectionMUI: React.FC = () => {
         display: "flex",
         alignItems: "center",
         overflow: "hidden",
-        pt: { xs: 0, sm: 4, md: 0 },
-        pb: { xs: 0, sm: 2, md: 0 },
+        pt: { xs: 2, sm: 4, md: 0 },
+        pb: { xs: 2, sm: 2, md: 0 },
         scrollMarginTop: 112,
         background:
           "linear-gradient(180deg,#1E3465 0%,#1d3b9e 55%,#4a70d2 100%)",
