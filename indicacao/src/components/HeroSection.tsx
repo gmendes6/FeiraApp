@@ -55,7 +55,7 @@ const HeroSectionMUI: React.FC = () => {
       component="section"
       sx={{
         position: "relative",
-        minHeight: { xs: "55vh", sm: 400, md: 500 },
+        minHeight: { xs: "60vh", sm: "60vh", md: 500 },
         display: "flex",
         alignItems: "center",
         overflow: "hidden",

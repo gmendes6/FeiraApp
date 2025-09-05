@@ -12,16 +12,13 @@ const WelcomeSection: React.FC = () => {
         width: "100vw",
         overflow: "hidden",
         position: "relative",
-        // full-bleed dentro do fluxo centralizado da aplicação
         left: "50%",
         right: "50%",
         marginLeft: "-50vw",
         marginRight: "-50vw",
         minWidth: "100vw",
         display: "block",
-        // comportamento responsivo leve
         minHeight: { xs: "auto", sm: 300, md: 400 },
-        // reduzir padding vertical em telas pequenas para evitar altura exagerada
         p: 0,
         scrollMarginTop: 112,
       }}
