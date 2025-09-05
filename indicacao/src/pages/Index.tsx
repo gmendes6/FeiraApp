@@ -8,6 +8,7 @@ import {
   FaqSection as FAQSection,
   FooterSection as FooterSection,
   RegulamentoSection as RegulamentoSection,
+  WelcomeSection as WelcomeSection,
 } from "@/components";
 const Index = () => {
   return (
@@ -19,6 +20,7 @@ const Index = () => {
         aria-hidden
       />
       <Navigation />
+      <WelcomeSection />
       <HeroSection />
       <HowItWorksSection />
       <WhoIndicateSection />

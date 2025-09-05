@@ -55,12 +55,12 @@ const HeroSectionMUI: React.FC = () => {
       component="section"
       sx={{
         position: "relative",
-        minHeight: { xs: "100vh", sm: 400, md: 500 },
+        minHeight: { xs: "55vh", sm: 400, md: 500 },
         display: "flex",
         alignItems: "center",
         overflow: "hidden",
-        pt: { xs: 8, sm: 4, md: 0 },
-        pb: { xs: 4, sm: 2, md: 0 },
+        pt: { xs: 0, sm: 4, md: 0 },
+        pb: { xs: 0, sm: 2, md: 0 },
         scrollMarginTop: 112,
         background:
           "linear-gradient(180deg,#1E3465 0%,#1d3b9e 55%,#4a70d2 100%)",
@@ -71,7 +71,7 @@ const HeroSectionMUI: React.FC = () => {
         sx={{
           position: "relative",
           zIndex: 1,
-          py: { xs: 1, sm: 2.5, lg: 3.5 },
+          py: { xs: 0.5, sm: 2.5, lg: 3.5 },
         }}
       >
         <Box
@@ -80,14 +80,14 @@ const HeroSectionMUI: React.FC = () => {
           justifyContent="center"
           alignItems="center"
           textAlign="center"
-          gap={{ xs: 4, md: 6 }}
+          gap={{ xs: 2, md: 6 }}
         >
           <Box
             flex={1}
             sx={{ px: { xs: 1, sm: 2, md: 4 }, order: { xs: 2, md: 1 } }}
           >
             <Stack
-              spacing={{ xs: 2, sm: 2.5 }}
+              spacing={{ xs: 1.5, sm: 2.5 }}
               textAlign="center"
               alignItems="center"
             >
@@ -313,15 +313,7 @@ const HeroSectionMUI: React.FC = () => {
           </Box>
         </Box>
       </Container>
-      <Box
-        sx={{
-          position: "absolute",
-          inset: 0,
-          opacity: 0.07,
-          mixBlendMode: "overlay",
-          background: "radial-gradient(circle at 40% 30%,#fff,transparent 70%)",
-        }}
-      />
+
       <Box
         sx={{
           pointerEvents: "none",
