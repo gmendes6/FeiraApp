@@ -1,8 +1,13 @@
 import express from "express";
+import adminAuthMiddleware from "../middleware/adminAuth.js";
 import pool from "../db.js";
 import crypto from "node:crypto";
+import ExcelJS from "exceljs";
 
 const router = express.Router();
+
+// Protege export diretamente no router para não depender da ordem em app.js
+router.use("/indicacoes/export", adminAuthMiddleware);
 
 // --- Helpers de validação ---
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || "");
@@ -167,6 +172,121 @@ router.get("/indicacoes", async (req, res) => {
   } catch (e) {
     console.error(e);
     res.status(500).json({ ok: false, error: "Erro ao listar indicações" });
+  }
+});
+
+// --- EXPORT XLSX ---
+router.get("/indicacoes/export", async (req, res) => {
+  try {
+    const format = (req.query.format || "xlsx").toString().toLowerCase();
+    const [rows] = await pool.query(
+      `SELECT id, nome_indicador, email_indicador, telefone_indicador, empresa_indicador,
+              nome_cliente, email_cliente, telefone_cliente, empresa_cliente, created_at
+         FROM indicacao_form
+         ORDER BY id DESC`
+    );
+
+    if (format === "csv") {
+      const headers = [
+        "ID",
+        "Nome Indicador",
+        "Email Indicador",
+        "Telefone Indicador",
+        "Empresa Indicador",
+        "Nome Cliente",
+        "Email Cliente",
+        "Telefone Cliente",
+        "Empresa Cliente",
+        "Criado em",
+      ];
+      const escapeCsv = (v) => {
+        if (v == null) return "";
+        const s = String(v);
+        return /[";\n,]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      };
+      const lines = [headers.join(";")];
+      for (const r of rows) {
+        lines.push(
+          [
+            r.id,
+            r.nome_indicador,
+            r.email_indicador,
+            r.telefone_indicador,
+            r.empresa_indicador,
+            r.nome_cliente,
+            r.email_cliente,
+            r.telefone_cliente,
+            r.empresa_cliente,
+            r.created_at ? new Date(r.created_at).toISOString() : "",
+          ]
+            .map(escapeCsv)
+            .join(";")
+        );
+      }
+      const csv = "\uFEFF" + lines.join("\n");
+      res.setHeader(
+        "Content-Disposition",
+        `attachment; filename="indicacoes_${Date.now()}.csv"`
+      );
+      res.setHeader("Content-Type", "text/csv; charset=utf-8");
+      return res.send(csv);
+    }
+
+    const workbook = new ExcelJS.Workbook();
+    const sheet = workbook.addWorksheet("Indicações");
+
+    // cabeçalho
+    sheet.columns = [
+      { header: "ID", key: "id", width: 10 },
+      { header: "Nome Indicador", key: "nome_indicador", width: 30 },
+      { header: "Email Indicador", key: "email_indicador", width: 30 },
+      { header: "Telefone Indicador", key: "telefone_indicador", width: 20 },
+      { header: "Empresa Indicador", key: "empresa_indicador", width: 25 },
+      { header: "Nome Cliente", key: "nome_cliente", width: 30 },
+      { header: "Email Cliente", key: "email_cliente", width: 30 },
+      { header: "Telefone Cliente", key: "telefone_cliente", width: 20 },
+      { header: "Empresa Cliente", key: "empresa_cliente", width: 25 },
+      { header: "Criado em", key: "created_at", width: 22 },
+    ];
+
+    // linhas
+    rows.forEach((r) => {
+      sheet.addRow({
+        id: r.id,
+        nome_indicador: r.nome_indicador,
+        email_indicador: r.email_indicador,
+        telefone_indicador: r.telefone_indicador,
+        empresa_indicador: r.empresa_indicador,
+        nome_cliente: r.nome_cliente,
+        email_cliente: r.email_cliente,
+        telefone_cliente: r.telefone_cliente,
+        empresa_cliente: r.empresa_cliente,
+        created_at: r.created_at ? new Date(r.created_at) : null,
+      });
+    });
+
+    // formata coluna de data
+    const dateCol = sheet.getColumn("created_at");
+    dateCol.numFmt = "dd/mm/yyyy hh:mm:ss";
+
+    // estilo header
+    sheet.getRow(1).font = { bold: true };
+
+    // gera buffer e envia como attachment
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="indicacoes_${Date.now()}.xlsx"`
+    );
+    res.setHeader(
+      "Content-Type",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    );
+
+    await workbook.xlsx.write(res);
+    res.end();
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ ok: false, error: "Erro ao exportar XLSX" });
   }
 });
 

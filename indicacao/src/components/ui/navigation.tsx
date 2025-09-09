@@ -13,6 +13,7 @@ const Navigation = () => {
     { label: "Recompensas", href: "#rewards" },
     { label: "Indicar", href: "#indicar" },
     { label: "FAQ", href: "#faq" },
+    { label: "Acesso Restrito", href: "/admin/login" },
   ];
 
   const toggleMenu = () => {
@@ -51,7 +52,6 @@ const Navigation = () => {
             ))}
           </div>
 
-          {/* Desktop CTA Button */}
           <div className="hidden md:block">
             <a href="#indicar">
               <Button
@@ -144,6 +144,7 @@ const Navigation = () => {
                 </Button>
               </a>
             </div>
+            {/* O link para Acesso Restrito agora faz parte de navItems e aparece acima */}
           </div>
         </div>
       </div>
