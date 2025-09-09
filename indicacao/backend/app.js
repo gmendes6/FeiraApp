@@ -17,68 +17,20 @@ app.listen(PORT, "0.0.0.0", () => {
 });
 
 // --- CORS ---
-// Pode definir ALLOWED_ORIGINS (lista separada por vírgula) ou usar fallback dev.
-// Suporta curingas simples prefixando * (ex: https://*.seusite.com)
-const rawAllowed = (process.env.ALLOWED_ORIGINS || "")
-  .split(",")
-  .map((s) => s.trim())
-  .filter(Boolean);
-
-const devFallback = [
-  "http://localhost:5173",
-  "http://127.0.0.1:5173",
-  "http://localhost:3000",
-  "http://127.0.0.1:3000",
-];
-
-const allowed = rawAllowed.length ? rawAllowed : devFallback;
-
-// Pré-compilar padrões wildcard simples (*.dominio)
-const wildcardMatchers = allowed
-  .filter((o) => o.includes("*"))
-  .map((pattern) => {
-    // transforma https://*.exemplo.com em regex ^https:\/\/(.+\.)?exemplo\.com$
-    const escaped = pattern
-      .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-      .replace(/\\\*/g, "(.+\\.)?");
-    return { pattern, regex: new RegExp(`^${escaped}$`, "i") };
-  });
-
-function originAllowed(origin) {
-  if (!origin) return true; // requests sem origin (ex: curl, server-side)
-  if (origin === "null") {
-    // Navegadores enviam 'null' para file://, sandbox ou data URLs.
-    // Permite por padrão; defina ALLOW_NULL_ORIGIN=0 para bloquear.
-    return process.env.ALLOW_NULL_ORIGIN !== "0";
-  }
-  if (allowed.includes(origin)) return true;
-  for (const { regex } of wildcardMatchers) if (regex.test(origin)) return true;
-  return false;
-}
-
+// Configuração simplificada: permite todas as origens por padrão.
+// Se quiser restringir, defina lógica personalizada ou ajuste aqui para usar
+// process.env.PUBLIC_BASE_URL ou outra variável.
 app.use(helmet());
 
 app.use(express.json({ limit: "1mb" }));
 
 app.use(
   cors({
-    origin: (origin, cb) => {
-      if (originAllowed(origin)) return cb(null, true);
-      console.warn(`[CORS] Bloqueado origin não permitido: ${origin}`);
-      // Retorna erro leve para ser tratado depois e evitar stack grande.
-      return cb(new Error("CORS_BLOCKED"), false);
-    },
+    // origin: true reflete o Origin da requisição e permite CORS dinâmico.
+    origin: true,
     credentials: true,
   })
 );
-
-if (!rawAllowed.length) {
-  console.log(
-    `[CORS] Usando fallback de desenvolvimento (defina ALLOWED_ORIGINS p/ restringir): ${allowed.join(
-      ", "
-    )}`
-  );
-}
 
 // --- Rate limit simples por IP (anti-DDoS básico) ---
 const RATE_WINDOW_MS = 60_000; // 1 minuto
@@ -92,10 +44,6 @@ app.use((req, res, next) => {
     req.headers["x-forwarded-for"] ||
     req.connection?.remoteAddress ||
     "unknown";
-  // Trata erro de CORS interceptado como resposta JSON 403:
-  if (req.corsError || req.error === "CORS_BLOCKED") {
-    return res.status(403).json({ ok: false, error: "Origin não permitido" });
-  }
   let hits = ipHits.get(ip) || [];
   hits = hits.filter((t) => now - t < RATE_WINDOW_MS);
   if (hits.length >= RATE_MAX) {
@@ -202,9 +150,7 @@ app.get("/health", (req, res) => {
 // Mantém formato consistente e evita stack trace em produção.
 // Colocar antes de export default.
 app.use((err, req, res, next) => {
-  if (err && err.message === "CORS_BLOCKED") {
-    return res.status(403).json({ ok: false, error: "Origin não permitido" });
-  }
+  // Erros de CORS não são tratados de forma especial aqui.
   console.error("[ERR]", err?.message || err);
   res.status(500).json({ ok: false, error: "Erro interno" });
 });
