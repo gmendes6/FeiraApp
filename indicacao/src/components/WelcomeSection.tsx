@@ -36,9 +36,9 @@ const WelcomeSection: React.FC = () => {
           width: "100vw",
           height: {
             xs: "35vh", // móveis pequenos
-            sm: "35vh", // móveis maiores/tablets pequenos
-            md: "40vh", // tablets
-            lg: "50vh", // desktop
+            sm: "48vh", // móveis maiores/tablets pequenos
+            md: "68vh", // tablets
+            lg: "73vh", // desktop
             xl: "80vh", // telas grandes
           },
           display: "block",
@@ -154,17 +154,17 @@ const WelcomeSection: React.FC = () => {
         loading="lazy"
         sx={{
           position: "absolute",
-          top: { xs: "50%", sm: "50%", md: "52%", lg: "52%", xl: "52%" },
+          top: { xs: "56%", sm: "52%", md: "52%", lg: "52%", xl: "52%" },
           right: {
-            xs: "2%", // celulares pequenos
-            sm: "5%", // celulares grandes/tablets pequenos
+            xs: "6%", // celulares pequenos
+            sm: "12%", // celulares grandes/tablets pequenos
             md: "8%", // tablets
             lg: "12%", // desktop
             xl: "15%", // telas grandes
           },
           transform: "translateY(-50%)",
           width: {
-            xs: "35%", // celulares pequenos
+            xs: "38%", // celulares pequenos
             sm: "28%", // celulares grandes/tablets pequenos
             md: "25%", // tablets
             lg: "30%", // desktop (perfeito)
@@ -185,7 +185,7 @@ const WelcomeSection: React.FC = () => {
         loading="lazy"
         sx={{
           position: "absolute",
-          top: { xs: "58%", sm: "58%", md: "60%", lg: "60%", xl: "60%" },
+          top: { xs: "64%", sm: "60%", md: "60%", lg: "60%", xl: "60%" },
           right: {
             xs: "8%", // celulares pequenos
             sm: "12%", // celulares grandes/tablets pequenos
