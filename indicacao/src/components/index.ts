@@ -1,4 +1,4 @@
-// export { default as WelcomeSection } from "./WelcomeSection";
+export { default as WelcomeSection } from "./WelcomeSection";
 export { default as HeroSection } from "./HeroSection";
 export { default as HowItWorks } from "./HowItWorks";
 export { default as WhoIndicate } from "./WhoIndicateSection";
