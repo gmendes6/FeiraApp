@@ -154,11 +154,11 @@ const WelcomeSection: React.FC = () => {
         loading="lazy"
         sx={{
           position: "absolute",
-          top: { xs: "56%", sm: "52%", md: "52%", lg: "52%", xl: "52%" },
+          top: { xs: "62%", sm: "52%", md: "60%", lg: "50%", xl: "60%" },
           right: {
             xs: "6%", // celulares pequenos
             sm: "12%", // celulares grandes/tablets pequenos
-            md: "8%", // tablets
+            md: "10%", // tablets
             lg: "12%", // desktop
             xl: "15%", // telas grandes
           },
@@ -185,7 +185,7 @@ const WelcomeSection: React.FC = () => {
         loading="lazy"
         sx={{
           position: "absolute",
-          top: { xs: "64%", sm: "60%", md: "60%", lg: "60%", xl: "60%" },
+          top: { xs: "68%", sm: "61%", md: "68%", lg: "60%", xl: "70%" },
           right: {
             xs: "8%", // celulares pequenos
             sm: "12%", // celulares grandes/tablets pequenos
