@@ -6,7 +6,7 @@ import ExcelJS from "exceljs";
 
 const router = express.Router();
 
-// Protege export diretamente no router para não depender da ordem em app.js
+// Protege rotas administrativas que exigem autenticação
 router.use("/indicacoes/export", adminAuthMiddleware);
 
 // --- Helpers de validação ---
@@ -133,50 +133,62 @@ router.post("/indicacoes", debounceSubmission, async (req, res) => {
 });
 
 // --- LIST (com paginação e busca simples) ---
-router.get("/indicacoes", async (req, res) => {
-  try {
-    const page = Math.max(parseInt(req.query.page || "1", 10), 1);
-    const pageSize = Math.min(
-      Math.max(parseInt(req.query.pageSize || "10", 10), 1),
-      100
-    );
-    const search = (req.query.search || "").toString().trim();
+// Middleware condicional: protege se tiver query params (admin) mas permite se for acesso direto simples
+router.get(
+  "/indicacoes",
+  (req, res, next) => {
+    // Se tem query params, assume que é acesso administrativo
+    if (Object.keys(req.query).length > 0) {
+      return adminAuthMiddleware(req, res, next);
+    }
+    // Se não tem query params, pode ser acesso público
+    next();
+  },
+  async (req, res) => {
+    try {
+      const page = Math.max(parseInt(req.query.page || "1", 10), 1);
+      const pageSize = Math.min(
+        Math.max(parseInt(req.query.pageSize || "10", 10), 1),
+        100
+      );
+      const search = (req.query.search || "").toString().trim();
 
-    const where = [];
-    const args = {};
-    if (search) {
-      where.push(`(
+      const where = [];
+      const args = {};
+      if (search) {
+        where.push(`(
         nome_indicador LIKE :q OR email_indicador LIKE :q OR
         nome_cliente LIKE :q OR email_cliente LIKE :q
       )`);
-      args.q = `%${search}%`;
-    }
-    const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
+        args.q = `%${search}%`;
+      }
+      const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
 
-    const [[{ total }]] = await pool.query(
-      `SELECT COUNT(*) AS total FROM indicacao_form ${whereSql}`,
-      args
-    );
+      const [[{ total }]] = await pool.query(
+        `SELECT COUNT(*) AS total FROM indicacao_form ${whereSql}`,
+        args
+      );
 
-    const [rows] = await pool.query(
-      `SELECT id, nome_indicador, email_indicador, telefone_indicador, empresa_indicador,
+      const [rows] = await pool.query(
+        `SELECT id, nome_indicador, email_indicador, telefone_indicador, empresa_indicador,
               nome_cliente, email_cliente, telefone_cliente, empresa_cliente, created_at
          FROM indicacao_form
          ${whereSql}
          ORDER BY id DESC
          LIMIT :limit OFFSET :offset`,
-      { ...args, limit: pageSize, offset: (page - 1) * pageSize }
-    );
+        { ...args, limit: pageSize, offset: (page - 1) * pageSize }
+      );
 
-    res.json({ ok: true, page, pageSize, total, data: rows });
-  } catch (e) {
-    console.error(e);
-    res.status(500).json({ ok: false, error: "Erro ao listar indicações" });
+      res.json({ ok: true, page, pageSize, total, data: rows });
+    } catch (e) {
+      console.error(e);
+      res.status(500).json({ ok: false, error: "Erro ao listar indicações" });
+    }
   }
-});
+);
 
 // --- EXPORT XLSX ---
-router.get("/indicacoes/export", async (req, res) => {
+router.get("/indicacoes/export", adminAuthMiddleware, async (req, res) => {
   try {
     const format = (req.query.format || "xlsx").toString().toLowerCase();
     const [rows] = await pool.query(
@@ -291,7 +303,7 @@ router.get("/indicacoes/export", async (req, res) => {
 });
 
 // --- READ by ID ---
-router.get("/indicacoes/:id", async (req, res) => {
+router.get("/indicacoes/:id", adminAuthMiddleware, async (req, res) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) return badReq(res, "id inválido");
@@ -315,7 +327,7 @@ router.get("/indicacoes/:id", async (req, res) => {
 });
 
 // --- UPDATE (PUT total) ---
-router.put("/indicacoes/:id", async (req, res) => {
+router.put("/indicacoes/:id", adminAuthMiddleware, async (req, res) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) return badReq(res, "id inválido");
@@ -378,7 +390,7 @@ router.put("/indicacoes/:id", async (req, res) => {
 });
 
 // --- PATCH (parcial) ---
-router.patch("/indicacoes/:id", async (req, res) => {
+router.patch("/indicacoes/:id", adminAuthMiddleware, async (req, res) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) return badReq(res, "id inválido");
