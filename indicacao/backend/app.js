@@ -17,8 +17,6 @@ app.listen(PORT, "0.0.0.0", () => {
 });
 
 // --- CORS ---
-// Pode definir ALLOWED_ORIGINS (lista separada por vírgula) ou usar fallback dev.
-// Suporta curingas simples prefixando * (ex: https://*.seusite.com)
 const rawAllowed = (process.env.ALLOWED_ORIGINS || "")
   .split(",")
   .map((s) => s.trim())
@@ -59,6 +57,32 @@ function originAllowed(origin) {
 app.use(helmet());
 
 app.use(express.json({ limit: "1mb" }));
+
+// Debugging middleware: log incoming requests (method, path, host) to help
+// diagnosticar 405 em produção. Mantemos leve e não vaza corpo em produção.
+app.use((req, res, next) => {
+  try {
+    const host = req.headers.host || "-";
+    console.log(
+      `[REQ] ${new Date().toISOString()} ${req.method} ${
+        req.originalUrl
+      } host=${host}`
+    );
+  } catch (e) {
+    // ignore logging errors
+  }
+  next();
+});
+
+// Ensure preflight OPTIONS requests are answered quickly (ajuda em alguns proxies)
+app.options("/indicacoes", (req, res) => {
+  res.setHeader(
+    "Access-Control-Allow-Methods",
+    "GET,POST,PUT,PATCH,DELETE,OPTIONS"
+  );
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type,Authorization");
+  return res.sendStatus(204);
+});
 
 app.use(
   cors({
