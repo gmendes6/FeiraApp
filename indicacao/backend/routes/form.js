@@ -109,7 +109,24 @@ router.post("/indicacoes", debounceSubmission, async (req, res) => {
       VALUES (:nome_indicador, :email_indicador, :telefone_indicador, :empresa_indicador,
               :nome_cliente, :email_cliente, :telefone_cliente, :empresa_cliente)
     `;
-    const [result] = await pool.execute(sql, params);
+    // Inserção com retry único em caso de ETIMEDOUT (timeout de conexão)
+    let result;
+    try {
+      ;[result] = await pool.execute(sql, params);
+    } catch (err) {
+      if (err?.code === "ETIMEDOUT") {
+        console.warn("[CREATE indicacoes] ETIMEDOUT na primeira tentativa, retry uma vez...");
+        try {
+          ;[result] = await pool.execute(sql, params);
+        } catch (err2) {
+          // Propaga segundo erro, marcando que houve retry
+          err2._firstTryTimeout = true; // flag interna
+          throw err2;
+        }
+      } else {
+        throw err;
+      }
+    }
 
     res.status(201).json({ ok: true, id: result.insertId });
   } catch (e) {
@@ -132,6 +149,15 @@ router.post("/indicacoes", debounceSubmission, async (req, res) => {
         empresa_cliente,
       },
     });
+    if (e && e.code === "ETIMEDOUT") {
+      return res.status(503).json({
+        ok: false,
+        error:
+          "Serviço temporariamente indisponível (timeout ao conectar ao banco). Tente novamente em instantes.",
+        code: e.code,
+        retried: !!e._firstTryTimeout,
+      });
+    }
     if (e && e.code === "ER_ACCESS_DENIED_ERROR") {
       return res.status(502).json({
         ok: false,
