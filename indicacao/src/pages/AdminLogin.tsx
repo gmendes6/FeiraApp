@@ -20,40 +20,8 @@ const AdminLogin = () => {
     setError(null);
     setLoading(true);
     try {
-      // URL configurável em tempo de build para produção. Se não definida,
-      // usamos o endpoint relativo para manter compatibilidade local/dev.
-      const env = (
-        import.meta as unknown as {
-          env?: {
-            VITE_ADMIN_BASE_URL_PROD: string;
-            VITE_ADMIN_BASE_URL?: string;
-          };
-        }
-      ).env;
-      const adminBaseRaw =
-        env?.VITE_ADMIN_BASE_URL || env?.VITE_ADMIN_BASE_URL_PROD || "";
-        
-      let adminBase = "";
-      if (adminBaseRaw) {
-        const parts = String(adminBaseRaw)
-          .split(",")
-          .map((p) => p.trim())
-          .filter(Boolean);
-        for (const p of parts) {
-          try {
-            // se parsear como URL absoluta, usamos
-            const u = new URL(p);
-            adminBase = `${u.origin}`;
-            break;
-          } catch {
-            // não é URL absoluta — ignorar
-          }
-        }
-      }
-      const loginUrl = adminBase ? `${adminBase}/admin/login` : "/admin/login";
-
       // Usamos form-urlencoded para manter compatibilidade com backend existente.
-      const res = await fetch(loginUrl, {
+      const res = await fetch("/admin/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
