@@ -421,7 +421,7 @@ const ReferralFormSectionMUI: React.FC<ReferralFormSectionMUIProps> = ({
                     }}
                   >
                     <Box component="form" onSubmit={handleSubmit} noValidate>
-                      <Stack spacing={1} alignItems={"center"}>
+                      <Stack spacing={1}>
                         {errorMsg && <Alert severity="error">{errorMsg}</Alert>}
                         {successId && (
                           <Alert severity="success">
