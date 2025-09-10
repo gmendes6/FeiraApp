@@ -6,8 +6,23 @@ import { theme } from "@/theme/theme";
 import logoMultiluzSolar from "@/assets/logoMultiluzSolar.png";
 
 // Página de login admin migrada do HTML inline do backend para React.
-// Estratégia: o backend continuará validando em POST /admin/login (mantido para compatibilidade).
-// Aqui fazemos POST via fetch e redirecionamos para /admin se sucesso.
+// Em dev o Vite proxy encaminha POST /admin/login ao backend. Em produção pode não existir proxy
+// e o POST cair no servidor estático (retornando 405). Para evitar isso montamos a URL absoluta
+// do backend a partir de VITE_API_BASE_URL removendo o sufixo /v1/api quando presente.
+
+// Resolve raiz do backend a partir de VITE_API_BASE_URL (ex: https://api.dominio.com/v1/api)
+// Resulta em https://api.dominio.com para usar /admin/login diretamente no backend.
+const rawApiBase = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_BASE_URL;
+const backendRoot = (() => {
+  if (!rawApiBase) return ""; // fallback para same-origin (dev com proxy)
+  try {
+    return rawApiBase.replace(/\/v1\/api\/?$/i, "").replace(/\/$/, "");
+  } catch {
+    return "";
+  }
+})();
+// URL final do login
+const loginEndpoint = backendRoot ? `${backendRoot}/admin/login` : "/admin/login";
 
 const AdminLogin = () => {
   const [password, setPassword] = useState("");
@@ -21,7 +36,7 @@ const AdminLogin = () => {
     setLoading(true);
     try {
       // Usamos form-urlencoded para manter compatibilidade com backend existente.
-      const res = await fetch("/admin/login", {
+  const res = await fetch(loginEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
