@@ -67,17 +67,28 @@ function debounceSubmission(req, res, next) {
 
 // --- CREATE ---
 router.post("/indicacoes", debounceSubmission, async (req, res) => {
+  // Desestrutura fora do try para estar disponível mesmo em erros de conexão (evita ReferenceError)
+  const {
+    nome_indicador,
+    email_indicador,
+    telefone_indicador,
+    empresa_indicador,
+    nome_cliente,
+    email_cliente,
+    telefone_cliente,
+    empresa_cliente,
+  } = req.body || {};
+  const bodySnapshot = {
+    nome_indicador,
+    email_indicador,
+    telefone_indicador,
+    empresa_indicador,
+    nome_cliente,
+    email_cliente,
+    telefone_cliente,
+    empresa_cliente,
+  };
   try {
-    const {
-      nome_indicador,
-      email_indicador,
-      telefone_indicador,
-      empresa_indicador,
-      nome_cliente,
-      email_cliente,
-      telefone_cliente,
-      empresa_cliente,
-    } = req.body || {};
 
     // validações mínimas
     if (!nome_indicador) return badReq(res, "nome_indicador é obrigatório");
@@ -138,22 +149,16 @@ router.post("/indicacoes", debounceSubmission, async (req, res) => {
       fatal: e?.fatal,
       message: e?.message,
       sql: e?.sql,
-      parameters: {
-        nome_indicador,
-        email_indicador,
-        telefone_indicador,
-        empresa_indicador,
-        nome_cliente,
-        email_cliente,
-        telefone_cliente,
-        empresa_cliente,
-      },
+      parameters: bodySnapshot,
     });
     if (e && e.code === "ETIMEDOUT") {
+      const host = process.env.DB_HOST;
+      const port = process.env.DB_PORT;
+      const ct = process.env.DB_CONNECT_TIMEOUT_MS || "5000";
       return res.status(503).json({
         ok: false,
         error:
-          "Serviço temporariamente indisponível (timeout ao conectar ao banco). Tente novamente em instantes.",
+          `Serviço indisponível: timeout ao conectar no banco (${host}:${port}) dentro de ${ct}ms. Verifique firewall/host/porta.`,
         code: e.code,
         retried: !!e._firstTryTimeout,
       });
