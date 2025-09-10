@@ -26,12 +26,21 @@ export interface ReferralFormSectionMUIProps {
 
 // componente: exibe o bloco informativo e o formulário inline com POST para o backend
 
-const API_BASE: string =
-  (import.meta as unknown as { env?: { VITE_API_BASE_URL?: string } }).env
-    ?.VITE_API_BASE_URL ||
-  (typeof window !== "undefined" && window.location?.origin
-    ? `${window.location.origin}/v1/api`
-    : "http://localhost:1001/v1/api");
+// Resolve VITE API base (Vite injects import.meta.env at build time).
+// Accepts a full URL (with or without trailing slash). Falls back to
+// current origin + /v1/api when not provided (useful in dev).
+const rawApiBase = ((import.meta as unknown) as {
+  env?: { VITE_API_BASE_URL?: string };
+}).env?.VITE_API_BASE_URL as string | undefined;
+const API_BASE: string = (() => {
+  if (rawApiBase && rawApiBase.trim()) {
+    return rawApiBase.replace(/\/$/, "");
+  }
+  if (typeof window !== "undefined" && window.location?.origin) {
+    return `${window.location.origin.replace(/\/$/, "")}/v1/api`;
+  }
+  return "http://localhost:1001/v1/api";
+})();
 
 const api = axios.create({
   baseURL: API_BASE,
