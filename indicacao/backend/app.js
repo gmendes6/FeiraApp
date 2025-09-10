@@ -118,15 +118,10 @@ app.use((req, res, next) => {
 });
 
 // --- Rotas ---
+// Protege rota de export para exigir sessão admin (mesmo acesso direto via URL)
 app.use("/v1/api/indicacoes/export", adminAuthMiddleware);
-app.use("/v1/api", formRoutes);
 
-if (process.env.MOUNT_ROOT_ROUTES !== "0") {
-  app.use("/", formRoutes);
-  console.log(
-    '[ROUTES] Compatibilidade: formRoutes também montado em "/" (MOUNT_ROOT_ROUTES!=0)'
-  );
-}
+app.use("/", formRoutes);
 
 // --- Views admin muito simples (HTML inline) ---
 app.get("/admin/login", (req, res) => {
