@@ -113,10 +113,24 @@ router.post("/indicacoes", debounceSubmission, async (req, res) => {
 
     res.status(201).json({ ok: true, id: result.insertId });
   } catch (e) {
-    console.error("[CREATE indicacoes]", {
+    console.error("[CREATE indicacoes] erro bruto:", e);
+    console.error("[CREATE indicacoes] detalhes resumidos", {
       code: e?.code,
+      errno: e?.errno,
+      sqlState: e?.sqlState,
+      fatal: e?.fatal,
       message: e?.message,
       sql: e?.sql,
+      parameters: {
+        nome_indicador,
+        email_indicador,
+        telefone_indicador,
+        empresa_indicador,
+        nome_cliente,
+        email_cliente,
+        telefone_cliente,
+        empresa_cliente,
+      },
     });
     if (e && e.code === "ER_ACCESS_DENIED_ERROR") {
       return res.status(502).json({
