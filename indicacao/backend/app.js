@@ -1,6 +1,7 @@
 import express from "express";
 import helmet from "helmet";
 import formRoutes from "./routes/form.js";
+import pool, { verifyConnection } from "./db.js";
 import adminAuthMiddleware, {
   createSession,
   adminSessions,
@@ -11,6 +12,12 @@ import adminAuthMiddleware, {
 const app = express();
 
 const PORT = process.env.PORT || 1001;
+
+// Verifica conexão com banco antes (log assíncrono, não bloqueia start completo)
+verifyConnection().catch((e) => {
+  console.error("[BOOT] Falha ao verificar DB:", e.code || e.message || e);
+});
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`API ouvindo em http://localhost:${PORT}`);
 });
@@ -18,6 +25,20 @@ app.listen(PORT, "0.0.0.0", () => {
 app.use(helmet());
 
 app.use(express.json({ limit: "1mb" }));
+
+// Log simples de duração para endpoints de indicação (diagnóstico de timeout)
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on("finish", () => {
+    if (req.originalUrl.includes("/indicacoes")) {
+      const dur = Date.now() - start;
+      console.log(
+        `[REQ] ${req.method} ${req.originalUrl} -> ${res.statusCode} em ${dur}ms`
+      );
+    }
+  });
+  next();
+});
 
 // --- Rate limit simples por IP (anti-DDoS básico) ---
 const RATE_WINDOW_MS = 60_000; // 1 minuto
@@ -57,6 +78,17 @@ app.use((req, res, next) => {
 // Protege rota de export para exigir sessão admin (mesmo acesso direto via URL)
 app.use("/v1/api/indicacoes/export", adminAuthMiddleware);
 app.use("/v1/api", formRoutes);
+
+// Ping de diagnóstico do DB (não expor publicamente sem proteção em produção se sensível)
+app.get("/v1/api/_db_ping", async (req, res) => {
+  try {
+    const t0 = Date.now();
+    await pool.query("SELECT 1 AS ok");
+    res.json({ ok: true, tookMs: Date.now() - t0 });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.code || e.message });
+  }
+});
 
 // --- Views admin muito simples (HTML inline) ---
 app.get("/admin/login", (req, res) => {
