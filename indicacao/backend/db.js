@@ -15,9 +15,14 @@ const pool = mysql.createPool({
   namedPlaceholders: true,
   queueLimit: 0,
   charset: "utf8mb4",
-  // Timeouts configuráveis para diagnosticar travamentos de rede
-  connectTimeout: Number(process.env.DB_CONNECT_TIMEOUT_MS || 5000), // handshake
-  // acquireTimeout controla quanto tempo esperar para obter conexão do pool (mysql2 não expõe diretamente em promise pool)
+  // Timeout de conexão aumentado para produção (rede externa pode ser mais lenta)
+  connectTimeout: Number(process.env.DB_CONNECT_TIMEOUT_MS || 30000), // 30s para handshake inicial
+  // Timeout para queries individuais
+  // acquireTimeout: Number(process.env.DB_ACQUIRE_TIMEOUT_MS || 60000), // Não suportado no pool
+  // timeout: Number(process.env.DB_QUERY_TIMEOUT_MS || 60000), // Não suportado no pool
+  idleTimeout: 28800000, // 8 horas
+  // Desabilitar SSL (muitos provedores de MySQL não exigem SSL)
+  ssl: false
 });
 
 // Export pool as default and a helper to verify connectivity early.
