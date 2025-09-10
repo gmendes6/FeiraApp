@@ -2,6 +2,7 @@ import express from "express";
 import helmet from "helmet";
 import cors from "cors";
 import formRoutes from "./routes/form.js";
+import pool, { verifyConnection } from "./db.js";
 import adminAuthMiddleware, {
   createSession,
   adminSessions,
@@ -12,73 +13,42 @@ import adminAuthMiddleware, {
 const app = express();
 
 const PORT = process.env.PORT || 1001;
+
+// Verifica conexão com banco antes (log assíncrono, não bloqueia start completo)
+verifyConnection().catch((e) => {
+  console.error("[BOOT] Falha ao verificar DB:", e.code || e.message || e);
+});
+
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`API ouvindo em http://localhost:${PORT}`);
 });
 
-// --- CORS ---
-// Pode definir ALLOWED_ORIGINS (lista separada por vírgula) ou usar fallback dev.
-// Suporta curingas simples prefixando * (ex: https://*.seusite.com)
-const rawAllowed = (process.env.ALLOWED_ORIGINS || "")
-  .split(",")
-  .map((s) => s.trim())
-  .filter(Boolean);
-
-const devFallback = [
-  "http://localhost:5173",
-  "http://127.0.0.1:5173",
-  "http://localhost:3000",
-  "http://127.0.0.1:3000",
-];
-
-const allowed = rawAllowed.length ? rawAllowed : devFallback;
-
-// Pré-compilar padrões wildcard simples (*.dominio)
-const wildcardMatchers = allowed
-  .filter((o) => o.includes("*"))
-  .map((pattern) => {
-    // transforma https://*.exemplo.com em regex ^https:\/\/(.+\.)?exemplo\.com$
-    const escaped = pattern
-      .replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-      .replace(/\\\*/g, "(.+\\.)?");
-    return { pattern, regex: new RegExp(`^${escaped}$`, "i") };
-  });
-
-function originAllowed(origin) {
-  if (!origin) return true; // requests sem origin (ex: curl, server-side)
-  if (origin === "null") {
-    // Navegadores enviam 'null' para file://, sandbox ou data URLs.
-    // Permite por padrão; defina ALLOW_NULL_ORIGIN=0 para bloquear.
-    return process.env.ALLOW_NULL_ORIGIN !== "0";
-  }
-  if (allowed.includes(origin)) return true;
-  for (const { regex } of wildcardMatchers) if (regex.test(origin)) return true;
-  return false;
-}
+// Configuração de CORS permissiva - permite todas as origens
+app.use(cors({
+  origin: true, // Permite qualquer origem
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin'],
+  optionsSuccessStatus: 200 // Para suportar browsers legados
+}));
 
 app.use(helmet());
 
 app.use(express.json({ limit: "1mb" }));
 
-app.use(
-  cors({
-    origin: (origin, cb) => {
-      if (originAllowed(origin)) return cb(null, true);
-      console.warn(`[CORS] Bloqueado origin não permitido: ${origin}`);
-      // Retorna erro leve para ser tratado depois e evitar stack grande.
-      return cb(new Error("CORS_BLOCKED"), false);
-    },
-    credentials: true,
-  })
-);
-
-if (!rawAllowed.length) {
-  console.log(
-    `[CORS] Usando fallback de desenvolvimento (defina ALLOWED_ORIGINS p/ restringir): ${allowed.join(
-      ", "
-    )}`
-  );
-}
+// Log simples de duração para endpoints de indicação (diagnóstico de timeout)
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on("finish", () => {
+    if (req.originalUrl.includes("/indicacoes")) {
+      const dur = Date.now() - start;
+      console.log(
+        `[REQ] ${req.method} ${req.originalUrl} -> ${res.statusCode} em ${dur}ms`
+      );
+    }
+  });
+  next();
+});
 
 // --- Rate limit simples por IP (anti-DDoS básico) ---
 const RATE_WINDOW_MS = 60_000; // 1 minuto
@@ -92,10 +62,7 @@ app.use((req, res, next) => {
     req.headers["x-forwarded-for"] ||
     req.connection?.remoteAddress ||
     "unknown";
-  // Trata erro de CORS interceptado como resposta JSON 403:
-  if (req.corsError || req.error === "CORS_BLOCKED") {
-    return res.status(403).json({ ok: false, error: "Origin não permitido" });
-  }
+
   let hits = ipHits.get(ip) || [];
   hits = hits.filter((t) => now - t < RATE_WINDOW_MS);
   if (hits.length >= RATE_MAX) {
@@ -122,31 +89,44 @@ app.use((req, res, next) => {
 app.use("/v1/api/indicacoes/export", adminAuthMiddleware);
 app.use("/v1/api", formRoutes);
 
+// Ping de diagnóstico do DB (não expor publicamente sem proteção em produção se sensível)
+app.get("/v1/api/_db_ping", async (req, res) => {
+  try {
+    const t0 = Date.now();
+    await pool.query("SELECT 1 AS ok");
+    res.json({ ok: true, tookMs: Date.now() - t0 });
+  } catch (e) {
+    console.error("[DB_PING] Erro detalhado:", {
+      code: e.code,
+      errno: e.errno,
+      message: e.message,
+      sqlState: e.sqlState,
+      stack: process.env.NODE_ENV !== 'production' ? e.stack : undefined
+    });
+    res.status(500).json({ 
+      ok: false, 
+      error: e.code || e.message,
+      details: process.env.NODE_ENV !== 'production' ? {
+        errno: e.errno,
+        sqlState: e.sqlState
+      } : undefined
+    });
+  }
+});
+
 // --- Views admin muito simples (HTML inline) ---
 app.get("/admin/login", (req, res) => {
   const frontend = process.env.PUBLIC_BASE_URL || "http://localhost:5173";
   return res.redirect(302, `${frontend.replace(/\/$/, "")}/admin/login`);
 });
 
-app.post(
-  "/admin/login",
-  express.urlencoded({ extended: false }),
-  (req, res) => {
-    if (!ADMIN_PASSWORD)
-      return res.status(503).send("ADMIN_PASSWORD não configurada.");
-    const pass = (req.body.password || "").toString();
-    if (pass !== ADMIN_PASSWORD) {
-      return res
-        .status(401)
-        .send('Senha inválida. <a href="/admin/login">Tentar novamente</a>');
-    }
-    const token = createSession(
-      req.ip ||
-        req.headers["x-forwarded-for"] ||
-        req.connection?.remoteAddress ||
-        "unknown"
-    );
-    // Se for XHR/API (fetch/axios) prefer retornar JSON com token (SPA pode armazenar)
+// Handler reutilizável para login admin (usado em /admin/login e /v1/api/admin/login)
+function handleAdminLogin(req, res) {
+  if (!ADMIN_PASSWORD)
+    return res.status(503).send("ADMIN_PASSWORD não configurada.");
+  const pass = (req.body.password || "").toString();
+  if (pass !== ADMIN_PASSWORD) {
+    // Em chamadas JSON sempre responder JSON
     const wantsJson =
       (req.headers["x-requested-with"] || "").toLowerCase() ===
         "xmlhttprequest" ||
@@ -154,22 +134,44 @@ app.post(
       (req.headers["content-type"] || "")
         .toLowerCase()
         .includes("application/json");
+    if (wantsJson) return res.status(401).json({ ok: false, error: "Senha inválida" });
+    return res
+      .status(401)
+      .send('Senha inválida. <a href="/admin/login">Tentar novamente</a>');
+  }
+  const token = createSession(
+    req.ip ||
+      req.headers["x-forwarded-for"] ||
+      req.connection?.remoteAddress ||
+      "unknown"
+  );
+  const wantsJson =
+    (req.headers["x-requested-with"] || "").toLowerCase() ===
+      "xmlhttprequest" ||
+    (req.headers.accept || "").toLowerCase().includes("application/json") ||
+    (req.headers["content-type"] || "").toLowerCase().includes("application/json");
+  const allowCookie = process.env.ADMIN_ALLOW_COOKIE !== "0";
+  if (allowCookie) {
+    res.setHeader(
+      "Set-Cookie",
+      `admin_session=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${
+        ADMIN_SESSION_TTL_MS / 1000
+      }`
+    );
+  }
+  if (wantsJson) return res.json({ ok: true, token });
+  return res.redirect(302, "/admin");
+}
 
-    // seta cookie apenas se permitido por configuração
-    const allowCookie = process.env.ADMIN_ALLOW_COOKIE !== "0";
-    if (allowCookie) {
-      res.setHeader(
-        "Set-Cookie",
-        `admin_session=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${
-          ADMIN_SESSION_TTL_MS / 1000
-        }`
-      );
-    }
-
-    if (wantsJson) {
-      return res.json({ ok: true, token });
-    }
-    return res.redirect(302, "/admin");
+app.post("/admin/login", express.urlencoded({ extended: false }), handleAdminLogin);
+// Alias sob o prefixo de API para ambientes onde somente /v1/api/* é roteado ao backend.
+app.post(
+  "/v1/api/admin/login",
+  express.urlencoded({ extended: false }),
+  (req, res) => {
+    // Força resposta JSON neste alias (uso exclusivo de XHR)
+    req.headers.accept = "application/json";
+    return handleAdminLogin(req, res);
   }
 );
 
@@ -198,13 +200,10 @@ app.get("/health", (req, res) => {
   res.json({ ok: true });
 });
 
-// --- Error handler global (inclui CORS) ---
+// --- Error handler global ---
 // Mantém formato consistente e evita stack trace em produção.
 // Colocar antes de export default.
 app.use((err, req, res, next) => {
-  if (err && err.message === "CORS_BLOCKED") {
-    return res.status(403).json({ ok: false, error: "Origin não permitido" });
-  }
   console.error("[ERR]", err?.message || err);
   res.status(500).json({ ok: false, error: "Erro interno" });
 });

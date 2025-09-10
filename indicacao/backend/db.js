@@ -25,7 +25,10 @@ export async function verifyConnection() {
     console.log("DB: conexão verificada com sucesso");
     return true;
   } catch (err) {
-    console.error("DB: falha ao verificar conexão:", err.code || err.message || err);
+    console.error(
+      "DB: falha ao verificar conexão:",
+      err.code || err.message || err
+    );
     // rethrow so callers can decide (app may exit or handle gracefully)
     throw err;
   }
