@@ -1,5 +1,6 @@
 import express from "express";
 import helmet from "helmet";
+import cors from "cors";
 import formRoutes from "./routes/form.js";
 import pool, { verifyConnection } from "./db.js";
 import adminAuthMiddleware, {
@@ -21,6 +22,15 @@ verifyConnection().catch((e) => {
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`API ouvindo em http://localhost:${PORT}`);
 });
+
+// Configuração de CORS permissiva - permite todas as origens
+app.use(cors({
+  origin: true, // Permite qualquer origem
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin'],
+  optionsSuccessStatus: 200 // Para suportar browsers legados
+}));
 
 app.use(helmet());
 

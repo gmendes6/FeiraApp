@@ -67,28 +67,17 @@ function debounceSubmission(req, res, next) {
 
 // --- CREATE ---
 router.post("/indicacoes", debounceSubmission, async (req, res) => {
-  // Desestrutura fora do try para estar disponível mesmo em erros de conexão (evita ReferenceError)
-  const {
-    nome_indicador,
-    email_indicador,
-    telefone_indicador,
-    empresa_indicador,
-    nome_cliente,
-    email_cliente,
-    telefone_cliente,
-    empresa_cliente,
-  } = req.body || {};
-  const bodySnapshot = {
-    nome_indicador,
-    email_indicador,
-    telefone_indicador,
-    empresa_indicador,
-    nome_cliente,
-    email_cliente,
-    telefone_cliente,
-    empresa_cliente,
-  };
   try {
+    const {
+      nome_indicador,
+      email_indicador,
+      telefone_indicador,
+      empresa_indicador,
+      nome_cliente,
+      email_cliente,
+      telefone_cliente,
+      empresa_cliente,
+    } = req.body || {};
 
     // validações mínimas
     if (!nome_indicador) return badReq(res, "nome_indicador é obrigatório");
@@ -120,81 +109,26 @@ router.post("/indicacoes", debounceSubmission, async (req, res) => {
       VALUES (:nome_indicador, :email_indicador, :telefone_indicador, :empresa_indicador,
               :nome_cliente, :email_cliente, :telefone_cliente, :empresa_cliente)
     `;
-    // Inserção com retry único em caso de ETIMEDOUT (timeout de conexão)
-    let result;
-    try {
-      ;[result] = await pool.execute(sql, params);
-    } catch (err) {
-      if (err?.code === "ETIMEDOUT") {
-        console.warn("[CREATE indicacoes] ETIMEDOUT na primeira tentativa, retry uma vez...");
-        try {
-          ;[result] = await pool.execute(sql, params);
-        } catch (err2) {
-          // Propaga segundo erro, marcando que houve retry
-          err2._firstTryTimeout = true; // flag interna
-          throw err2;
-        }
-      } else {
-        throw err;
-      }
-    }
+    const [result] = await pool.execute(sql, params);
 
     res.status(201).json({ ok: true, id: result.insertId });
   } catch (e) {
-    console.error("[CREATE indicacoes] erro bruto:", e);
-    console.error("[CREATE indicacoes] detalhes resumidos", {
-      code: e?.code,
-      errno: e?.errno,
-      sqlState: e?.sqlState,
-      fatal: e?.fatal,
-      message: e?.message,
-      sql: e?.sql,
-      parameters: bodySnapshot,
-    });
-    if (e && e.code === "ETIMEDOUT") {
-      const host = process.env.DB_HOST;
-      const port = process.env.DB_PORT;
-      const ct = process.env.DB_CONNECT_TIMEOUT_MS || "5000";
-      return res.status(503).json({
-        ok: false,
-        error:
-          `Serviço indisponível: timeout ao conectar no banco (${host}:${port}) dentro de ${ct}ms. Verifique firewall/host/porta.`,
-        code: e.code,
-        retried: !!e._firstTryTimeout,
-      });
-    }
+    console.error(e);
+    // Specific handling for DB auth/permission errors to give clearer feedback
     if (e && e.code === "ER_ACCESS_DENIED_ERROR") {
       return res.status(502).json({
         ok: false,
         error:
-          "Erro de autenticação/permissão no banco (ER_ACCESS_DENIED_ERROR). Verifique credenciais.",
+          "Erro de autenticação/permissão no banco de dados (ER_ACCESS_DENIED_ERROR). Verifique DB_USERNAME/DB_PASSWORD/DB_HOST e permissões.",
         code: e.code,
       });
     }
-    if (e && e.code === "ER_NO_SUCH_TABLE") {
-      return res.status(500).json({
-        ok: false,
-        error:
-          "Tabela indicacao_form não existe. Execute o script de criação antes de enviar indicações.",
-        code: e.code,
-      });
-    }
-    if (e && e.code === "ER_DATA_TOO_LONG") {
-      return res.status(400).json({
-        ok: false,
-        error:
-          "Um dos campos excedeu o tamanho máximo permitido (DATA_TOO_LONG). Revise comprimentos.",
-        code: e.code,
-      });
-    }
-    const debug = process.env.DEBUG_ERRORS === "1";
-    const baseMsg = "Erro ao criar indicação";
-    const detailed = e?.sqlMessage || e?.message;
-    res.status(500).json({
-      ok: false,
-      error: debug && detailed ? `${baseMsg}: ${detailed}` : baseMsg,
-      code: debug ? e?.code : undefined,
-    });
+
+    const devMsg =
+      process.env.NODE_ENV === "production"
+        ? "Erro ao criar indicação"
+        : e.sqlMessage || e.message || "Erro ao criar indicação";
+    res.status(500).json({ ok: false, error: devMsg });
   }
 });
 
