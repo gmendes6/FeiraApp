@@ -113,22 +113,43 @@ router.post("/indicacoes", debounceSubmission, async (req, res) => {
 
     res.status(201).json({ ok: true, id: result.insertId });
   } catch (e) {
-    console.error(e);
-    // Specific handling for DB auth/permission errors to give clearer feedback
+    console.error("[CREATE indicacoes]", {
+      code: e?.code,
+      message: e?.message,
+      sql: e?.sql,
+    });
     if (e && e.code === "ER_ACCESS_DENIED_ERROR") {
       return res.status(502).json({
         ok: false,
         error:
-          "Erro de autenticação/permissão no banco de dados (ER_ACCESS_DENIED_ERROR). Verifique DB_USERNAME/DB_PASSWORD/DB_HOST e permissões.",
+          "Erro de autenticação/permissão no banco (ER_ACCESS_DENIED_ERROR). Verifique credenciais.",
         code: e.code,
       });
     }
-
-    const devMsg =
-      process.env.NODE_ENV === "production"
-        ? "Erro ao criar indicação"
-        : e.sqlMessage || e.message || "Erro ao criar indicação";
-    res.status(500).json({ ok: false, error: devMsg });
+    if (e && e.code === "ER_NO_SUCH_TABLE") {
+      return res.status(500).json({
+        ok: false,
+        error:
+          "Tabela indicacao_form não existe. Execute o script de criação antes de enviar indicações.",
+        code: e.code,
+      });
+    }
+    if (e && e.code === "ER_DATA_TOO_LONG") {
+      return res.status(400).json({
+        ok: false,
+        error:
+          "Um dos campos excedeu o tamanho máximo permitido (DATA_TOO_LONG). Revise comprimentos.",
+        code: e.code,
+      });
+    }
+    const debug = process.env.DEBUG_ERRORS === "1";
+    const baseMsg = "Erro ao criar indicação";
+    const detailed = e?.sqlMessage || e?.message;
+    res.status(500).json({
+      ok: false,
+      error: debug && detailed ? `${baseMsg}: ${detailed}` : baseMsg,
+      code: debug ? e?.code : undefined,
+    });
   }
 });
 
