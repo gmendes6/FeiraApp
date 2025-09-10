@@ -96,7 +96,21 @@ app.get("/v1/api/_db_ping", async (req, res) => {
     await pool.query("SELECT 1 AS ok");
     res.json({ ok: true, tookMs: Date.now() - t0 });
   } catch (e) {
-    res.status(500).json({ ok: false, error: e.code || e.message });
+    console.error("[DB_PING] Erro detalhado:", {
+      code: e.code,
+      errno: e.errno,
+      message: e.message,
+      sqlState: e.sqlState,
+      stack: process.env.NODE_ENV !== 'production' ? e.stack : undefined
+    });
+    res.status(500).json({ 
+      ok: false, 
+      error: e.code || e.message,
+      details: process.env.NODE_ENV !== 'production' ? {
+        errno: e.errno,
+        sqlState: e.sqlState
+      } : undefined
+    });
   }
 });
 
