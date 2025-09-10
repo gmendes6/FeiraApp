@@ -12,7 +12,8 @@ import logoMultiluzSolar from "@/assets/logoMultiluzSolar.png";
 
 // Resolve raiz do backend a partir de VITE_API_BASE_URL (ex: https://api.dominio.com/v1/api)
 // Resulta em https://api.dominio.com para usar /admin/login diretamente no backend.
-const rawApiBase = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_BASE_URL;
+const rawApiBase = (import.meta as unknown as { env?: Record<string, string> })
+  .env?.VITE_API_BASE_URL;
 const backendRoot = (() => {
   if (!rawApiBase) return ""; // fallback para same-origin (dev com proxy)
   try {
@@ -22,7 +23,9 @@ const backendRoot = (() => {
   }
 })();
 // URL final do login
-const loginEndpoint = backendRoot ? `${backendRoot}/admin/login` : "/admin/login";
+const loginEndpoint = backendRoot
+  ? `${backendRoot}/admin/login`
+  : "/admin/login";
 
 const AdminLogin = () => {
   const [password, setPassword] = useState("");
@@ -36,7 +39,7 @@ const AdminLogin = () => {
     setLoading(true);
     try {
       // Usamos form-urlencoded para manter compatibilidade com backend existente.
-  const res = await fetch(loginEndpoint, {
+      let res = await fetch(loginEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
@@ -45,6 +48,26 @@ const AdminLogin = () => {
         body: new URLSearchParams({ password }),
         credentials: "include",
       });
+      // Fallback automático: se recebemos 404/405 do host principal, tenta rota alias /v1/api/admin/login
+      if ([404, 405, 500].includes(res.status)) {
+        const alt = backendRoot
+          ? `${backendRoot}/v1/api/admin/login`
+          : "/v1/api/admin/login";
+        try {
+          const altRes = await fetch(alt, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+              Accept: "application/json",
+            },
+            body: new URLSearchParams({ password }),
+            credentials: "include",
+          });
+          if (altRes.ok) res = altRes; // usa fallback se sucesso
+        } catch {
+          /* ignora e segue com a resposta original */
+        }
+      }
       if (res.redirected) {
         // Se backend redirecionar (302) o fetch seguirá por padrão e não expõe redirect final facilmente.
         // Então checamos status manualmente também.

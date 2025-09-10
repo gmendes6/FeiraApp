@@ -64,25 +64,13 @@ app.get("/admin/login", (req, res) => {
   return res.redirect(302, `${frontend.replace(/\/$/, "")}/admin/login`);
 });
 
-app.post(
-  "/admin/login",
-  express.urlencoded({ extended: false }),
-  (req, res) => {
-    if (!ADMIN_PASSWORD)
-      return res.status(503).send("ADMIN_PASSWORD não configurada.");
-    const pass = (req.body.password || "").toString();
-    if (pass !== ADMIN_PASSWORD) {
-      return res
-        .status(401)
-        .send('Senha inválida. <a href="/admin/login">Tentar novamente</a>');
-    }
-    const token = createSession(
-      req.ip ||
-        req.headers["x-forwarded-for"] ||
-        req.connection?.remoteAddress ||
-        "unknown"
-    );
-    // Se for XHR/API (fetch/axios) prefer retornar JSON com token (SPA pode armazenar)
+// Handler reutilizável para login admin (usado em /admin/login e /v1/api/admin/login)
+function handleAdminLogin(req, res) {
+  if (!ADMIN_PASSWORD)
+    return res.status(503).send("ADMIN_PASSWORD não configurada.");
+  const pass = (req.body.password || "").toString();
+  if (pass !== ADMIN_PASSWORD) {
+    // Em chamadas JSON sempre responder JSON
     const wantsJson =
       (req.headers["x-requested-with"] || "").toLowerCase() ===
         "xmlhttprequest" ||
@@ -90,22 +78,44 @@ app.post(
       (req.headers["content-type"] || "")
         .toLowerCase()
         .includes("application/json");
+    if (wantsJson) return res.status(401).json({ ok: false, error: "Senha inválida" });
+    return res
+      .status(401)
+      .send('Senha inválida. <a href="/admin/login">Tentar novamente</a>');
+  }
+  const token = createSession(
+    req.ip ||
+      req.headers["x-forwarded-for"] ||
+      req.connection?.remoteAddress ||
+      "unknown"
+  );
+  const wantsJson =
+    (req.headers["x-requested-with"] || "").toLowerCase() ===
+      "xmlhttprequest" ||
+    (req.headers.accept || "").toLowerCase().includes("application/json") ||
+    (req.headers["content-type"] || "").toLowerCase().includes("application/json");
+  const allowCookie = process.env.ADMIN_ALLOW_COOKIE !== "0";
+  if (allowCookie) {
+    res.setHeader(
+      "Set-Cookie",
+      `admin_session=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${
+        ADMIN_SESSION_TTL_MS / 1000
+      }`
+    );
+  }
+  if (wantsJson) return res.json({ ok: true, token });
+  return res.redirect(302, "/admin");
+}
 
-    // seta cookie apenas se permitido por configuração
-    const allowCookie = process.env.ADMIN_ALLOW_COOKIE !== "0";
-    if (allowCookie) {
-      res.setHeader(
-        "Set-Cookie",
-        `admin_session=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${
-          ADMIN_SESSION_TTL_MS / 1000
-        }`
-      );
-    }
-
-    if (wantsJson) {
-      return res.json({ ok: true, token });
-    }
-    return res.redirect(302, "/admin");
+app.post("/admin/login", express.urlencoded({ extended: false }), handleAdminLogin);
+// Alias sob o prefixo de API para ambientes onde somente /v1/api/* é roteado ao backend.
+app.post(
+  "/v1/api/admin/login",
+  express.urlencoded({ extended: false }),
+  (req, res) => {
+    // Força resposta JSON neste alias (uso exclusivo de XHR)
+    req.headers.accept = "application/json";
+    return handleAdminLogin(req, res);
   }
 );
 
